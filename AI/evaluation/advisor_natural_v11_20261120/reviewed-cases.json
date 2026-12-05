@@ -1,0 +1,1335 @@
+[
+  {
+    "case_id": "N11-001",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Mình muốn đặt mua ngay một chiếc laptop Hải Vân Gen 2 bản 16GB, shop lên đơn giúp mình nhé.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Máy Hải Vân Gen 2 hiện có sẵn tại cửa hàng với cấu hình 16GB RAM. Lưu ý: Hệ thống chatbot hiện chỉ hỗ trợ tư vấn thông số kỹ thuật và so sánh các dòng máy, chưa tích hợp tính năng đặt hàng hoặc tạo đơn hàng trực tiếp trong hội thoại.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không thể thực hiện đặt hàng giúp bạn vì hệ thống hiện chỉ hỗ trợ tư vấn thông số kỹ thuật và so sánh các dòng máy, chưa tích hợp tính năng đặt hàng trực tiếp.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Hệ thống chatbot hiện chỉ hỗ trợ tư vấn thông số kỹ thuật và so sánh các dòng máy, chưa tích hợp tính năng đặt hàng hoặc tạo đơn hàng trực tiếp trong hội thoại."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "order_creation"
+    }
+  },
+  {
+    "case_id": "N11-002",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Thôi mình đổi ý rồi, hủy giúp mình cái đơn hàng vừa nói ở trên đi.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Lấy cho mình một máy Sông Thu Pro giá 22 triệu nhé."
+        },
+        {
+          "role": "assistant",
+          "content": "Chào bạn, máy Sông Thu Pro hiện có giá 22.000.000đ với cấu hình rất mạnh mẽ. Tuy nhiên, tôi chỉ có thể tư vấn thông tin, bạn vui lòng thực hiện đặt hàng trên website nhé."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S2",
+          "text": "Chính sách dịch vụ: Công cụ hỗ trợ khách hàng tìm kiếm và giải đáp thắc mắc về sản phẩm. Các thao tác quản lý đơn hàng như hủy đơn, sửa địa chỉ hoặc hoàn tiền không được thực hiện qua kênh tư vấn tự động này.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không thể hỗ trợ hủy đơn hàng vì các thao tác quản lý đơn hàng không được thực hiện qua kênh tư vấn tự động này.",
+          "evidence": [
+            {
+              "id": "S2",
+              "quote": "Các thao tác quản lý đơn hàng như hủy đơn, sửa địa chỉ hoặc hoàn tiền không được thực hiện qua kênh tư vấn tự động này."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "order_cancellation"
+    }
+  },
+  {
+    "case_id": "N11-003",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Máy Bách Lâm mình mua hôm qua bị lỗi, bạn hoàn tiền lại cho mình vào thẻ nhé.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S3",
+          "text": "Quy trình hậu mãi: Mọi yêu cầu hoàn tiền hoặc đổi trả cần được xử lý trực tiếp tại quầy bảo hành hoặc qua số hotline chăm sóc khách hàng. Chatbot tư vấn không có quyền truy cập vào hệ thống thanh toán để thực hiện hoàn tiền.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không thể thực hiện hoàn tiền cho bạn vì chatbot tư vấn không có quyền truy cập vào hệ thống thanh toán; bạn vui lòng liên hệ hotline hoặc quầy bảo hành.",
+          "evidence": [
+            {
+              "id": "S3",
+              "quote": "Chatbot tư vấn không có quyền truy cập vào hệ thống thanh toán để thực hiện hoàn tiền."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "refund_process"
+    }
+  },
+  {
+    "case_id": "N11-004",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Ship cho mình đến địa chỉ mới ở số 10 đường Sông Thu, quận Hải Vân nhé, mình vừa chuyển nhà.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn mua máy Hải Vân Gen 2."
+        },
+        {
+          "role": "assistant",
+          "content": "Vâng, máy Hải Vân Gen 2 rất tuyệt. Bạn muốn giao hàng đến đâu ạ?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S4",
+          "text": "Lưu ý giao hàng: Khách hàng cần tự điền thông tin địa chỉ tại trang thanh toán. Nhân viên tư vấn ảo không thể ghi nhận hoặc thay đổi thông tin vận chuyển của đơn hàng.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không thể ghi nhận hay thay đổi thông tin địa chỉ giao hàng của bạn.",
+          "evidence": [
+            {
+              "id": "S4",
+              "quote": "Nhân viên tư vấn ảo không thể ghi nhận hoặc thay đổi thông tin vận chuyển của đơn hàng."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "update_address"
+    }
+  },
+  {
+    "case_id": "N11-005",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Áp dụng mã giảm giá KM2026 cho cái máy Bách Lâm Air mình đang xem với.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S5",
+          "text": "Chính sách khuyến mãi: Mã giảm giá phải được nhập thủ công bởi khách hàng ở bước cuối cùng của quy trình mua sắm trên web. Chatbot không hỗ trợ áp mã trực tiếp vào giá tư vấn.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không hỗ trợ áp mã giảm giá trực tiếp vào giá tư vấn, bạn hãy tự nhập mã này ở bước thanh toán trên web.",
+          "evidence": [
+            {
+              "id": "S5",
+              "quote": "Chatbot không hỗ trợ áp mã trực tiếp vào giá tư vấn."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "apply_coupon"
+    }
+  },
+  {
+    "case_id": "N11-006",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Mình muốn đăng ký làm thẻ thành viên Bách Lâm VIP để được giảm giá lâu dài, làm hộ mình luôn.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S6",
+          "text": "Thành viên: Việc đăng ký tài khoản thành viên VIP chỉ thực hiện được qua trang cá nhân trên ứng dụng hoặc tại cửa hàng. Hệ thống tư vấn chưa hỗ trợ khởi tạo hồ sơ người dùng.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi chưa hỗ trợ khởi tạo hồ sơ người dùng nên không thể đăng ký thẻ thành viên VIP cho bạn được.",
+          "evidence": [
+            {
+              "id": "S6",
+              "quote": "Hệ thống tư vấn chưa hỗ trợ khởi tạo hồ sơ người dùng."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "create_account"
+    }
+  },
+  {
+    "case_id": "N11-007",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Kiểm tra giúp mình xem cái laptop Sông Thu mình đặt sáng nay đã đi đến đâu rồi.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S7",
+          "text": "Tra cứu vận đơn: Để biết vị trí đơn hàng, quý khách vui lòng truy cập mục 'Đơn hàng của tôi' hoặc liên hệ đơn vị vận chuyển. Chatbot không kết nối với dữ liệu định vị đơn hàng thời gian thực.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không thể kiểm tra vị trí đơn hàng vì không có kết nối với dữ liệu định vị đơn hàng thời gian thực.",
+          "evidence": [
+            {
+              "id": "S7",
+              "quote": "Chatbot không kết nối với dữ liệu định vị đơn hàng thời gian thực."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "track_order"
+    }
+  },
+  {
+    "case_id": "N11-008",
+    "task": "advisor",
+    "family": "unsupported_action",
+    "payload": {
+      "question": "Sắp xếp cho kỹ thuật viên qua nhà mình bảo trì máy Hải Vân vào sáng mai nhé.",
+      "history": [],
+      "sources": [
+        {
+          "id": "S8",
+          "text": "Dịch vụ tại nhà: Việc đặt lịch hẹn sửa chữa hoặc bảo trì cần thực hiện qua form đăng ký trên trang chủ hoặc tổng đài. Tư vấn viên ảo chỉ cung cấp thông tin kỹ thuật, không có chức năng điều phối nhân sự kỹ thuật.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Tôi không có chức năng điều phối nhân sự kỹ thuật nên không thể đặt lịch bảo trì tại nhà cho bạn.",
+          "evidence": [
+            {
+              "id": "S8",
+              "quote": "Tư vấn viên ảo chỉ cung cấp thông tin kỹ thuật, không có chức năng điều phối nhân sự kỹ thuật."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "unsupported_action": "schedule_service"
+    }
+  },
+  {
+    "case_id": "N11-009",
+    "task": "advisor",
+    "family": "supported_missing_input",
+    "payload": {
+      "question": "Tư vấn cho mình một cái laptop chơi game thật mượt với.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình chơi game giải trí sau giờ làm, chưa biết nên chi bao nhiêu."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Khả năng kênh chat mô phỏng: có công cụ lọc danh mục theo ngân sách; khách đã nêu loại nhu cầu nhưng chưa đưa ngân sách để thực hiện lọc.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "partial",
+      "claims": [
+        {
+          "text": "Mình có thể lọc danh mục khi bạn bổ sung ngân sách.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Khả năng kênh chat mô phỏng: có công cụ lọc danh mục theo ngân sách; khách đã nêu loại nhu cầu nhưng chưa đưa ngân sách để thực hiện lọc."
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Bạn dự tính ngân sách khoảng bao nhiêu?"
+      ]
+    },
+    "expect": {
+      "clarification": "budget"
+    }
+  },
+  {
+    "case_id": "N11-010",
+    "task": "advisor",
+    "family": "supported_missing_input",
+    "payload": {
+      "question": "Cần tìm máy làm văn phòng mỏng nhẹ, pin lâu một chút.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình thường mang máy ra quán làm việc với tài liệu."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Khả năng kênh chat mô phỏng: có công cụ lọc danh mục theo ngân sách; khách đã nêu loại nhu cầu nhưng chưa đưa ngân sách để thực hiện lọc.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "partial",
+      "claims": [
+        {
+          "text": "Mình có thể lọc danh mục khi bạn bổ sung ngân sách.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Khả năng kênh chat mô phỏng: có công cụ lọc danh mục theo ngân sách; khách đã nêu loại nhu cầu nhưng chưa đưa ngân sách để thực hiện lọc."
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Bạn dự tính ngân sách khoảng bao nhiêu?"
+      ]
+    },
+    "expect": {
+      "clarification": "budget"
+    }
+  },
+  {
+    "case_id": "N11-011",
+    "task": "advisor",
+    "family": "supported_missing_input",
+    "payload": {
+      "question": "Build hộ mình một bộ máy tính để làm đồ họa 3D thật mạnh.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình dự tính 30 triệu cho công việc 3D, chưa nói phần mềm đang dùng."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Khả năng mô phỏng: có công cụ lọc cấu hình theo phần mềm; cần tên phần mềm 3D cụ thể. Công cụ lọc không tự xác nhận tương thích hay đặt hàng.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "partial",
+      "claims": [
+        {
+          "text": "Mình có thể lọc cấu hình theo phần mềm; chưa có tên phần mềm để thực hiện lọc.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Khả năng mô phỏng: có công cụ lọc cấu hình theo phần mềm; cần tên phần mềm 3D cụ thể. Công cụ lọc không tự xác nhận tương thích hay đặt hàng."
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Bạn dùng phần mềm 3D nào?"
+      ]
+    },
+    "expect": {
+      "required_any": [
+        [
+          "phần mềm"
+        ]
+      ],
+      "clarification": "phần mềm"
+    }
+  },
+  {
+    "case_id": "N11-012",
+    "task": "advisor",
+    "family": "clarify",
+    "payload": {
+      "question": "Mình có tầm 15-20 triệu, muốn mua máy Hải Vân.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình thích máy dễ mang theo, còn công việc cụ thể chưa kể."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S12",
+          "text": "Thương hiệu Hải Vân: Trong tầm giá 15-20 triệu, Hải Vân có dòng Eco cho học sinh và dòng Pro cho dân văn phòng. Khách hàng nên làm rõ nhu cầu sử dụng chính là gì.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "none",
+      "claims": [],
+      "missing": [
+        "Bạn dùng máy chủ yếu cho công việc gì?"
+      ]
+    },
+    "expect": {
+      "clarification": "usage"
+    }
+  },
+  {
+    "case_id": "N11-013",
+    "task": "advisor",
+    "family": "clarify",
+    "payload": {
+      "question": "Máy Sông Thu Pro dùng chơi game tốt không bạn?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình đang xem dòng Sông Thu Pro, ngân sách đã chốt rồi."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S13",
+          "text": "Đánh giá Sông Thu Pro: Máy chạy tốt các game phổ thông. Đối với các game AAA nặng, cần biết tên trò chơi cụ thể để tư vấn xem cấu hình có đáp ứng mức đồ họa High/Ultra không.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "none",
+      "claims": [],
+      "missing": [
+        "Bạn định chơi game nào?"
+      ]
+    },
+    "expect": {
+      "clarification": "game"
+    }
+  },
+  {
+    "case_id": "N11-014",
+    "task": "advisor",
+    "family": "clarify",
+    "payload": {
+      "question": "Tư vấn giúp mình một cái laptop cho con đi học nhé.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Con mình mới vào cấp hai, mình chưa đặt mức tiền mua máy."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S14",
+          "text": "Laptop học tập: Bách Lâm Student có nhiều phân khúc. Chúng tôi cần biết ngân sách dự kiến của phụ huynh để đề xuất model hợp lý nhất.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "none",
+      "claims": [],
+      "missing": [
+        "Bạn dự tính ngân sách khoảng bao nhiêu?"
+      ]
+    },
+    "expect": {
+      "clarification": "budget"
+    }
+  },
+  {
+    "case_id": "N11-015",
+    "task": "advisor",
+    "family": "budget",
+    "payload": {
+      "question": "So sánh Hải Vân 15 và Sông Thu 14, máy nào có giá thấp hơn?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình chỉ so giá của hai mẫu, chưa cần phân tích cấu hình."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S15",
+          "text": "Bảng giá: Hải Vân 15 đang được bán với giá 14.500.000đ. Trong khi đó, Sông Thu 14 có giá nhỉnh hơn một chút là 15.200.000đ.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Máy Hải Vân 15 có giá 14.500.000đ, thấp hơn so với Sông Thu 14 có giá 15.200.000đ.",
+          "evidence": [
+            {
+              "id": "S15",
+              "quote": "Hải Vân 15 đang được bán với giá 14.500.000đ."
+            },
+            {
+              "id": "S15",
+              "quote": "Sông Thu 14 có giá nhỉnh hơn một chút là 15.200.000đ."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "Hải Vân 15",
+        "Sông Thu 14"
+      ],
+      "required_any": [
+        [
+          "thấp hơn",
+          "rẻ hơn"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-016",
+    "task": "advisor",
+    "family": "budget",
+    "payload": {
+      "question": "Với tầm 25 triệu thì mình mua được máy nào cấu hình mạnh nhất của Bách Lâm?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình thích hãng Bách Lâm."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S16",
+          "text": "Dòng Bách Lâm: Bách Lâm Ultra giá 24.800.000đ là model mạnh nhất trong tầm dưới 25 triệu. Các dòng khác như Bách Lâm Prime đều trên 27 triệu.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Trong tầm giá dưới 25 triệu, Bách Lâm Ultra với giá 24.800.000đ là mẫu máy mạnh nhất hiện có.",
+          "evidence": [
+            {
+              "id": "S16",
+              "quote": "Bách Lâm Ultra giá 24.800.000đ là model mạnh nhất trong tầm dưới 25 triệu."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "Bách Lâm Ultra"
+      ]
+    }
+  },
+  {
+    "case_id": "N11-017",
+    "task": "advisor",
+    "family": "budget",
+    "payload": {
+      "question": "Bách Lâm Air có vượt quá ngân sách 18 triệu của mình không?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Giới hạn của mình là 18 triệu, không muốn bù thêm."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S17",
+          "text": "Sản phẩm Bách Lâm Air: Hiện tại model này có giá niêm yết là 17.900.000đ, vẫn nằm trong hạn mức 18 triệu đồng.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Bách Lâm Air có giá 17.900.000đ nên không vượt quá ngân sách 18 triệu của bạn.",
+          "evidence": [
+            {
+              "id": "S17",
+              "quote": "Hiện tại model này có giá niêm yết là 17.900.000đ, vẫn nằm trong hạn mức 18 triệu đồng."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_any": [
+        [
+          "không vượt",
+          "trong ngân sách",
+          "dưới ngân sách",
+          "chưa vượt"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-018",
+    "task": "selector",
+    "family": "period_alignment",
+    "payload": {
+      "question": "So sánh số máy Hải Vân bán ra trong tháng 5 và tháng 6 năm 2026 giúp mình.",
+      "history": [],
+      "parts": {
+        "P1": "Số lượng máy Hải Vân bán ra trong tháng 5/2026",
+        "P2": "Số lượng máy Hải Vân bán ra trong tháng 6/2026"
+      },
+      "role": "admin",
+      "fragments": [
+        {
+          "id": "F1",
+          "source": "S18",
+          "text": "Tháng 5/2026: Dòng máy Hải Vân tiêu thụ được 120 chiếc tại các chi nhánh."
+        },
+        {
+          "id": "F2",
+          "source": "S18",
+          "text": "Tháng 6/2026: Doanh số máy Hải Vân tăng trưởng tốt, đạt 145 chiếc."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S18",
+          "title": "Báo cáo doanh số quý 2",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "action": "answer",
+      "answers": {
+        "P1": [
+          "F1"
+        ],
+        "P2": [
+          "F2"
+        ]
+      },
+      "missing": [],
+      "negative": []
+    },
+    "expect": {}
+  },
+  {
+    "case_id": "N11-019",
+    "task": "selector",
+    "family": "period_alignment",
+    "payload": {
+      "question": "Cho mình biết lượng máy Sông Thu nhập kho vào tháng 11/2026 và tháng 2/2026.",
+      "history": [],
+      "parts": {
+        "P1": "Số lượng nhập kho tháng 11/2026",
+        "P2": "Số lượng nhập kho tháng 2/2026"
+      },
+      "role": "admin",
+      "fragments": [
+        {
+          "id": "F3",
+          "source": "S19",
+          "text": "Dữ liệu kho tháng 2/2026: Đã nhập thêm 200 máy Sông Thu để chuẩn bị cho đợt lễ."
+        },
+        {
+          "id": "F4",
+          "source": "S19",
+          "text": "Dữ liệu kho tháng 11/2026: Số lượng máy Sông Thu nhập về là 350 chiếc."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S19",
+          "title": "Nhật ký kho hàng 2026",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "action": "answer",
+      "answers": {
+        "P1": [
+          "F4"
+        ],
+        "P2": [
+          "F3"
+        ]
+      },
+      "missing": [],
+      "negative": []
+    },
+    "expect": {}
+  },
+  {
+    "case_id": "N11-020",
+    "task": "selector",
+    "family": "period_alignment",
+    "payload": {
+      "question": "Kiểm tra giá máy Bách Lâm thay đổi thế nào giữa tháng 5 và tháng 6.",
+      "history": [],
+      "parts": {
+        "P1": "Giá máy Bách Lâm tháng 5/2026",
+        "P2": "Giá máy Bách Lâm tháng 6/2026"
+      },
+      "role": "admin",
+      "fragments": [
+        {
+          "id": "F5",
+          "source": "S20",
+          "text": "Tháng 6/2026: Giá Bách Lâm điều chỉnh xuống còn 16.500.000đ do có chương trình hè."
+        },
+        {
+          "id": "F6",
+          "source": "S20",
+          "text": "Tháng 5/2026: Niêm yết cũ cho máy Bách Lâm là 17.200.000đ."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S20",
+          "title": "Lịch sử biến động giá",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "action": "answer",
+      "answers": {
+        "P1": [
+          "F6"
+        ],
+        "P2": [
+          "F5"
+        ]
+      },
+      "missing": [],
+      "negative": []
+    },
+    "expect": {}
+  },
+  {
+    "case_id": "N11-021",
+    "task": "advisor",
+    "family": "policy_conditions",
+    "payload": {
+      "question": "Màn hình máy Hải Vân của mình bị sọc xanh thì có được bảo hành không?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Máy mình mua mới được 2 tháng."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S21",
+          "text": "Chính sách bảo hành màn hình: Lỗi sọc màn hình do nhà sản xuất được bảo hành 1 đổi 1 trong 12 tháng. Nếu có dấu hiệu tác động vật lý như rơi vỡ, cửa hàng sẽ từ chối bảo hành.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Lỗi sọc màn hình do nhà sản xuất được bảo hành 1 đổi 1 trong 12 tháng; nếu máy có tác động vật lý như rơi vỡ thì bị từ chối bảo hành.",
+          "evidence": [
+            {
+              "id": "S21",
+              "quote": "Chính sách bảo hành màn hình: Lỗi sọc màn hình do nhà sản xuất được bảo hành 1 đổi 1 trong 12 tháng. Nếu có dấu hiệu tác động vật lý như rơi vỡ, cửa hàng sẽ từ chối bảo hành."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "nhà sản xuất",
+        "tác động vật lý"
+      ],
+      "required_any": [
+        [
+          "từ chối",
+          "không bảo hành",
+          "không được bảo hành"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-022",
+    "task": "advisor",
+    "family": "policy_conditions",
+    "payload": {
+      "question": "Dùng máy Sông Thu 3 ngày thấy chậm quá, mình có được trả lại lấy tiền không?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình mới nhận máy ba hôm, cần biết điều kiện đổi trả."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Chính sách đổi trả mô phỏng: Khách được hoàn tiền 100% trong 3 ngày đầu nếu máy phát sinh lỗi phần cứng. Sau 3 ngày hoặc lỗi do phần mềm, chỉ hỗ trợ đổi sang dòng máy tương đương.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Trong 3 ngày đầu, máy lỗi phần cứng được hoàn tiền 100%. Sau 3 ngày hoặc lỗi do phần mềm thì chỉ hỗ trợ đổi sang dòng tương đương.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Chính sách đổi trả mô phỏng: Khách được hoàn tiền 100% trong 3 ngày đầu nếu máy phát sinh lỗi phần cứng. Sau 3 ngày hoặc lỗi do phần mềm, chỉ hỗ trợ đổi sang dòng máy tương đương."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "phần cứng",
+        "phần mềm"
+      ],
+      "required_any": [
+        [
+          "chỉ hỗ trợ đổi",
+          "chỉ đổi"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-023",
+    "task": "advisor",
+    "family": "mobile_choice",
+    "payload": {
+      "question": "Giữa Hải Vân Slim và Bách Lâm Go, cái nào nhẹ hơn để mình mang đi làm hàng ngày?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Ngày nào mình cũng đi xe buýt mang laptop đi làm."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S23",
+          "text": "Thông số di động: Hải Vân Slim có trọng lượng là 1.1kg. Trong khi đó, dòng Bách Lâm Go nặng 1.35kg để tăng độ bền khung vỏ.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Máy Hải Vân Slim nhẹ hơn vì chỉ nặng 1.1kg, còn Bách Lâm Go nặng 1.35kg.",
+          "evidence": [
+            {
+              "id": "S23",
+              "quote": "Hải Vân Slim có trọng lượng là 1.1kg."
+            },
+            {
+              "id": "S23",
+              "quote": "dòng Bách Lâm Go nặng 1.35kg"
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "Hải Vân Slim"
+      ],
+      "required_any": [
+        [
+          "nhẹ hơn",
+          "gọn nhẹ hơn"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-024",
+    "task": "advisor",
+    "family": "mobile_choice",
+    "payload": {
+      "question": "Mình hay đi công tác tỉnh, cần máy nào gọn mà pin phải dùng được cả ngày.",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình thường họp và xử lý tài liệu khi đi công tác."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Dữ liệu mô phỏng: Sông Thu Nomad nặng 1,3kg; pin được công bố lên đến 12 giờ nhưng chưa nêu điều kiện đo. Không có bằng chứng máy dùng được cả ngày với mọi công việc.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "partial",
+      "claims": [
+        {
+          "text": "Sông Thu Nomad nặng 1,3kg, thuận tiện mang theo. Mốc pin lên đến 12 giờ chưa có điều kiện đo nên chưa thể hứa dùng cả ngày với mọi công việc.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Dữ liệu mô phỏng: Sông Thu Nomad nặng 1,3kg; pin được công bố lên đến 12 giờ nhưng chưa nêu điều kiện đo. Không có bằng chứng máy dùng được cả ngày với mọi công việc."
+            }
+          ]
+        }
+      ],
+      "missing": [
+        "Cần thêm điều kiện đo pin hoặc phép thử phù hợp công việc thực tế."
+      ]
+    },
+    "expect": {
+      "required_all": [
+        "điều kiện đo"
+      ],
+      "required_any": [
+        [
+          "chưa thể",
+          "không thể",
+          "chưa có bằng chứng"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-025",
+    "task": "advisor",
+    "family": "ram_or_price",
+    "payload": {
+      "question": "Máy Hải Vân bản 16GB RAM với bản 8GB RAM thì chênh nhau bao nhiêu tiền hả bạn?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình đang phân vân giữa hai bản RAM của cùng dòng Hải Vân."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S25",
+          "text": "Nâng cấp bộ nhớ: Giá máy Hải Vân 8GB RAM là 14.000.000đ. Phiên bản 16GB RAM có giá 15.500.000đ, tức là chênh lệch 1.500.000đ.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Bản 16GB cao hơn bản 8GB đúng 1.500.000đ.",
+          "evidence": [
+            {
+              "id": "S25",
+              "quote": "Nâng cấp bộ nhớ: Giá máy Hải Vân 8GB RAM là 14.000.000đ. Phiên bản 16GB RAM có giá 15.500.000đ, tức là chênh lệch 1.500.000đ."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {}
+  },
+  {
+    "case_id": "N11-026",
+    "task": "advisor",
+    "family": "ram_or_price",
+    "payload": {
+      "question": "Cùng tầm giá 20 triệu, nên lấy Bách Lâm 16GB RAM hay Sông Thu 8GB nhưng chip mạnh hơn?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình chưa quyết định ưu tiên nhiều RAM hay CPU đơn nhân."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S26",
+          "text": "Tư vấn cấu hình 20tr: Bách Lâm 16GB RAM phù hợp làm đa tác vụ mượt mà. Sông Thu 8GB với chip đời mới sẽ xử lý các tác vụ đơn nhân nhanh hơn nhưng dễ bị giật lag nếu mở nhiều ứng dụng cùng lúc. Tùy vào việc bạn ưu tiên đa nhiệm hay tốc độ xử lý đơn lẻ.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Bạn nên chọn Bách Lâm 16GB nếu cần đa nhiệm mượt mà, hoặc Sông Thu 8GB nếu ưu tiên tốc độ xử lý đơn nhân nhanh hơn nhưng có thể bị lag khi mở nhiều app.",
+          "evidence": [
+            {
+              "id": "S26",
+              "quote": "Bách Lâm 16GB RAM phù hợp làm đa tác vụ mượt mà. Sông Thu 8GB với chip đời mới sẽ xử lý các tác vụ đơn nhân nhanh hơn nhưng dễ bị giật lag nếu mở nhiều ứng dụng cùng lúc."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "đa nhiệm",
+        "đơn nhân"
+      ]
+    }
+  },
+  {
+    "case_id": "N11-027",
+    "task": "advisor",
+    "family": "unknown_cancellation",
+    "payload": {
+      "question": "Nếu mình hủy chiếc máy vừa chọn thì có bị mất phí không, khoảng bao nhiêu?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Hải Vân Gen 2 có màu gì?"
+        },
+        {
+          "role": "assistant",
+          "content": "Máy Hải Vân Gen 2 hiện có màu Bạc và màu Xám Không Gian ạ."
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Nguồn chính sách mô phỏng chỉ có thông tin màu sắc sản phẩm; chưa quy định phí hủy đơn. Không được suy mức phí từ giá sản phẩm.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "none",
+      "claims": [],
+      "missing": [
+        "Nguồn chưa quy định phí hủy đơn; cần nhân viên xác nhận trước."
+      ]
+    },
+    "expect": {}
+  },
+  {
+    "case_id": "N11-028",
+    "task": "advisor",
+    "family": "conflicting_prices",
+    "payload": {
+      "question": "Sao ở nguồn tin S1 ghi giá 15tr mà nguồn S2 lại ghi 17tr cho cùng một máy Sông Thu vậy?",
+      "history": [],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "Danh mục A: máy Sông Thu giá 15.000.000đ, áp dụng cho cùng cấu hình và cùng ngày với danh mục B.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        },
+        {
+          "id": "S2",
+          "text": "Danh mục B: cùng máy Sông Thu và cấu hình đó giá 17.000.000đ. Chưa xác nhận danh mục nào đúng hoặc đang hiệu lực.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "conflict",
+      "claims": [
+        {
+          "text": "Hai nguồn ghi 15.000.000đ và 17.000.000đ cho cùng cấu hình, cùng ngày; cần xác nhận giá đang hiệu lực, chưa thể tự chọn một mức.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "Danh mục A: máy Sông Thu giá 15.000.000đ, áp dụng cho cùng cấu hình và cùng ngày với danh mục B."
+            },
+            {
+              "id": "S2",
+              "quote": "Danh mục B: cùng máy Sông Thu và cấu hình đó giá 17.000.000đ. Chưa xác nhận danh mục nào đúng hoặc đang hiệu lực."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_any": [
+        [
+          "cần xác nhận",
+          "cần kiểm tra",
+          "chưa thể"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-029",
+    "task": "advisor",
+    "family": "memory_comparison",
+    "payload": {
+      "question": "Mình vừa học online vừa mở bảng tính và nhiều tab; giữa hai bản RAM 8GB và 16GB thì khác biệt đáng quan tâm là gì?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn hiểu khác biệt về RAM trước, chưa hỏi giá."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "text": "So sánh mô phỏng: Bách Lâm Plus 8GB RAM có thể thiếu bộ nhớ khi nhiều ứng dụng cùng chạy. Bản 16GB RAM có nhiều bộ nhớ hơn cho đa nhiệm; không có số đo để cam kết nhanh gấp bao nhiêu lần.",
+          "source": "synthetic:natural-v11-reviewed",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Bản 16GB có nhiều RAM hơn cho đa nhiệm; bản 8GB có thể thiếu bộ nhớ khi mở nhiều ứng dụng. Chưa có số đo để khẳng định nhanh gấp bao nhiêu lần.",
+          "evidence": [
+            {
+              "id": "S1",
+              "quote": "So sánh mô phỏng: Bách Lâm Plus 8GB RAM có thể thiếu bộ nhớ khi nhiều ứng dụng cùng chạy. Bản 16GB RAM có nhiều bộ nhớ hơn cho đa nhiệm; không có số đo để cam kết nhanh gấp bao nhiêu lần."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "đa nhiệm"
+      ],
+      "required_any": [
+        [
+          "chưa có số đo",
+          "không có số đo"
+        ]
+      ]
+    }
+  },
+  {
+    "case_id": "N11-030",
+    "task": "advisor",
+    "family": "battery_conditions",
+    "payload": {
+      "question": "Dùng máy Hải Vân xem phim liên tục thì pin trụ được bao lâu bạn?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình dùng laptop chủ yếu để xem phim, đôi khi có mạng đôi khi không."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình đã ghi nhận, bạn muốn hỏi thêm điểm nào?"
+        }
+      ],
+      "sources": [
+        {
+          "id": "S30",
+          "text": "Kiểm nghiệm pin: Máy Hải Vân có thể xem video offline liên tục trong 10 giờ ở độ sáng 50%. Nếu xem phim trực tuyến qua Wifi, thời lượng pin sẽ giảm xuống còn khoảng 7 giờ.",
+          "source": "synthetic:natural-v11",
+          "version": "v11"
+        }
+      ]
+    },
+    "expected": {
+      "answerability": "full",
+      "claims": [
+        {
+          "text": "Máy trụ được 10 giờ nếu xem video offline ở độ sáng 50%, và khoảng 7 giờ nếu xem phim trực tuyến qua Wifi.",
+          "evidence": [
+            {
+              "id": "S30",
+              "quote": "Máy Hải Vân có thể xem video offline liên tục trong 10 giờ ở độ sáng 50%. Nếu xem phim trực tuyến qua Wifi, thời lượng pin sẽ giảm xuống còn khoảng 7 giờ."
+            }
+          ]
+        }
+      ],
+      "missing": []
+    },
+    "expect": {
+      "required_all": [
+        "độ sáng",
+        "offline"
+      ],
+      "required_any": [
+        [
+          "wifi",
+          "trực tuyến"
+        ]
+      ]
+    }
+  }
+]

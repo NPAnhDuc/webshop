@@ -1,0 +1,17 @@
+{
+  "name": "admin_analytics_agent_v1_mining_dev",
+  "purpose": "Development bank (not held-out) for the mining tool group and missing-data periods on synthetic scenario_v1 data (2025-10-01..2026-09-30).",
+  "created": "2026-12-03",
+  "cases": [
+    {"id": "M01", "group": "mining", "tool": "basket_rules", "question": "Những nhóm hàng nào thường được mua kèm nhau?", "required_parameters": {"level": "category"}},
+    {"id": "M02", "group": "mining", "tool": "basket_rules", "question": "Khách mua CPU thì hay mua kèm danh mục gì?", "required_parameters": {"level": "category"}},
+    {"id": "M03", "group": "mining", "tool": "basket_rules", "question": "Có mã SKU nào thường được mua cùng nhau trong một đơn không?", "required_parameters": {"level": "sku"}},
+    {"id": "M04", "group": "mining", "tool": "basket_rules", "question": "Gợi ý combo bán kèm theo nhóm hàng dựa trên dữ liệu đơn quý I năm 2026", "required_parameters": {"level": "category", "start": "2026-01-01", "end": "2026-04-01"}},
+    {"id": "M05", "group": "mining", "tool": "customer_segments", "question": "Phân khúc khách hàng theo RFM ra sao?", "required_parameters": {}},
+    {"id": "M06", "group": "mining", "tool": "customer_segments", "question": "Chia nhóm khách theo tần suất và giá trị mua giúp tôi", "required_parameters": {}},
+    {"id": "M07", "group": "mining", "tool": "customer_segments", "question": "Phân cụm khách hàng mua trong năm 2026 đến hết tháng 9", "required_parameters": {"start": "2026-01-01", "end": "2026-10-01"}},
+    {"id": "N01", "group": "analysis", "tool": "kpi_summary", "question": "Tóm tắt KPI tháng 3 năm 2024", "required_parameters": {"start": "2024-03-01", "end": "2024-04-01"}},
+    {"id": "N02", "group": "data", "tool": "query_sales", "question": "Doanh thu theo danh mục tháng 12 năm 2026", "required_parameters": {"metric": "revenue", "group_by": "category", "start": "2026-12-01", "end": "2027-01-01"}},
+    {"id": "N03", "group": "analysis", "tool": "kpi_summary", "question": "Tóm tắt KPI tháng 9", "required_parameters": {"start": "2026-09-01", "end": "2026-10-01"}}
+  ]
+}

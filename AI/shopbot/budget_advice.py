@@ -12,9 +12,11 @@ from .retrieval import normalize
 
 # Customer wording that asks the shop to pick products for them.
 ASKS_FOR_PICK = re.compile(r'\b(?:goi y|tu van|nen mua|nen chon|nen lay|chon giup|chon dum|tim giup|tim dum|tim (?:may|con|mau|laptop)'
-                           r'|kiem (?:may|con|giup)|recommend|co [a-z0-9 ]{1,30}? nao|(?:may|con|mau|laptop) nao|mua (?:may|con|laptop|man hinh))\b')
+                           r'|kiem (?:may|con|giup)|recommend|co [a-z0-9 ]{1,30}? nao|(?:may|con|mau|laptop) nao|mua (?:may|con|laptop|man hinh)'
+                           r'|(?:cho (?:toi|minh)|(?:toi |minh )?muon|tim)\s+(?:mot |chiec |con )?(?:laptop|may|chuot|ssd|ram|man hinh|ban phim)'
+                           r'|co (?:laptop|chuot|ssd|ram|man hinh|ban phim)\s+(?:duoi|toi da|khong qua))\b')
 MONEY = re.compile(r'(?P<bound>khoang|tam|tam khoang|quanh|duoi|nho hon|toi da|khong qua|khong vuot qua|tren|tu|hon)?\s*'
-                   r'(?P<number>\d+(?:[.,]\d+)?)\s*(?P<unit>trieu|tr|cu)(?![a-z])')
+                   r'(?P<number>\d+(?:[.,]\d+)?)\s*(?P<unit>trieu|tr|cu|nghin|ngan|k)(?![a-z])')
 # Category nouns, most specific first; "máy"/"con máy" alone means a laptop in this catalog.
 CATEGORIES = [
     ('video-card', r'\b(?:card (?:man hinh|do hoa)|vga|gpu rtx|rtx)\b', 'card đồ hoạ'),
@@ -25,6 +27,7 @@ CATEGORIES = [
     ('motherboard', r'\b(?:mainboard|bo mach chu|main)\b', 'mainboard'),
     ('power-supply', r'\b(?:nguon|psu)\b', 'nguồn'),
     ('mouse', r'\b(?:chuot)\b', 'chuột'),
+    ('keyboard', r'\b(?:ban phim)\b', 'bàn phím'),
     ('case', r'\b(?:case|vo may)\b', 'vỏ case'),
     ('laptop', r'\b(?:laptop|may tinh xach tay|notebook|may)\b', 'laptop'),
 ]
@@ -40,18 +43,20 @@ def vnd(amount):
 
 def money(match):
     value = float(match['number'].replace(',', '.'))
-    return int(round(value * 1_000_000))
+    return int(round(value * (1_000 if match['unit'] in ('nghin','ngan','k') else 1_000_000)))
 
 
 def request(question):
     """(category, label, low, high, budget) for a pick-with-budget request, else None."""
     q = normalize(question)
-    found = list(MONEY.finditer(q))
+    # "4K"/"2K"/"8K" are screen resolutions, not 4.000 VND: a thousands unit only counts from 10 up.
+    found = [m for m in MONEY.finditer(q)
+             if not (m['unit'] in ('nghin', 'ngan', 'k') and float(m['number'].replace(',', '.')) < 10)]
     if len(found) != 1 or not ASKS_FOR_PICK.search(q):
         return None
     m = found[0]
     budget = money(m)
-    if not 1_000_000 <= budget <= 200_000_000:
+    if not 10_000 <= budget <= 200_000_000:
         return None
     bound = m['bound'] or ''
     if bound in ('duoi', 'nho hon'):
@@ -158,7 +163,8 @@ def advise(question, db_path):
                 picks.append(f"Màn hình nét hơn gần ngân sách nhất: {_line(0, sharper[0])[3:]}")
     else:
         head = f"Hiện shop không có {label} nào còn hàng trong tầm {band}."
-        nearest = sorted([p for p in items if p['stock'] > 0], key=lambda p: abs(p['price'] - budget))[:2]
+        nearest = ([] if bound in ('duoi','nho hon','toi da','khong qua','khong vuot qua') else
+                   sorted([p for p in items if p['stock'] > 0], key=lambda p: abs(p['price'] - budget))[:2])
         picks = (['Gần ngân sách nhất:'] + [_line(i + 1, p) for i, p in enumerate(nearest)]) if nearest else []
     return dict(answer='\n\n'.join(x for x in [head, '\n'.join(picks), NOTE] if x),
                 rows=[dict(name=p['name'], price=p['price'], stock=p['stock']) for p in available[:3]],

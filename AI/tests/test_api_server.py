@@ -18,6 +18,7 @@ def server(monkeypatch):
     monkeypatch.setenv('AI_INTERNAL_KEY','test-internal-key')
     import api_server
     api_server=importlib.reload(api_server)
+    monkeypatch.setattr(api_server,'web_product_cards',lambda products:products)
     engine=FakeEngine();monkeypatch.setattr(api_server,'get_engine',lambda:engine)
     return api_server,engine,TestClient(api_server.app)
 
@@ -141,3 +142,42 @@ def test_no_cors_by_default_and_errors_do_not_leak(server,monkeypatch):
     response=client.post('/api/chat/admin',json=dict(query='Q'),headers=KEY)
     assert response.status_code==500 and 'secret' not in response.text
     assert 'database' not in client.get('/health').json()
+
+
+class FakeAgent:
+    def __init__(self, fail=None): self.calls, self.fail = [], fail
+    def answer(self, question, session_id):
+        self.calls.append((question, session_id))
+        if self.fail: raise self.fail
+        return dict(thoughtSummary='agent', insight='Phát hiện: 1 [Nguồn: x]', chartSpec=dict(type='bar'),
+                    analysis=dict(engine='analytics_agent'), sources=[])
+
+
+def test_admin_uses_the_agent_when_enabled(server, monkeypatch):
+    api_server, engine, client = server
+    monkeypatch.setenv('ADMIN_ENGINE', 'agent')
+    agent = FakeAgent(); monkeypatch.setattr(api_server, 'admin_agent', agent)
+    body = client.post('/api/chat/admin', json=dict(query='Doanh thu?', sessionId='admin-session-1'), headers=KEY).json()
+    assert body['insight'] == 'Phát hiện: 1' and body['chartSpec'] == {'type': 'bar'}
+    assert agent.calls == [('Doanh thu?', 'admin-session-1')] and not engine.calls
+    assert client.get('/health').json()['adminEngine'] == 'agent'
+
+
+def test_admin_falls_back_to_the_engine_when_the_agent_fails(server, monkeypatch):
+    api_server, engine, client = server
+    monkeypatch.setenv('ADMIN_ENGINE', 'agent')
+    monkeypatch.setattr(api_server, 'admin_agent', FakeAgent(fail=RuntimeError('C:/secret/ollama down')))
+    response = client.post('/api/chat/admin', json=dict(query='Doanh thu?'), headers=KEY)
+    assert response.status_code == 200 and response.json()['insight'] == 'admin:1'
+    assert response.json()['analysis']['agentFallback'] == 'RuntimeError' and 'secret' not in response.text
+
+
+def test_admin_keeps_the_engine_by_default_and_checks_session_ids(server, monkeypatch):
+    api_server, engine, client = server
+    monkeypatch.delenv('ADMIN_ENGINE', raising=False)
+    agent = FakeAgent(); monkeypatch.setattr(api_server, 'admin_agent', agent)
+    assert client.post('/api/chat/admin', json=dict(query='Q'), headers=KEY).json()['insight'] == 'admin:1'
+    assert not agent.calls and client.get('/health').json()['adminEngine'] == 'engine'
+    monkeypatch.setenv('ADMIN_ENGINE', 'agent')
+    assert client.post('/api/chat/admin', json=dict(query='Q', sessionId='bad id!'), headers=KEY).status_code == 400
+    assert not agent.calls

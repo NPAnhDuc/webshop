@@ -233,8 +233,9 @@ def _operation(q: str, filtered: bool) -> tuple[str | None, str | None]:
         return "target_difference", None
 
     comparison_terms = r"(?:chenh(?:\s+(?:lech|nhau))?|lech|tang|giam|thay doi|bien dong)"
-    if ((re.search(r"\btong\b", q) or re.search(r"\bgop\s+chi phi\b", q))
-            and len(list(MENTION.finditer(q))) >= 2
+    if ((re.search(r"\btong\b", q) or re.search(r"\bgop\s+chi phi\b", q)
+         or re.match(r"^\s*tinh\s+(?:doanh thu|gia von|loi nhuan gop|lai gop|chi phi van hanh)\b",q))
+            and len(list(MENTION.finditer(q))) >= 1
             and not re.search(rf"\b{comparison_terms}\b", q)):
         return "total", None
 
@@ -444,6 +445,31 @@ def calc_request(question, role, scope) -> dict | None:
         return None
     return {"operation": "rank", "metric": metric, "entity": entity, "periods": mentions,
             "direction": direction, "limit": count, "reference_date": reference.isoformat()}
+
+
+def comparison_followup(question,role,scope,previous):
+    """Resolve an omitted metric/first period only after a single-period SQL answer."""
+    if role!='admin' or not isinstance(scope,dict) or not isinstance(previous,dict):return None
+    q=normalize(question)
+    if not re.match(r'^\s*(?:con\s+)?so voi\b',q) or _metric(q) is not None:return None
+    if _operation(q,False)[0] not in {'difference','pct_change'}:return None
+    if previous.get('source')!='sql' or previous.get('metric') not in FIELD_BY_METRIC:return None
+    period=previous.get('period','')
+    if not isinstance(period,str) or not re.fullmatch(r'20\d{2}-(?:0[1-9]|1[0-2]|Q[1-4])',period):return None
+    current=list(scope.get('months',[]))+list(scope.get('quarters',[]))
+    if len(current)!=1 or ('-Q' in current[0])!=('-Q' in period):return None
+    # Relative periods have a different reference clock; do not guess it here.
+    if len(list(MENTION.finditer(q)))!=1 or re.search(r'\b(?:truoc|sau|nay|hien tai)\b',q):return None
+    reference=date.fromisoformat(scope.get('reference_date',date.today().isoformat()))
+    if not _validated_period(period,reference):return None
+    if period[:4]!=str(reference.year) and not re.search(r'\b20\d{2}\b',q):return None
+    metric=previous['metric']
+    continuation=re.sub(r'^\s*con\s+','',q)
+    expanded=f'{FIELD_BY_METRIC[metric][2]} {_label(period)} {continuation}'
+    request=calc_request(expanded,role,scope)
+    if request and request.get('metric')==metric and request.get('periods')==[period,current[0]]:
+        return request
+    return None
 
 
 def _label(period: str) -> str:

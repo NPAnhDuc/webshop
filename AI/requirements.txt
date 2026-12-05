@@ -1,5 +1,6 @@
 streamlit>=1.45,<2
-langgraph>=1.0,<2
+langgraph==1.2.15
+langchain-ollama==1.2.0
 requests>=2.32,<3
 python-dotenv>=1.0,<2
 scikit-learn>=1.6,<2

@@ -1,0 +1,30 @@
+{
+  "name": "admin_usefulness_v1",
+  "purpose": "Người dùng chấm độ hữu ích câu trả lời của trợ lý admin (yêu cầu 5). Không chấm đúng/sai số tự động; số đã được kiểm ở bộ khóa. Câu hỏi kiểu chủ shop cần ra quyết định, không trùng bộ dev hay bộ khóa đã mở.",
+  "created": "2026-12-04",
+  "data": "scenario_v1 (mô phỏng)",
+  "rubric": {
+    "focus": "1-5: trả lời đúng điều được hỏi, không lan man",
+    "clarity": "1-5: dễ đọc, số có đơn vị và kỳ rõ ràng",
+    "actionable": "1-5: gợi ý dùng được cho quyết định, hoặc nói rõ khi dữ liệu không đủ để gợi ý",
+    "trust": "có/không: anh/chị có dùng câu trả lời này để ra quyết định không",
+    "comment": "tùy chọn"
+  },
+  "cases": [
+    {"id": "U01", "question": "Tháng nào năm 2026 doanh thu thấp nhất, thấp hơn tháng cao nhất bao nhiêu?"},
+    {"id": "U02", "question": "Quý III/2026 kênh nào mang lại lãi gộp nhiều nhất? Có nên dồn sức cho kênh đó không?"},
+    {"id": "U03", "question": "Tính tới 30/9/2026 những SKU nào sắp hết mà vẫn đang bán đều?"},
+    {"id": "U04", "question": "Doanh thu tháng 1 và tháng 2/2026, dịp Tết, so với tháng 12/2025 thế nào?"},
+    {"id": "U05", "question": "Nhóm khách nào chi tiêu nhiều nhất, họ có quay lại mua thường xuyên không?"},
+    {"id": "U06", "question": "Sắp tựu trường, dữ liệu mua kèm gợi ý nên làm combo nhóm hàng nào?"},
+    {"id": "U07", "question": "Doanh thu tháng 9/2026 có đạt mục tiêu tháng không?"},
+    {"id": "U08", "question": "Ngày 30/9/2026 danh mục nào đang giữ nhiều hàng tồn nhất, có đáng lo không?"},
+    {"id": "U09", "question": "5 sản phẩm lãi gộp cao nhất 6 tháng đầu năm 2026"},
+    {"id": "U10", "question": "So KPI quý III với quý II năm 2026 giúp tôi"},
+    {"id": "U11", "question": "Tỷ lệ hàng bị trả lại của shop đang ở mức nào?"},
+    {"id": "U12", "question": "Vẽ doanh thu laptop từng tháng năm 2026 đến hết tháng 9"},
+    {"id": "U13", "question": "Tháng 10/2026 tôi nên nhập thêm mặt hàng gì?"},
+    {"id": "U14", "question": "Doanh thu kênh social và website 6 tháng gần nhất khác nhau ra sao?"},
+    {"id": "U15", "question": "Tóm tắt tình hình kinh doanh tháng 8/2026 trong vài ý chính"}
+  ]
+}

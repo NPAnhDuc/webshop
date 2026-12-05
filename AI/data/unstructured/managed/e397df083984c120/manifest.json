@@ -4142,5 +4142,51 @@
     "data_kind": "demo",
     "authority": "shop_document",
     "sha256": "c037b6550905ea22481fa00f47240230bac043459c09c171a7fc5a9f974a5d2a"
+  },
+  {
+    "document_id": "tech-office-memory-20261118",
+    "title": "RAM cho công việc văn phòng và đa nhiệm",
+    "source": "tech-office-memory-20261118-v1.md",
+    "version": 1,
+    "text": "# RAM cho công việc văn phòng và đa nhiệm\n\nHP khuyến nghị 16GB RAM cho văn phòng và đa nhiệm: nhiều ứng dụng, bảng tính lớn, họp video.\n\n8GB phù hợp việc cơ bản như email, duyệt web và soạn văn bản, nhưng có thể chậm khi mở nhiều tab hoặc tệp lớn.\n\nTrước nâng cấp, kiểm tra RAM hàn hay tháo rời, loại RAM và dung lượng tối đa của máy. Không xác nhận khả năng nâng cấp SKU cụ thể.\n\nNguồn: https://www.hp.com/us-en/tech-takes/laptops/glossary/memory-storage.html\n\nĐối chiếu: 18/11/2026. Diễn giải ngắn bằng tiếng Việt; không sao chép toàn bài. Quyền tái sử dụng: chưa xác minh; nội dung gốc thuộc chủ sở hữu.",
+    "doc_type": "buying_guide",
+    "category": "memory",
+    "audience": "customer",
+    "effective_from": "2026-11-18",
+    "effective_to": null,
+    "status": "approved",
+    "data_kind": "demo",
+    "authority": "external_reference",
+    "sha256": "e6e91b36976930ab867776a48a6e267a6a844386ce6ae99f284aa76fb4b12f08",
+    "source_urls": [
+      "https://www.hp.com/us-en/tech-takes/laptops/glossary/memory-storage.html"
+    ],
+    "retrieved_at": "2026-11-18",
+    "license_status": "chưa xác minh quyền tái sử dụng; chủ sở hữu giữ bản quyền",
+    "transformation": "Tóm tắt, diễn giải tiếng Việt; không sao chép toàn bài",
+    "approved_for_shop_sales": false
+  },
+  {
+    "document_id": "tech-cpu-cooling-20261118",
+    "title": "Tản nhiệt khí và tản nhiệt nước cho CPU",
+    "source": "tech-cpu-cooling-20261118-v1.md",
+    "version": 1,
+    "text": "# Tản nhiệt khí và tản nhiệt nước cho CPU\n\nIntel mô tả hai cách đưa nhiệt khỏi CPU:\n\nTản nhiệt khí: đế tiếp xúc → ống dẫn nhiệt → lá tản nhiệt → quạt.\n\nTản nhiệt nước: waterblock → chất lỏng trong ống → radiator và quạt → trở lại waterblock.\n\nTản nước có dạng AIO hoặc vòng custom. Cần xét kích thước, vật liệu và bố trí quạt; không mặc định một loại phù hợp mọi máy. Chưa xác nhận tương thích CPU, socket hoặc case cụ thể.\n\nNguồn: https://www.intel.com/content/www/us/en/gaming/resources/cpu-cooler-liquid-cooling-vs-air-cooling.html\n\nĐối chiếu: 18/11/2026. Diễn giải ngắn bằng tiếng Việt; không sao chép toàn bài. Quyền tái sử dụng: chưa xác minh; nội dung gốc thuộc chủ sở hữu.",
+    "doc_type": "glossary",
+    "category": "cpu",
+    "audience": "customer",
+    "effective_from": "2026-11-18",
+    "effective_to": null,
+    "status": "approved",
+    "data_kind": "demo",
+    "authority": "external_reference",
+    "sha256": "b67c7cac71d57c22c43430d837c403fff719940ebc6f704005e63c902aeb4e6e",
+    "source_urls": [
+      "https://www.intel.com/content/www/us/en/gaming/resources/cpu-cooler-liquid-cooling-vs-air-cooling.html"
+    ],
+    "retrieved_at": "2026-11-18",
+    "license_status": "chưa xác minh quyền tái sử dụng; chủ sở hữu giữ bản quyền",
+    "transformation": "Tóm tắt, diễn giải tiếng Việt; không sao chép toàn bài",
+    "approved_for_shop_sales": false
   }
 ]

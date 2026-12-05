@@ -1,0 +1,239 @@
+{
+  "database": "AI/data/business_sql/scenario_v1/shop.sqlite",
+  "sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
+  "case_count": 6,
+  "answers": {
+    "N07": {
+      "rows": [
+        {
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "name": "MSI Modern 15 B12M",
+          "units": 7,
+          "revenue": 100630000
+        },
+        {
+          "sku": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+          "name": "Acer Nitro 5 AN515-58-59JP",
+          "units": 3,
+          "revenue": 56133000
+        },
+        {
+          "sku": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+          "name": "Lenovo LOQ Gaming 15IRH8",
+          "units": 3,
+          "revenue": 51975000
+        },
+        {
+          "sku": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+          "name": "MSI RTX 4070 Ti SUPER 16G VENTUS 3X BLACK OC",
+          "units": 3,
+          "revenue": 42600000
+        },
+        {
+          "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+          "units": 3,
+          "revenue": 38250000
+        }
+      ],
+      "key_numbers": [
+        7
+      ]
+    },
+    "M01": {
+      "transactions": 376,
+      "rules": [
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "motherboard"
+          ],
+          "count": 14,
+          "support": 0.03723404255319149,
+          "confidence": 0.3181818181818182,
+          "lift": 4.984848484848485
+        },
+        {
+          "antecedent": [
+            "motherboard"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 14,
+          "support": 0.03723404255319149,
+          "confidence": 0.5833333333333334,
+          "lift": 4.984848484848485
+        },
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "cpu"
+          ],
+          "count": 8,
+          "support": 0.02127659574468085,
+          "confidence": 0.18181818181818182,
+          "lift": 2.734545454545455
+        },
+        {
+          "antecedent": [
+            "cpu"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 8,
+          "support": 0.02127659574468085,
+          "confidence": 0.32,
+          "lift": 2.7345454545454544
+        },
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "internal-hard-drive"
+          ],
+          "count": 9,
+          "support": 0.023936170212765957,
+          "confidence": 0.20454545454545456,
+          "lift": 2.1363636363636367
+        },
+        {
+          "antecedent": [
+            "internal-hard-drive"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 9,
+          "support": 0.023936170212765957,
+          "confidence": 0.25,
+          "lift": 2.1363636363636362
+        },
+        {
+          "antecedent": [
+            "laptop"
+          ],
+          "consequent": [
+            "mouse"
+          ],
+          "count": 63,
+          "support": 0.1675531914893617,
+          "confidence": 0.3795180722891566,
+          "lift": 1.5020925808497145
+        },
+        {
+          "antecedent": [
+            "mouse"
+          ],
+          "consequent": [
+            "laptop"
+          ],
+          "count": 63,
+          "support": 0.1675531914893617,
+          "confidence": 0.6631578947368421,
+          "lift": 1.5020925808497145
+        }
+      ],
+      "top_rule": {
+        "antecedent": [
+          "memory"
+        ],
+        "consequent": [
+          "motherboard"
+        ],
+        "count": 14,
+        "support": 0.03723404255319149,
+        "confidence": 0.3181818181818182,
+        "lift": 4.984848484848485
+      },
+      "rule_count": 8,
+      "optional_numbers": {
+        "transactions": 376
+      },
+      "no_qualifying_rules": false,
+      "key_numbers": [
+        0.3181818181818182,
+        4.984848484848485
+      ]
+    },
+    "M03": {
+      "eligible_customers": 506,
+      "selected_k": 5,
+      "key_numbers": [
+        506,
+        5
+      ]
+    },
+    "D04": {
+      "coverage": [
+        "2025-10-01",
+        "2026-09-30"
+      ],
+      "rows": 19,
+      "partial": true,
+      "covered_period": {
+        "start": "2025-10-01",
+        "end_exclusive": "2025-10-06"
+      },
+      "covered_revenue": 140780000,
+      "key_numbers": [
+        140780000
+      ]
+    },
+    "F01b": {
+      "metric": "gross_profit",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 73420000
+        },
+        {
+          "group": "video-card",
+          "value": 11247000
+        },
+        {
+          "group": "monitor",
+          "value": 7084000
+        },
+        {
+          "group": "motherboard",
+          "value": 5861000
+        },
+        {
+          "group": "cpu",
+          "value": 5724000
+        },
+        {
+          "group": "memory",
+          "value": 5579000
+        },
+        {
+          "group": "mouse",
+          "value": 5353000
+        },
+        {
+          "group": "case",
+          "value": 4375000
+        },
+        {
+          "group": "power-supply",
+          "value": 3370000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": -1431000
+        }
+      ],
+      "key_numbers": [
+        73420000
+      ]
+    }
+  }
+}

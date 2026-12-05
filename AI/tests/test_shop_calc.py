@@ -245,7 +245,7 @@ def test_dev_export_does_not_route_customers_reports_or_targets_to_calculator():
         q = normalize(case["question"])
         assert case["role"] == "admin"
         assert not re.search(r"\b(?:bao cao|report|muc tieu|ke hoach|du bao|nguyen nhan|vi sao|bieu do)\b", q)
-    assert len(accepted) == 5
+    assert len(accepted) == 6
     assert all(case["topic"] == "admin_tool_request" for case in accepted)
 
 

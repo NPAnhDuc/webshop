@@ -13,6 +13,10 @@ Environment:
   AI_ALLOWED_ORIGINS  comma-separated browser origins for CORS; empty = no CORS.
   AI_SESSION_TTL      seconds a conversation is remembered (default 1800).
   AI_SESSION_LIMIT    conversations kept in memory (default 5000).
+  ADMIN_ENGINE        "agent" answers /api/chat/admin with the LangGraph analytics agent
+                      (shopbot/analytics_agent.py); anything else keeps the older engine. The
+                      older engine also answers whenever the agent cannot.
+  ADMIN_AGENT_MODEL   Ollama model for the agent (default OLLAMA_MODEL).
 """
 import hmac
 import os
@@ -29,6 +33,11 @@ from fastapi import FastAPI, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
+from shopbot.web_products import web_product_cards
+from shopbot.customer_reply import customer_reply
+from shopbot.customer_actions import requested_operation, refusal
+from shopbot.customer_integrity import check_customer_answer
+from copy import deepcopy
 
 # Ensure root paths are in sys.path
 ROOT = Path(__file__).resolve().parent
@@ -184,6 +193,29 @@ def get_engine():
             print(f"[AI Model Server] Engine init error: {e}")
     return engine
 
+admin_agent = None
+admin_agent_lock = threading.Lock()
+
+
+def get_admin_agent():
+    """The LangGraph admin agent when ADMIN_ENGINE=agent and the shop database supports it."""
+    global admin_agent
+    if os.getenv("ADMIN_ENGINE", "").strip().lower() != "agent":
+        return None
+    with admin_agent_lock:
+        if admin_agent is None:
+            get_engine()  # resolves db_path
+            if db_path is None:
+                return None
+            try:
+                from shopbot.admin_agent_service import AdminAgentService
+                admin_agent = AdminAgentService.from_env(db_path)
+            except Exception as e:
+                print(f"[AI Model Server] admin agent init error: {e!r}")
+                return None
+        return admin_agent
+
+
 class CustomerChatRequest(BaseModel):
     message: str
     sessionId: Optional[str] = None
@@ -203,6 +235,7 @@ def health_check():
         "engineLoaded": eng is not None,
         "knowledgeDocuments": knowledge_documents,
         "adminChannel": bool(os.getenv("AI_INTERNAL_KEY")),
+        "adminEngine": "agent" if os.getenv("ADMIN_ENGINE", "").strip().lower() == "agent" else "engine",
     }
 
 @app.post("/api/chat/customer")
@@ -211,6 +244,16 @@ def chat_customer(req: CustomerChatRequest, x_internal_key: Optional[str] = Head
     if not req.message.strip():
         raise HTTPException(status_code=400, detail="Tin nhắn không được để trống")
 
+    key = session_key('customer', req.sessionId)
+    profile = sessions.get(key) if key else {}
+    operation = requested_operation(req.message, profile.pop('_blocked_customer_action', None))
+    if operation:
+        if key:
+            profile['_blocked_customer_action'] = operation
+            sessions.put(key, profile)
+        return dict(success=True, replyText=refusal(operation), suggestedPills=[], products=[], action='ai_guarded')
+    if key:
+        sessions.put(key, profile)
     eng = get_engine()
     if eng is None:
         # Fallback response if engine cannot load SQLite
@@ -225,6 +268,18 @@ def chat_customer(req: CustomerChatRequest, x_internal_key: Optional[str] = Head
         # Run inference through shopbot.engine
         result = ask(eng, req.message, "customer", req.sessionId)
         reply_text = for_reader(result.get("answer") or result.get("replyText")) or "Chào bạn! Em có thể giúp gì cho bạn về máy tính và linh kiện ạ?"
+        reply_text = customer_reply(req.message, result, reply_text)
+        checked = check_customer_answer(req.message, result, reply_text)
+        if checked['blocked']:
+            reply_text = checked['text']
+            if key:
+                safe_profile = deepcopy(result.get('profile') or {})
+                history = safe_profile.get('history', [])
+                if history and isinstance(history[-1], dict):
+                    history[-1]['answer'] = reply_text[:350]
+                if checked.get('operation'):
+                    safe_profile['_blocked_customer_action'] = checked['operation']
+                sessions.put(key, safe_profile)
 
         return {
             "success": True,
@@ -235,8 +290,8 @@ def chat_customer(req: CustomerChatRequest, x_internal_key: Optional[str] = Head
                 "Chính sách bảo hành"
             ],
             # Document names and chunk ids stay server-side; shoppers only see the answer.
-            "products": answer_products(result),
-            "action": "ai_inference"
+            "products": [] if checked['blocked'] else web_product_cards(answer_products(result)),
+            "action": "ai_guarded" if checked['blocked'] else "ai_inference"
         }
     except HTTPException:
         raise
@@ -249,6 +304,19 @@ def chat_admin(req: AdminChatRequest, x_internal_key: Optional[str] = Header(def
     require_internal_key(x_internal_key, admin=True)
     if not req.query.strip():
         raise HTTPException(status_code=400, detail="Câu hỏi không được để trống")
+
+    session_key("admin", req.sessionId)  # rejects a malformed id before any engine runs
+    agent = get_admin_agent()
+    fallback_reason = None
+    if agent is not None:
+        try:
+            reply = agent.answer(req.query, req.sessionId)
+            reply["insight"] = for_reader(reply["insight"])
+            return dict(success=True, **reply)
+        except Exception as e:
+            # Model server down or an agent fault: the older engine still answers.
+            print(f"[AI Model Server] admin agent error, using engine: {e!r}")
+            fallback_reason = type(e).__name__
 
     eng = get_engine()
     if eng is None:
@@ -264,7 +332,7 @@ def chat_admin(req: AdminChatRequest, x_internal_key: Optional[str] = Header(def
             "success": True,
             "thoughtSummary": f"Chế độ phân tích RAG: {result.get('mode', 'SQL Analytics')}",
             "insight": for_reader(result.get("answer", "")),
-            "analysis": result.get("analysis", {}),
+            "analysis": dict(result.get("analysis") or {}, **({"agentFallback": fallback_reason} if fallback_reason else {})),
             "sources": result.get("sources", [])
         }
     except HTTPException:
@@ -272,6 +340,20 @@ def chat_admin(req: AdminChatRequest, x_internal_key: Optional[str] = Header(def
     except Exception as e:
         print(f"[AI Model Server] admin chat error: {e!r}")
         raise HTTPException(status_code=500, detail="Lỗi phân tích AI Admin.")
+
+@app.get("/api/admin/insights")
+def admin_insights(x_internal_key: Optional[str] = Header(default=None)):
+    """Dashboard data for requirement 2: monthly trend, RFM segments, basket rules; read-only, no model."""
+    require_internal_key(x_internal_key, admin=True)
+    get_engine()  # resolves db_path, the same database the admin agent reads
+    if db_path is None:
+        raise HTTPException(status_code=503, detail="Chưa cấu hình cơ sở dữ liệu cửa hàng.")
+    try:
+        from shopbot.admin_insights import build_insights
+        return dict(success=True, data=build_insights(db_path))
+    except Exception as e:
+        print(f"[AI Model Server] admin insights error: {e!r}")
+        raise HTTPException(status_code=500, detail="Không tính được số liệu khai phá.")
 
 if __name__ == "__main__":
     import uvicorn

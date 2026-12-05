@@ -3,7 +3,7 @@
   "today": "2026-10-31",
   "database": "data/business_sql/scenario_v1/shop.sqlite",
   "knowledge_manifest": "data/unstructured/managed/e397df083984c120/manifest.json",
-  "knowledge_sha256": "075c9e8b1e3220a357ef7d4e951445cfe991f214ff8f533aa5e56c111cc79871",
+  "knowledge_sha256": "6c0a1fced6625c15f2b2b7c68529278344d72bf52bb7f37c8e6b0a6d428c93b4",
   "database_sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
   "bank_sha256": "f3ebcece6d921c73e3007dac3ee08e89b2b68487fb565f2388271de12ed1c1f7",
   "gold_sha256": "6872b9dbabe17b5962e0be12408c0be8f7f8022fcc4c14119f0761f795106712",

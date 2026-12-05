@@ -1,0 +1,25 @@
+[
+  {
+    "id": "R3I03",
+    "heldout_type": "inventory",
+    "question": "Riêng mốc 15/2/2026, SKU nào đang ở đáy tồn kho? Nêu ngày snapshot và lượng còn lại.",
+    "expect": "answer",
+    "sessionId": "round3-inventory-03",
+    "oracle": {
+      "kind": "inventory",
+      "as_of": "2026-02-15"
+    }
+  },
+  {
+    "id": "R3D03",
+    "heldout_type": "missing_data",
+    "question": "Trong năm dương lịch 2024 có giao dịch bán hàng nào được lưu không?",
+    "expect": "no_data",
+    "sessionId": "round3-data-03",
+    "oracle": {
+      "kind": "coverage",
+      "start": "2024-01-01",
+      "end": "2025-01-01"
+    }
+  }
+]

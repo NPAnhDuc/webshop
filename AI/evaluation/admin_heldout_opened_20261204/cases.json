@@ -1,0 +1,95 @@
+[
+  {
+    "id": "I03",
+    "heldout_type": "inventory",
+    "question": "Tóm tắt tồn kho theo danh mục tại mốc ngày được yêu cầu. (theo dữ liệu mới nhất).",
+    "expect": "answer",
+    "sessionId": "heldout86-i03",
+    "oracle": {
+      "kind": "inventory",
+      "group_by": "category"
+    },
+    "origin": "round1_kept"
+  },
+  {
+    "id": "I04",
+    "heldout_type": "inventory",
+    "question": "Liệt kê các SKU và lượng tồn của chúng theo ảnh chụp kho mới nhất trước ngày này. (mốc 2026-04-30).",
+    "expect": "answer",
+    "sessionId": "heldout86-i04",
+    "oracle": {
+      "kind": "inventory",
+      "as_of": "2026-04-29"
+    },
+    "origin": "round1_kept"
+  },
+  {
+    "id": "R2M03",
+    "heldout_type": "mining",
+    "question": "Chia khách mua trong nửa đầu năm 2026 theo RFM; có bao nhiêu khách đủ điều kiện và mấy cụm được chọn?",
+    "expect": "answer",
+    "sessionId": "round2-mine-03",
+    "oracle": {
+      "kind": "mining",
+      "dimension": "rfm",
+      "start": "2026-01-01",
+      "end": "2026-07-01"
+    },
+    "origin": "round2_new"
+  },
+  {
+    "id": "R2M05",
+    "heldout_type": "mining",
+    "question": "So luật mua kèm theo danh mục trong ba quý đầu năm 2026: có bao nhiêu luật xuất hiện ở cả ba quý, và chúng có duy trì ổn định không?",
+    "expect": "answer",
+    "sessionId": "round2-mine-05",
+    "oracle": {
+      "kind": "mining",
+      "dimension": "category",
+      "start": "2026-01-01",
+      "end": "2026-10-01",
+      "stability_periods": [
+        [
+          "2026-01-01",
+          "2026-04-01"
+        ],
+        [
+          "2026-04-01",
+          "2026-07-01"
+        ],
+        [
+          "2026-07-01",
+          "2026-10-01"
+        ]
+      ]
+    },
+    "origin": "round2_new"
+  },
+  {
+    "id": "R2D04",
+    "heldout_type": "missing_data",
+    "question": "Kiểm tra dữ liệu bán hàng cho năm 2027: hệ thống có ghi nhận khoảng nào trong năm đó không?",
+    "expect": "no_data",
+    "sessionId": "round2-data-04",
+    "oracle": {
+      "kind": "coverage",
+      "start": "2027-01-01",
+      "end": "2028-01-01"
+    },
+    "origin": "round2_new"
+  },
+  {
+    "id": "R2D05",
+    "heldout_type": "missing_data",
+    "question": "Tôi cần báo cáo từ 15/9/2025 tới hết 15/10/2026; cho biết dữ liệu thiếu ở đầu kỳ hay cuối kỳ.",
+    "expect": "answer",
+    "sessionId": "round2-data-05",
+    "oracle": {
+      "kind": "coverage",
+      "start": "2025-09-15",
+      "end": "2026-10-16",
+      "partial": true
+    },
+    "origin": "round2_new"
+  }
+]

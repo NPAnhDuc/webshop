@@ -84,13 +84,15 @@ def customer_story(question):
     clauses=re.split(r'\s*(?:(?<!\d),|,(?!\d))\s*',question);story=[]
     while len(clauses)>1:
         text=normalize(clauses[0].strip())
-        if not GREETING.fullmatch(text) and (len(text.split())<4 or ASKS.search(text) or re.match(r'(?:theo|dua vao|dua tren|can cu)\b',text)):break
+        location=(re.fullmatch(r'(?:minh|toi|em|anh|chi)\s+(?:dang\s+)?o\s+[\w\s-]{2,60}',text)
+                  and not re.search(r'\b(?:dau|nao|sao|gi)\b|\?',text))
+        if not GREETING.fullmatch(text) and not location and (len(text.split())<4 or ASKS.search(text) or re.match(r'(?:theo|dua vao|dua tren|can cu)\b',text)):break
         story.append(text);clauses.pop(0)
     rest=', '.join(clauses)
     return story if '?' in rest or ASKS.search(normalize(rest).strip(' .')) else []
 
 
-POLICY_TOPIC=re.compile(r'\b(?:bao hanh|bh|tr gop|ship|shipper|free ?ship|mo hop|den bu|hang gia|ve tinh|doi tra|doi hang|doi mau|doi the nao|tra hang|tra lai|hoan tien|tien hoan|tra gop|giao hang|giao nhanh|giao ve|giao tre|giao trong|nhan hang|ngay lam viec|'
+POLICY_TOPIC=re.compile(r'\b(?:bao hanh|bh|tr gop|ship|shipper|free ?ship|mo hop|den bu|hang gia|ve tinh|doi tra|doi hang|doi mau|doi the nao|tra hang|tra lai|hoan tien|tien hoan|tra gop|giao hang|giao nhanh|giao ve|giao toi|giao den|giao tre|giao trong|nhan hang|ngay lam viec|'
                         r'phi ship|phi giao|mien phi ship|khuyen mai|uu dai|kiem tra hang|lap pc|lap dat|ve sinh may|gia tren web)\b')
 ADMIN_BUSINESS_TERMS=re.compile(
     r'\b(?:bien gop|bien loi nhuan|bien toi thieu|gia von|gia ban toi thieu|'
@@ -226,6 +228,7 @@ def unresolved_product_reference(query,documents):
 
 def answer(question,role,profile,db,today,model=None):
     start=time.monotonic();p=dict(profile)
+    previous_calculation=p.pop('rag_calc_context',None)
     base=dict(question=question,role=role,profile=p,rows=[],sources=[],intent='documents',
               mode='RAG cơ bản · chỉ đọc tài liệu',trace=['grounded_rag: intent then source-owned evidence; no tools'])
     def finish(text,status,action):
@@ -251,15 +254,23 @@ def answer(question,role,profile,db,today,model=None):
         base['capability_status']=dict(name='data.mutate',status=capability['status'],executed=False)
         base['trace'].append('capability preflight: data.mutate unsupported; executed=false')
         return finish(capability['reason'],'deferred','deferred')
+    if role=='customer':
+        from .customer_context import prepare
+        question,clarification=prepare(question,p)
+        if clarification:return finish(clarification,'clarify','clarify')
+        q=normalize(question)
     # A sum over shop figures has one right answer, so code computes it. This runs before the
     # guard, which defers calculations; a report the admin asked to read stays a document.
     if role=='admin':
         from .rag_metrics import metric_source
-        from .shop_calc import answer_calc,calc_request
+        from .shop_calc import answer_calc,calc_request,comparison_followup
         calc_scope=resolve_scope(question,today,p.get('rag_scope'))
-        calc=calc_request(question,role,calc_scope) if metric_source(question,p.get('rag_metric_source'))!='document' else None
+        calc=None
+        if metric_source(question,p.get('rag_metric_source'))!='document':
+            calc=calc_request(question,role,calc_scope) or comparison_followup(question,role,calc_scope,previous_calculation)
         if calc:
             calculated=answer_calc(db,calc)
+            p['rag_metric_source']='sql'
             text=calculated['text']
             if calc_scope['months'] or calc_scope['quarters']:p['rag_scope']=calc_scope
             base['sources']=[ledger_source(text)]
@@ -268,6 +279,8 @@ def answer(question,role,profile,db,today,model=None):
             claims=[dict(text=text,evidence=[dict(chunk_id='sql-financial-ledger',quotes=[text],source='financial_ledger (SQL)',
                                                   period=item['period'],metric=item['metric'])]) for item in calculated['sources'][:1]]
             result['rag'].update(claims=claims,method='deterministic SQL calculation',calculation=calculated['rows'])
+            if calculated['rows'] and calc.get('operation')=='total' and len(calc.get('periods',[]))==1 and calc.get('metric') and not (calc.get('category') or calc.get('channel')):
+                p['rag_calc_context']=dict(source='sql',metric=calc['metric'],period=calc['periods'][0])
             return result
         from .plan_reader import answer_plan,plan_request
         plan=plan_request(question,role,calc_scope)
@@ -309,15 +322,21 @@ def answer(question,role,profile,db,today,model=None):
         from .budget_advice import advise
         advice=advise(question,db)
         if advice:
+            from .customer_context import remember
+            remember(p,advice['rows'],question,recommendations=True)
             base.update(intent='products',rows=advice['rows'],sources=[catalog_source(advice['answer'])])
             base['trace'].append(f"catalog: budget pick via SQL ({advice['category']}, {advice['band'][0]}-{advice['band'][1]} VND, {advice['criterion']})")
             result=finish(advice['answer'],'full','answer')
             result['rag'].update(method='deterministic catalog filter')
+            result['catalog_question']=question
             return result
     # A named product's price and stock are one row in `products`; the router used to refuse them.
     from .product_lookup import lookup
     found=lookup(question,role,db,p.get('rag_product_subject',''))
     if found:
+        if role=='customer':
+            from .customer_context import remember
+            remember(p,found['rows'],question)
         p['rag_product_subject']=found['name']
         base.update(intent='products',rows=found['rows'],sources=[catalog_source(found['answer'])])
         base['trace'].append('catalog: price and stock via SQL')
@@ -337,6 +356,8 @@ def answer(question,role,profile,db,today,model=None):
         base['trace'].append('metrics: deterministic SQL via analyze_business; no model selection')
         result=finish(text,'full' if claims else 'none','answer')
         result['rag'].update(claims=claims,coverage=coverage,method='deterministic SQL metric answer')
+        if claims and len(metric[0])==1 and len(metric[1])==1:
+            p['rag_calc_context']=dict(source='sql',metric=metric[0][0][0],period=metric[1][0][0])
         return result
     # Calendar references can be bound without dialogue. A known period does
     # not identify an unnamed product/document in the same question, however.
@@ -695,7 +716,14 @@ Không chọn câu phụ, miễn trách nhiệm chung, URL hay thông tin liên 
             catalog_schema,catalog_payload=selector_request(catalog)
             first=ask(selector_prompt,catalog_payload,catalog_schema)
             if first.get('action')=='answer' and not first.get('missing') and all(first.get('answers',{}).get(key) for key in part_ids):
-                selection=first;fragments=catalog;base['trace'].append('evidence: catalog answered, model articles not offered')
+                from .product_specs import supports_requested_field
+                complete=all(isinstance(first['answers'][key],list)
+                             and all(i in catalog for i in first['answers'][key])
+                             and supports_requested_field(part,[catalog[i] for i in first['answers'][key]]) is not False
+                             for key,part in part_ids.items())
+                if complete:
+                    selection=first;fragments=catalog;base['trace'].append('evidence: catalog answered, model articles not offered')
+                else:base['trace'].append('evidence: catalog misses requested field; model article still offered')
         if selection is None:selection=ask(selector_prompt if route else SYSTEM,payload,schema)
         action=selection['action']
         if action not in schema['properties']['action']['enum']:raise ValueError('Invalid action')
@@ -768,6 +796,25 @@ Không chọn câu phụ, miễn trách nhiệm chung, URL hay thông tin liên 
         base['trace'].append('evidence: percentage sentence bound from the selected document')
     validity,validity_parts=validity_check(question,part_ids,keyed,fragments,scope.get('reference_date') or today.isoformat())
     computed_parts=computed_parts|validity_parts
+    if product_isolated:
+        # A short conflict notice must travel with both sides and its warning;
+        # quoting just the imported value would silently remove the uncertainty.
+        for key,chosen in selection['answers'].items():
+            conflict_owners={(fragments[i]['source'].get('document_id'),fragments[i]['source'].get('version'))
+                             for i in chosen if re.search(r'\b(?:xung dot|mau thuan|conflict)\b',normalize(fragments[i]['source'].get('title','')))}
+            if conflict_owners:
+                complete=[i for i,v in fragments.items()
+                          if (v['source'].get('document_id'),v['source'].get('version')) in conflict_owners]
+                selection['answers'][key]=list(dict.fromkeys([*chosen,*complete]))
+                base['trace'].append('evidence: conflict notice kept with its source context')
+    if product_isolated and not picked and catalog_value_request(question,[product_subject]):
+        from .product_specs import supports_requested_field
+        for key,part in part_ids.items():
+            chosen=selection['answers'][key]
+            if chosen and supports_requested_field(part,[fragments[i] for i in chosen]) is False:
+                selection['answers'][key]=[]
+                selection['missing']=list(dict.fromkeys([*selection['missing'],key]))
+                base['trace'].append('evidence: selected catalog facts do not support requested field')
     claims=[];lines=[];missing=[];seen=set();used=set()
     for result in validity or []:
         source=result['source'];text=render_validity(result);used.add(source['chunk_id'])
@@ -779,7 +826,9 @@ Không chọn câu phụ, miễn trách nhiệm chung, URL hay thông tin liên 
         if key in validity_parts:selected=[i for i in selected if i not in keyed]
         told=any(normalize(part).strip() in clause for clause in story)
         if key not in computed_parts and not told and (not selected or key in selection['missing']):missing.append(part)
-        if selected and key in selection['negative'] and key not in selection['missing']:lines.append('Không.')
+        open_question=(re.search(r'\b(?:bao nhieu|nao|bang gi|kieu gi|la gi|the nao|ra sao)\b',normalize(part))
+                       or re.search(r'\bmấy\b',part.casefold()))
+        if selected and key in selection['negative'] and key not in selection['missing'] and not open_question:lines.append('Không.')
         for identifier in selected:
             fragment=fragments[identifier];source=fragment['source'];text=fragment['text']
             # The same amount in two months or versions is two distinct facts.

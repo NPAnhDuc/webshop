@@ -61,7 +61,8 @@ def lexical_query(question,texts):
 
 def product_codes(title):
     return [token for token in re.findall(r'[a-z0-9-]+',normalize(title)) if len(token)>=3
-            and re.search(r'[a-z].*[a-z]',token) and re.search(r'\d',token) and not re.fullmatch(r'\d+(?:gb|tb|hz|wh|w)',token)]
+            and (re.search(r'[a-z].*[a-z]',token) or re.fullmatch(r'[a-z]\d{3,4}',token))
+            and re.search(r'\d',token) and not re.fullmatch(r'\d+(?:gb|tb|hz|wh|w)',token)]
 
 
 def named_product(document,question):

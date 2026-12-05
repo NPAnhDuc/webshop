@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R5F02",
+    "heldout_type": "numeric",
+    "question": "trong quý I/2026 riêng mảng card màn hình lãi gộp bao nhiêu?",
+    "expect": "answer",
+    "sessionId": "round5-cat-vga-gp",
+    "oracle": {
+      "kind": "query",
+      "metric": "gross_profit",
+      "group_by": "month",
+      "category": "video-card",
+      "start": "2026-01-01",
+      "end": "2026-04-01"
+    }
+  },
+  {
+    "id": "R5F03",
+    "heldout_type": "numeric",
+    "question": "Nửa đầu năm 2026, số lượng bán ra của riêng nhóm ổ cứng đạt bao nhiêu chiếc?",
+    "expect": "answer",
+    "sessionId": "round5-cat-ssd-u",
+    "oracle": {
+      "kind": "query",
+      "metric": "units",
+      "group_by": "month",
+      "category": "internal-hard-drive",
+      "start": "2026-01-01",
+      "end": "2026-07-01"
+    }
+  }
+]

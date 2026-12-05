@@ -1,0 +1,65 @@
+{
+  "database": "AI/data/business_sql/scenario_v1/shop.sqlite",
+  "sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
+  "case_count": 2,
+  "answers": {
+    "R5F02": {
+      "metric": "gross_profit",
+      "group_by": "month",
+      "category": "video-card",
+      "rows": [
+        {
+          "group": "2026-01",
+          "value": 9859000
+        },
+        {
+          "group": "2026-02",
+          "value": 10004000
+        },
+        {
+          "group": "2026-03",
+          "value": 12354000
+        }
+      ],
+      "total": 32217000,
+      "key_numbers": [
+        32217000
+      ]
+    },
+    "R5F03": {
+      "metric": "units",
+      "group_by": "month",
+      "category": "internal-hard-drive",
+      "rows": [
+        {
+          "group": "2026-01",
+          "value": 19
+        },
+        {
+          "group": "2026-02",
+          "value": 10
+        },
+        {
+          "group": "2026-03",
+          "value": 20
+        },
+        {
+          "group": "2026-04",
+          "value": 11
+        },
+        {
+          "group": "2026-05",
+          "value": 6
+        },
+        {
+          "group": "2026-06",
+          "value": 6
+        }
+      ],
+      "total": 72,
+      "key_numbers": [
+        72
+      ]
+    }
+  }
+}

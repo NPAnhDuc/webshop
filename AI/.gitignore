@@ -47,4 +47,6 @@ evaluation/**/CHECKS.md
 evaluation/**/runner.lock
 evaluation/heldout_20261028/
 evaluation/expansion_20261029/
+evaluation/admin_heldout_20261203/
+pytest-of-*/
 data/business_sql/scenario_v1/evaluation_only/

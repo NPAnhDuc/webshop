@@ -4,7 +4,7 @@
   "database": "data/business_sql/scenario_v1/shop.sqlite",
   "database_sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
   "knowledge_manifest": "data/unstructured/managed/e397df083984c120/manifest.json",
-  "knowledge_sha256": "075c9e8b1e3220a357ef7d4e951445cfe991f214ff8f533aa5e56c111cc79871",
+  "knowledge_sha256": "6c0a1fced6625c15f2b2b7c68529278344d72bf52bb7f37c8e6b0a6d428c93b4",
   "bank_sha256": "ad131e95d069821623ed0dce48dcd929bb910761b6ec8fbfdcd044963595459b",
   "gold_sha256": "a8ef48cb22e9b8907e0ed08fa58b9bf7c853572160f32d17b6efb2b98c91f362",
   "counts": {

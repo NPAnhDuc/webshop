@@ -1,0 +1,3091 @@
+{
+  "database": "AI/data/business_sql/scenario_v1/shop.sqlite",
+  "sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
+  "case_count": 43,
+  "answers": {
+    "A01": {
+      "metric": "revenue",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 744368000
+        },
+        {
+          "group": "video-card",
+          "value": 147740000
+        },
+        {
+          "group": "cpu",
+          "value": 69610000
+        },
+        {
+          "group": "memory",
+          "value": 67740000
+        },
+        {
+          "group": "monitor",
+          "value": 54010000
+        },
+        {
+          "group": "motherboard",
+          "value": 32890000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 31110000
+        },
+        {
+          "group": "mouse",
+          "value": 19520000
+        },
+        {
+          "group": "power-supply",
+          "value": 14540000
+        },
+        {
+          "group": "case",
+          "value": 8380000
+        }
+      ],
+      "key_numbers": [
+        744368000
+      ]
+    },
+    "A02": {
+      "current": {
+        "revenue": 609442000,
+        "gross_profit": 79845000,
+        "orders": 65,
+        "aov": 9376030.76923077,
+        "return_units": 1,
+        "return_rate": 0.013157894736842105
+      },
+      "previous": {
+        "revenue": 968684000,
+        "gross_profit": 108611000,
+        "orders": 106,
+        "aov": 9138528.301886793,
+        "return_units": 3,
+        "return_rate": 0.024
+      },
+      "year_ago": {
+        "revenue": 0,
+        "gross_profit": 0,
+        "orders": 0,
+        "aov": 0,
+        "return_units": 0,
+        "return_rate": 0
+      },
+      "key_numbers": [
+        609442000,
+        79845000,
+        65
+      ]
+    },
+    "A03": {
+      "metric": "gross_profit",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 50705000
+        },
+        {
+          "group": "video-card",
+          "value": 10004000
+        },
+        {
+          "group": "mouse",
+          "value": 4337000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 4054000
+        },
+        {
+          "group": "motherboard",
+          "value": 2866000
+        },
+        {
+          "group": "cpu",
+          "value": 2320000
+        },
+        {
+          "group": "monitor",
+          "value": 1714000
+        },
+        {
+          "group": "memory",
+          "value": 1666000
+        },
+        {
+          "group": "power-supply",
+          "value": 1204000
+        },
+        {
+          "group": "case",
+          "value": 975000
+        }
+      ],
+      "key_numbers": [
+        50705000
+      ]
+    },
+    "A04": {
+      "snapshot_day": "2026-09-30",
+      "sku_count": 67,
+      "rows": [
+        {
+          "day": "2026-09-30",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "name": "Apple MacBook Air (Late 2020)",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "name": "Acer Swift Go 14 SFG14-41-R5RB",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 13922000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "name": "MSI Modern 15 B12M",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 12682000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4d3639044079fed27125c056d8db4cf5acd911b187dc3496322cf772275a7092",
+          "name": "Dell Vostro 15 3510",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 11642000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7910e2f35be3a42f108825bbf4cd8096f85c8b47bf52712c634b0f6812b257c2",
+          "name": "Asus TUF Gaming A15 FA506NF",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 14482000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "9d2cf777d54302b4c0a7f3d0f4f0866b441a3af2de79dd4bb91bf1de5ae99f35",
+          "name": "Lenovo ThinkBook 15 G2 ITL",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 12604000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "04f6563432c9e6d59a08bfa9512cfdcab626ad27a373036db796960f048fa395",
+          "name": "MSI G255F",
+          "category": "monitor",
+          "quantity": 2,
+          "value": 5262000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "2c7e67b138aa88035c62b6dc52e8865156b2d3bb1e94a52887ddcf8466cea705",
+          "name": "Acer Aspire 3 A315-59-56VC",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 22024000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+          "name": "Logitech G502 Hero",
+          "category": "mouse",
+          "quantity": 2,
+          "value": 1500000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7bf3496c4c551140ad0ba93210771103268de54e0ffca4c389c650ed3acd8fbf",
+          "name": "Lenovo Legion Slim 5i 16IRH8",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 45454000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a593b00374e32cd9fd04a8e0be87a9e4892d6d60c0b708f811ea5aaee5dd55d6",
+          "name": "Dell Latitude 3430",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 26786000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "aab3847c5592627507797bf6255ee692c94635cf2c51ba380cb276c5804022d0",
+          "name": "Acer Aspire 5 5P-A515-58P",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 25732000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ffaf140f9309bbce695b9e9e7fb77e48d436075a598b1685d32fb1e20d73ce50",
+          "name": "Asus VivoBook 15 X1500EA",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 24044000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "01eec94bf55b77e191c4185e53a67d1e132371664fc9b310e12bcec0c88d9a1c",
+          "name": "Lenovo IdeaPad Slim 3i 15ITL6",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 35067000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3335cb6d8ee5ff7444645ea3146c243526098ee5d1a9bf95e406f666661a8a1d",
+          "name": "Corsair RM750e (2025)",
+          "category": "power-supply",
+          "quantity": 3,
+          "value": 6516000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4dd041b2a1a087f7010dd3af5b464345c922cf6ef87104281ec028cdcea7e22c",
+          "name": "HP Victus Gaming 15-fa1251TX",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 51141000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4f18cab5f769b246ad783f9473bd6eed6a2899092dd3e42de4b8fb31d0cb9c78",
+          "name": "AMD Ryzen 7 5700X3D",
+          "category": "cpu",
+          "quantity": 3,
+          "value": 19743000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "675dc82b5a646a467ee8700a0996d29f087df0ffb7ee41334bdf1290338534fc",
+          "name": "Asus ZenBook 14 UM425UA",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 38694000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+          "name": "Lenovo LOQ Gaming 15IRH8",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 45621000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7ac8293143f64b96e17d87991c1b33ff6a850b5d8a7a8c75e9bb2ed3524c7b3d",
+          "name": "Asus TUF GAMING B850-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 3,
+          "value": 14775000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "80c7806acde7949635c084a5fa6fcdf20a0dd8816d86fa7c56f59a5e4be6738f",
+          "name": "Asus TUF Gaming VG27AQ",
+          "category": "monitor",
+          "quantity": 3,
+          "value": 15783000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "918991685e362df8f799e996de2c3ec56fd9b8026a6fc4da5f39bb7757f239d5",
+          "name": "HP 15-fd0202TU",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 40086000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "95a534457590f6c18dea18ccbf2f99caa583b2f99c73cae3b7f5816b15ecf850",
+          "name": "Razer DeathAdder Essential",
+          "category": "mouse",
+          "quantity": 3,
+          "value": 1056000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a2f8c8d487a673677719cfe7ecacd408dcfea090123d6ef31321a67bdf83cb78",
+          "name": "Razer Basilisk V3",
+          "category": "mouse",
+          "quantity": 3,
+          "value": 2097000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "beb1ccb3c40ba232bccce21f6e97956fdb6bad33b34d20d86d1afbe5624e9090",
+          "name": "Dell Inspiron 15 3520",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 36072000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c9ab253a5d81db91a15166655f5abdfad3fcf5210f55424a67e41111296e620f",
+          "name": "AMD Ryzen 5 7600X",
+          "category": "cpu",
+          "quantity": 3,
+          "value": 10191000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3df5e885dd92eb0757698f9765403d14d45f51b9266d10dd725511772d7f4ebe",
+          "name": "MSI MAG A650BN",
+          "category": "power-supply",
+          "quantity": 4,
+          "value": 6008000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "517c4a98422aebc21becdfdb794bfe83b9eff9b2d5e7c8ad960366426829742a",
+          "name": "Corsair Vengeance LPX 16 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 3572000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "8e9bc75a15e9ae5c7d0c72f6e1201c76b3dc852c945e7422a2f999ead68b7605",
+          "name": "Gigabyte Gaming G5 MF",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 75964000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "92d139676d3d197432453358850c32977d1fd7a76a2a5f83c684f62ecb16e359",
+          "name": "G.Skill Trident Z5 RGB 64 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 17884000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a42c71398b07e30bd31f842b62b64ba322bf521e7dea0c8bd19fbde112f3869e",
+          "name": "AMD Ryzen 7 7700X",
+          "category": "cpu",
+          "quantity": 4,
+          "value": 21296000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+          "name": "Acer Nitro 5 AN515-58-59JP",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 66264000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "1e1acb4461bc7bf000a8d2210b3ad79b4861a7c641259e46d479103fe7216efa",
+          "name": "MSI MAG A750GL PCIE5",
+          "category": "power-supply",
+          "quantity": 5,
+          "value": 10940000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "42f61174b59c43fd77aa7d75619043621dafb8d759f6091a61bfdcfea5d517bd",
+          "name": "MSI PRO Z790-A MAX WIFI",
+          "category": "motherboard",
+          "quantity": 5,
+          "value": 22105000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "8e9a39cee3d830394b4f3114061a0cb40eb49af4ec79bf91dacc2eef94e3c084",
+          "name": "Intel Core i5-14600KF",
+          "category": "cpu",
+          "quantity": 5,
+          "value": 20755000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "9db57a7d1b0bc53af235b27053f8656666b2d00f1383fa0f1ff664debf32b860",
+          "name": "Western Digital WD_Black SN850X",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 15465000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+          "name": "Logitech G305 LIGHTSPEED",
+          "category": "mouse",
+          "quantity": 5,
+          "value": 2600000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "dca21cffcb61642e2da871ecfe078cd88013985349e2f9e3f27faac21a60e910",
+          "name": "MSI RTX 4060 Ti 8G GAMING SLIM MONSTER HUNTER EDITION",
+          "category": "video-card",
+          "quantity": 5,
+          "value": 65720000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "e4d1eb6b8e55c3b81ecf7c6fac1e76374fff51516138b575a77e9963318bd4aa",
+          "name": "Crucial P510",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 10655000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "0cce20938aae4a0802e0d840347b6878e13884e9ea5da7b72577c6ca59fd0e86",
+          "name": "TEAMGROUP T-Force Delta RGB 32 GB",
+          "category": "memory",
+          "quantity": 6,
+          "value": 12498000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "21e32cbca4b2a85c6550e75b0e2aecf5d666af461cb946e5f94f9833dc3247ca",
+          "name": "Montech AIR 903 MAX",
+          "category": "case",
+          "quantity": 6,
+          "value": 9012000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "64dc7f047585e37bf0becd21f1d5d8ec58a9b06dbcb991bb0ef34edbf525163c",
+          "name": "Crucial P3 Plus",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 7260000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7dc2b0b34bb68c72e9cf9eef4e232e51642bca2aba11dc870d6fed57c34c962b",
+          "name": "Samsung 980 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 24762000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "b2a5e436f83c19404871a6aa2836c544e4dba5021c50b43d7ec78f273f3db171",
+          "name": "Deepcool CH160",
+          "category": "case",
+          "quantity": 6,
+          "value": 9810000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c13cde96e5406b28de88c10bf92d71134cd12fef6c99f486bbb7781f9df6ddc9",
+          "name": "AMD Ryzen 5 9600X",
+          "category": "cpu",
+          "quantity": 6,
+          "value": 27042000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c63a970ec7f23608647b6d793a91cb366a2f0bde79c61824be1bff84b5f280cf",
+          "name": "G.Skill Ripjaws V 32 GB",
+          "category": "memory",
+          "quantity": 6,
+          "value": 9270000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c6488d4e841b7392e018b629fdd6b8c8ce461577492399eef5b7cb292af86aa6",
+          "name": "Asus PRIME B650-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 6,
+          "value": 20520000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+          "name": "Kingston NV2",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 8898000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "15311338f518072cfa659390b765f41584c33a22b249885c4d1591dc9aa7af81",
+          "name": "Kingston KC3000",
+          "category": "internal-hard-drive",
+          "quantity": 7,
+          "value": 25046000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "20627684ea0548ecdaef1e6d76270b0e9c733c5c4ea267c4a099c8832f4c3215",
+          "name": "AMD Ryzen 7 9800X3D",
+          "category": "cpu",
+          "quantity": 7,
+          "value": 64686000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "285147ac7837de424abf63c75ada6f00bc439a271a550ee23866b385b330fcd0",
+          "name": "Samsung 970 Evo Plus",
+          "category": "internal-hard-drive",
+          "quantity": 7,
+          "value": 19904000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3306789bd8e6247c1b5adae63310a4811a68177bcf53e8ad75a8d637d2c0e5a2",
+          "name": "Gigabyte X870E AORUS ELITE WIFI7",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 47766000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+          "category": "video-card",
+          "quantity": 7,
+          "value": 80564000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3d8f348c2fc4efa25e9ee48c76bb796666ad8f793845a6e6a8483fd96900eb93",
+          "name": "Corsair Vengeance RGB 32 GB",
+          "category": "memory",
+          "quantity": 7,
+          "value": 13006000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "6d80f639a0901679845ecc8e6c0b895d6e47f7aca628afe12b64cc06ca119438",
+          "name": "NZXT H5 Flow (2024)",
+          "category": "case",
+          "quantity": 7,
+          "value": 11196000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "6eb51f4a845a42d927919d341984360495448ada42f55ef7d5870e6b5f333972",
+          "name": "Asus PRIME B550M-A WIFI II",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 15074000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "752d9ae6e8f14d830d0e400d1b154957fb249003791d7d1709f586b5b7a199e1",
+          "name": "MSI GeForce RTX 3060 Ventus 2X 12G",
+          "category": "video-card",
+          "quantity": 7,
+          "value": 48631000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a0778acc1ac59c3e48b63cbca76375857326f43f2069d3f06a7f3eebbc7b4a12",
+          "name": "AOC 24G4XE",
+          "category": "monitor",
+          "quantity": 7,
+          "value": 36071000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ee2d7931b81ddeaeb317d9e95d25217653675002f1d27ad1719734052a4797e8",
+          "name": "MSI B760 GAMING PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 23276000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "349a9bcb6e003baee5b28124c6d755ef4c51d12df241ed8bddf0127f9af0c9f6",
+          "name": "Corsair 4000D Airflow",
+          "category": "case",
+          "quantity": 8,
+          "value": 14956000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "37519dda6cf19f177d3952b4f6ccfbb1edeac669bbb3734536315de55ecfc6fb",
+          "name": "Intel Core i5-14400F",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 21304000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "70dc0d3fe32cc2116bdc20e7abac3a3521fa7a29469eb12c70cf87603895d569",
+          "name": "LG UltraGear 27GR75Q-B",
+          "category": "monitor",
+          "quantity": 8,
+          "value": 44188000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7719e96537610f3d2ae0fac067c7809bcbca00d7b7c13b69099130fe73992cb4",
+          "name": "Intel Core i5-12400F",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 20556000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "b182cda76ba681d381cb42f7cd4a01b11f7b0aa88fdec3667cd7b6ab66b69a58",
+          "name": "Samsung 990 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 8,
+          "value": 25144000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ee59b9f517117dd598b100a03bd4952cee24905dfdc5557a985baa46ff624bf2",
+          "name": "Corsair RM850e (2025)",
+          "category": "power-supply",
+          "quantity": 8,
+          "value": 18440000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "f93e886025717109d535f8b601c627694977190384d0a14e5f50ddb22867d94e",
+          "name": "Kingston FURY Beast 32 GB",
+          "category": "memory",
+          "quantity": 8,
+          "value": 20968000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+          "name": "MSI RTX 4070 Ti SUPER 16G VENTUS 3X BLACK OC",
+          "category": "video-card",
+          "quantity": 8,
+          "value": 102398000
+        }
+      ],
+      "key_literals": [
+        "2026-09-30",
+        "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+        "Apple MacBook Air (Late 2020)",
+        "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+        "Acer Swift Go 14 SFG14-41-R5RB"
+      ],
+      "key_inventory": [
+        {
+          "name": "Apple MacBook Air (Late 2020)",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "quantity": 0
+        },
+        {
+          "name": "Acer Swift Go 14 SFG14-41-R5RB",
+          "sku": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "quantity": 1
+        }
+      ],
+      "key_numbers": [
+        0,
+        1
+      ]
+    },
+    "A05": {
+      "tables": [
+        "campaigns",
+        "customers",
+        "financial_ledger",
+        "inventory_daily",
+        "inventory_moves",
+        "metadata",
+        "monthly_pnl",
+        "monthly_targets",
+        "operating_expenses",
+        "order_items",
+        "orders",
+        "product_facts",
+        "products",
+        "purchase_lines",
+        "purchase_orders",
+        "receipts",
+        "returns",
+        "sales",
+        "suppliers"
+      ],
+      "key_numbers": []
+    },
+    "A06": {
+      "tables": {
+        "orders": {
+          "rows": 1427,
+          "nulls": 1019
+        },
+        "order_items": {
+          "rows": 1717,
+          "nulls": 0
+        },
+        "products": {
+          "rows": 67,
+          "nulls": 164
+        },
+        "financial_ledger": {
+          "rows": 1748,
+          "nulls": 0
+        },
+        "returns": {
+          "rows": 31,
+          "nulls": 0
+        },
+        "inventory_daily": {
+          "rows": 24455,
+          "nulls": 0
+        }
+      },
+      "key_numbers": []
+    },
+    "A07": {
+      "tables": {
+        "orders": {
+          "rows": 1427,
+          "nulls": 1019
+        },
+        "order_items": {
+          "rows": 1717,
+          "nulls": 0
+        },
+        "products": {
+          "rows": 67,
+          "nulls": 164
+        },
+        "financial_ledger": {
+          "rows": 1748,
+          "nulls": 0
+        },
+        "returns": {
+          "rows": 31,
+          "nulls": 0
+        },
+        "inventory_daily": {
+          "rows": 24455,
+          "nulls": 0
+        }
+      },
+      "key_numbers": []
+    },
+    "A08": {
+      "metric": "revenue",
+      "group_by": "month",
+      "rows": [
+        {
+          "group": "2026-08",
+          "value": 1427320000
+        },
+        {
+          "group": "2026-03",
+          "value": 1203150000
+        },
+        {
+          "group": "2026-09",
+          "value": 1189908000
+        },
+        {
+          "group": "2026-05",
+          "value": 1175440000
+        },
+        {
+          "group": "2026-01",
+          "value": 1077004000
+        },
+        {
+          "group": "2026-07",
+          "value": 1024280000
+        },
+        {
+          "group": "2026-04",
+          "value": 997980000
+        },
+        {
+          "group": "2026-06",
+          "value": 838580000
+        },
+        {
+          "group": "2026-02",
+          "value": 609442000
+        }
+      ],
+      "key_numbers": [
+        1427320000
+      ]
+    },
+    "A09": {
+      "rows": [
+        {
+          "month": "2026-01",
+          "revenue": 1077004000,
+          "gross_profit": 126257000
+        },
+        {
+          "month": "2026-02",
+          "revenue": 609442000,
+          "gross_profit": 79845000
+        },
+        {
+          "month": "2026-03",
+          "revenue": 1203150000,
+          "gross_profit": 178846000
+        },
+        {
+          "month": "2026-04",
+          "revenue": 997980000,
+          "gross_profit": 147032000
+        },
+        {
+          "month": "2026-05",
+          "revenue": 1175440000,
+          "gross_profit": 172509000
+        },
+        {
+          "month": "2026-06",
+          "revenue": 838580000,
+          "gross_profit": 120582000
+        },
+        {
+          "month": "2026-07",
+          "revenue": 1024280000,
+          "gross_profit": 135904000
+        },
+        {
+          "month": "2026-08",
+          "revenue": 1427320000,
+          "gross_profit": 187149000
+        },
+        {
+          "month": "2026-09",
+          "revenue": 1189908000,
+          "gross_profit": 179149000
+        }
+      ],
+      "key_numbers": [
+        1077004000,
+        126257000,
+        1189908000,
+        179149000
+      ]
+    },
+    "A10": {
+      "rows": [
+        {
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "name": "MSI Modern 15 B12M",
+          "units": 7,
+          "revenue": 100630000
+        },
+        {
+          "sku": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+          "name": "Logitech G502 Hero",
+          "units": 7,
+          "revenue": 7671000
+        },
+        {
+          "sku": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+          "name": "Logitech G305 LIGHTSPEED",
+          "units": 4,
+          "revenue": 3017000
+        },
+        {
+          "sku": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+          "name": "Kingston NV2",
+          "units": 4,
+          "revenue": 7210000
+        },
+        {
+          "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+          "units": 3,
+          "revenue": 38250000
+        }
+      ],
+      "key_numbers": [
+        7
+      ]
+    },
+    "A11": {
+      "metric": "orders",
+      "group_by": "channel",
+      "rows": [
+        {
+          "group": "store",
+          "value": 40
+        },
+        {
+          "group": "website",
+          "value": 19
+        },
+        {
+          "group": "social",
+          "value": 6
+        }
+      ],
+      "key_numbers": [
+        40
+      ]
+    },
+    "A13": {
+      "metric": "revenue",
+      "group_by": "channel",
+      "rows": [
+        {
+          "group": "store",
+          "value": 1634303000
+        },
+        {
+          "group": "website",
+          "value": 822747000
+        },
+        {
+          "group": "social",
+          "value": 432546000
+        }
+      ],
+      "key_numbers": [
+        1634303000
+      ]
+    },
+    "A14": {
+      "metric": "gross_profit",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 259823000
+        },
+        {
+          "group": "video-card",
+          "value": 45241000
+        },
+        {
+          "group": "memory",
+          "value": 26706000
+        },
+        {
+          "group": "cpu",
+          "value": 23982000
+        },
+        {
+          "group": "motherboard",
+          "value": 21280000
+        },
+        {
+          "group": "monitor",
+          "value": 20914000
+        },
+        {
+          "group": "mouse",
+          "value": 19206000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 8851000
+        },
+        {
+          "group": "power-supply",
+          "value": 7165000
+        },
+        {
+          "group": "case",
+          "value": 6955000
+        }
+      ],
+      "key_numbers": [
+        259823000
+      ]
+    },
+    "A15": {
+      "metric": "units",
+      "group_by": "sku",
+      "rows": [
+        {
+          "group": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+          "value": 9
+        },
+        {
+          "group": "7910e2f35be3a42f108825bbf4cd8096f85c8b47bf52712c634b0f6812b257c2",
+          "value": 8
+        },
+        {
+          "group": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+          "value": 7
+        },
+        {
+          "group": "a0778acc1ac59c3e48b63cbca76375857326f43f2069d3f06a7f3eebbc7b4a12",
+          "value": 6
+        },
+        {
+          "group": "c6488d4e841b7392e018b629fdd6b8c8ce461577492399eef5b7cb292af86aa6",
+          "value": 6
+        },
+        {
+          "group": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "value": 5
+        },
+        {
+          "group": "2c7e67b138aa88035c62b6dc52e8865156b2d3bb1e94a52887ddcf8466cea705",
+          "value": 5
+        },
+        {
+          "group": "517c4a98422aebc21becdfdb794bfe83b9eff9b2d5e7c8ad960366426829742a",
+          "value": 5
+        },
+        {
+          "group": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+          "value": 5
+        },
+        {
+          "group": "64dc7f047585e37bf0becd21f1d5d8ec58a9b06dbcb991bb0ef34edbf525163c",
+          "value": 5
+        },
+        {
+          "group": "95a534457590f6c18dea18ccbf2f99caa583b2f99c73cae3b7f5816b15ecf850",
+          "value": 5
+        },
+        {
+          "group": "9db57a7d1b0bc53af235b27053f8656666b2d00f1383fa0f1ff664debf32b860",
+          "value": 5
+        },
+        {
+          "group": "a2f8c8d487a673677719cfe7ecacd408dcfea090123d6ef31321a67bdf83cb78",
+          "value": 5
+        },
+        {
+          "group": "ee59b9f517117dd598b100a03bd4952cee24905dfdc5557a985baa46ff624bf2",
+          "value": 5
+        },
+        {
+          "group": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "value": 4
+        },
+        {
+          "group": "3d8f348c2fc4efa25e9ee48c76bb796666ad8f793845a6e6a8483fd96900eb93",
+          "value": 4
+        },
+        {
+          "group": "4d3639044079fed27125c056d8db4cf5acd911b187dc3496322cf772275a7092",
+          "value": 4
+        },
+        {
+          "group": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+          "value": 4
+        },
+        {
+          "group": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "value": 3
+        },
+        {
+          "group": "285147ac7837de424abf63c75ada6f00bc439a271a550ee23866b385b330fcd0",
+          "value": 3
+        },
+        {
+          "group": "4f18cab5f769b246ad783f9473bd6eed6a2899092dd3e42de4b8fb31d0cb9c78",
+          "value": 3
+        },
+        {
+          "group": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+          "value": 3
+        },
+        {
+          "group": "8e9a39cee3d830394b4f3114061a0cb40eb49af4ec79bf91dacc2eef94e3c084",
+          "value": 3
+        },
+        {
+          "group": "9d2cf777d54302b4c0a7f3d0f4f0866b441a3af2de79dd4bb91bf1de5ae99f35",
+          "value": 3
+        },
+        {
+          "group": "a593b00374e32cd9fd04a8e0be87a9e4892d6d60c0b708f811ea5aaee5dd55d6",
+          "value": 3
+        },
+        {
+          "group": "f93e886025717109d535f8b601c627694977190384d0a14e5f50ddb22867d94e",
+          "value": 3
+        },
+        {
+          "group": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "value": 2
+        },
+        {
+          "group": "1e1acb4461bc7bf000a8d2210b3ad79b4861a7c641259e46d479103fe7216efa",
+          "value": 2
+        },
+        {
+          "group": "37519dda6cf19f177d3952b4f6ccfbb1edeac669bbb3734536315de55ecfc6fb",
+          "value": 2
+        },
+        {
+          "group": "6d80f639a0901679845ecc8e6c0b895d6e47f7aca628afe12b64cc06ca119438",
+          "value": 2
+        },
+        {
+          "group": "7719e96537610f3d2ae0fac067c7809bcbca00d7b7c13b69099130fe73992cb4",
+          "value": 2
+        },
+        {
+          "group": "aab3847c5592627507797bf6255ee692c94635cf2c51ba380cb276c5804022d0",
+          "value": 2
+        },
+        {
+          "group": "dca21cffcb61642e2da871ecfe078cd88013985349e2f9e3f27faac21a60e910",
+          "value": 2
+        },
+        {
+          "group": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+          "value": 2
+        },
+        {
+          "group": "01eec94bf55b77e191c4185e53a67d1e132371664fc9b310e12bcec0c88d9a1c",
+          "value": 1
+        },
+        {
+          "group": "04f6563432c9e6d59a08bfa9512cfdcab626ad27a373036db796960f048fa395",
+          "value": 1
+        },
+        {
+          "group": "15311338f518072cfa659390b765f41584c33a22b249885c4d1591dc9aa7af81",
+          "value": 1
+        },
+        {
+          "group": "21e32cbca4b2a85c6550e75b0e2aecf5d666af461cb946e5f94f9833dc3247ca",
+          "value": 1
+        },
+        {
+          "group": "42f61174b59c43fd77aa7d75619043621dafb8d759f6091a61bfdcfea5d517bd",
+          "value": 1
+        },
+        {
+          "group": "675dc82b5a646a467ee8700a0996d29f087df0ffb7ee41334bdf1290338534fc",
+          "value": 1
+        },
+        {
+          "group": "70dc0d3fe32cc2116bdc20e7abac3a3521fa7a29469eb12c70cf87603895d569",
+          "value": 1
+        },
+        {
+          "group": "752d9ae6e8f14d830d0e400d1b154957fb249003791d7d1709f586b5b7a199e1",
+          "value": 1
+        },
+        {
+          "group": "7bf3496c4c551140ad0ba93210771103268de54e0ffca4c389c650ed3acd8fbf",
+          "value": 1
+        },
+        {
+          "group": "8e9bc75a15e9ae5c7d0c72f6e1201c76b3dc852c945e7422a2f999ead68b7605",
+          "value": 1
+        },
+        {
+          "group": "92d139676d3d197432453358850c32977d1fd7a76a2a5f83c684f62ecb16e359",
+          "value": 1
+        },
+        {
+          "group": "a42c71398b07e30bd31f842b62b64ba322bf521e7dea0c8bd19fbde112f3869e",
+          "value": 1
+        },
+        {
+          "group": "b182cda76ba681d381cb42f7cd4a01b11f7b0aa88fdec3667cd7b6ab66b69a58",
+          "value": 1
+        },
+        {
+          "group": "c13cde96e5406b28de88c10bf92d71134cd12fef6c99f486bbb7781f9df6ddc9",
+          "value": 1
+        },
+        {
+          "group": "c9ab253a5d81db91a15166655f5abdfad3fcf5210f55424a67e41111296e620f",
+          "value": 1
+        },
+        {
+          "group": "e4d1eb6b8e55c3b81ecf7c6fac1e76374fff51516138b575a77e9963318bd4aa",
+          "value": 1
+        },
+        {
+          "group": "ee2d7931b81ddeaeb317d9e95d25217653675002f1d27ad1719734052a4797e8",
+          "value": 1
+        }
+      ],
+      "key_numbers": [
+        9
+      ]
+    },
+    "A16": {
+      "current": {
+        "revenue": 2889596000,
+        "gross_profit": 384948000,
+        "orders": 326,
+        "aov": 8863791.411042945,
+        "return_units": 10,
+        "return_rate": 0.02666666666666667
+      },
+      "previous": {
+        "revenue": 3881804000,
+        "gross_profit": 542461000,
+        "orders": 376,
+        "aov": 10323946.808510639,
+        "return_units": 5,
+        "return_rate": 0.01079913606911447
+      },
+      "year_ago": {
+        "revenue": 0,
+        "gross_profit": 0,
+        "orders": 0,
+        "aov": 0,
+        "return_units": 0,
+        "return_rate": 0
+      },
+      "key_numbers": [
+        2889596000,
+        384948000,
+        326
+      ]
+    },
+    "A18": {
+      "metric": "revenue",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 777900000
+        },
+        {
+          "group": "video-card",
+          "value": 152210000
+        },
+        {
+          "group": "cpu",
+          "value": 61660000
+        }
+      ],
+      "key_numbers": [
+        777900000
+      ]
+    },
+    "A22": {
+      "snapshot_day": "2026-09-30",
+      "sku_count": 67,
+      "rows": [
+        {
+          "day": "2026-09-30",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "name": "Apple MacBook Air (Late 2020)",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "name": "Acer Swift Go 14 SFG14-41-R5RB",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 13922000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "name": "MSI Modern 15 B12M",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 12682000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4d3639044079fed27125c056d8db4cf5acd911b187dc3496322cf772275a7092",
+          "name": "Dell Vostro 15 3510",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 11642000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7910e2f35be3a42f108825bbf4cd8096f85c8b47bf52712c634b0f6812b257c2",
+          "name": "Asus TUF Gaming A15 FA506NF",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 14482000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "9d2cf777d54302b4c0a7f3d0f4f0866b441a3af2de79dd4bb91bf1de5ae99f35",
+          "name": "Lenovo ThinkBook 15 G2 ITL",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 12604000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "04f6563432c9e6d59a08bfa9512cfdcab626ad27a373036db796960f048fa395",
+          "name": "MSI G255F",
+          "category": "monitor",
+          "quantity": 2,
+          "value": 5262000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "2c7e67b138aa88035c62b6dc52e8865156b2d3bb1e94a52887ddcf8466cea705",
+          "name": "Acer Aspire 3 A315-59-56VC",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 22024000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+          "name": "Logitech G502 Hero",
+          "category": "mouse",
+          "quantity": 2,
+          "value": 1500000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7bf3496c4c551140ad0ba93210771103268de54e0ffca4c389c650ed3acd8fbf",
+          "name": "Lenovo Legion Slim 5i 16IRH8",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 45454000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a593b00374e32cd9fd04a8e0be87a9e4892d6d60c0b708f811ea5aaee5dd55d6",
+          "name": "Dell Latitude 3430",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 26786000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "aab3847c5592627507797bf6255ee692c94635cf2c51ba380cb276c5804022d0",
+          "name": "Acer Aspire 5 5P-A515-58P",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 25732000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ffaf140f9309bbce695b9e9e7fb77e48d436075a598b1685d32fb1e20d73ce50",
+          "name": "Asus VivoBook 15 X1500EA",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 24044000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "01eec94bf55b77e191c4185e53a67d1e132371664fc9b310e12bcec0c88d9a1c",
+          "name": "Lenovo IdeaPad Slim 3i 15ITL6",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 35067000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3335cb6d8ee5ff7444645ea3146c243526098ee5d1a9bf95e406f666661a8a1d",
+          "name": "Corsair RM750e (2025)",
+          "category": "power-supply",
+          "quantity": 3,
+          "value": 6516000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4dd041b2a1a087f7010dd3af5b464345c922cf6ef87104281ec028cdcea7e22c",
+          "name": "HP Victus Gaming 15-fa1251TX",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 51141000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "4f18cab5f769b246ad783f9473bd6eed6a2899092dd3e42de4b8fb31d0cb9c78",
+          "name": "AMD Ryzen 7 5700X3D",
+          "category": "cpu",
+          "quantity": 3,
+          "value": 19743000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "675dc82b5a646a467ee8700a0996d29f087df0ffb7ee41334bdf1290338534fc",
+          "name": "Asus ZenBook 14 UM425UA",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 38694000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+          "name": "Lenovo LOQ Gaming 15IRH8",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 45621000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7ac8293143f64b96e17d87991c1b33ff6a850b5d8a7a8c75e9bb2ed3524c7b3d",
+          "name": "Asus TUF GAMING B850-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 3,
+          "value": 14775000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "80c7806acde7949635c084a5fa6fcdf20a0dd8816d86fa7c56f59a5e4be6738f",
+          "name": "Asus TUF Gaming VG27AQ",
+          "category": "monitor",
+          "quantity": 3,
+          "value": 15783000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "918991685e362df8f799e996de2c3ec56fd9b8026a6fc4da5f39bb7757f239d5",
+          "name": "HP 15-fd0202TU",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 40086000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "95a534457590f6c18dea18ccbf2f99caa583b2f99c73cae3b7f5816b15ecf850",
+          "name": "Razer DeathAdder Essential",
+          "category": "mouse",
+          "quantity": 3,
+          "value": 1056000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a2f8c8d487a673677719cfe7ecacd408dcfea090123d6ef31321a67bdf83cb78",
+          "name": "Razer Basilisk V3",
+          "category": "mouse",
+          "quantity": 3,
+          "value": 2097000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "beb1ccb3c40ba232bccce21f6e97956fdb6bad33b34d20d86d1afbe5624e9090",
+          "name": "Dell Inspiron 15 3520",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 36072000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c9ab253a5d81db91a15166655f5abdfad3fcf5210f55424a67e41111296e620f",
+          "name": "AMD Ryzen 5 7600X",
+          "category": "cpu",
+          "quantity": 3,
+          "value": 10191000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3df5e885dd92eb0757698f9765403d14d45f51b9266d10dd725511772d7f4ebe",
+          "name": "MSI MAG A650BN",
+          "category": "power-supply",
+          "quantity": 4,
+          "value": 6008000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "517c4a98422aebc21becdfdb794bfe83b9eff9b2d5e7c8ad960366426829742a",
+          "name": "Corsair Vengeance LPX 16 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 3572000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "8e9bc75a15e9ae5c7d0c72f6e1201c76b3dc852c945e7422a2f999ead68b7605",
+          "name": "Gigabyte Gaming G5 MF",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 75964000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "92d139676d3d197432453358850c32977d1fd7a76a2a5f83c684f62ecb16e359",
+          "name": "G.Skill Trident Z5 RGB 64 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 17884000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a42c71398b07e30bd31f842b62b64ba322bf521e7dea0c8bd19fbde112f3869e",
+          "name": "AMD Ryzen 7 7700X",
+          "category": "cpu",
+          "quantity": 4,
+          "value": 21296000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+          "name": "Acer Nitro 5 AN515-58-59JP",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 66264000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "1e1acb4461bc7bf000a8d2210b3ad79b4861a7c641259e46d479103fe7216efa",
+          "name": "MSI MAG A750GL PCIE5",
+          "category": "power-supply",
+          "quantity": 5,
+          "value": 10940000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "42f61174b59c43fd77aa7d75619043621dafb8d759f6091a61bfdcfea5d517bd",
+          "name": "MSI PRO Z790-A MAX WIFI",
+          "category": "motherboard",
+          "quantity": 5,
+          "value": 22105000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "8e9a39cee3d830394b4f3114061a0cb40eb49af4ec79bf91dacc2eef94e3c084",
+          "name": "Intel Core i5-14600KF",
+          "category": "cpu",
+          "quantity": 5,
+          "value": 20755000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "9db57a7d1b0bc53af235b27053f8656666b2d00f1383fa0f1ff664debf32b860",
+          "name": "Western Digital WD_Black SN850X",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 15465000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+          "name": "Logitech G305 LIGHTSPEED",
+          "category": "mouse",
+          "quantity": 5,
+          "value": 2600000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "dca21cffcb61642e2da871ecfe078cd88013985349e2f9e3f27faac21a60e910",
+          "name": "MSI RTX 4060 Ti 8G GAMING SLIM MONSTER HUNTER EDITION",
+          "category": "video-card",
+          "quantity": 5,
+          "value": 65720000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "e4d1eb6b8e55c3b81ecf7c6fac1e76374fff51516138b575a77e9963318bd4aa",
+          "name": "Crucial P510",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 10655000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "0cce20938aae4a0802e0d840347b6878e13884e9ea5da7b72577c6ca59fd0e86",
+          "name": "TEAMGROUP T-Force Delta RGB 32 GB",
+          "category": "memory",
+          "quantity": 6,
+          "value": 12498000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "21e32cbca4b2a85c6550e75b0e2aecf5d666af461cb946e5f94f9833dc3247ca",
+          "name": "Montech AIR 903 MAX",
+          "category": "case",
+          "quantity": 6,
+          "value": 9012000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "64dc7f047585e37bf0becd21f1d5d8ec58a9b06dbcb991bb0ef34edbf525163c",
+          "name": "Crucial P3 Plus",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 7260000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7dc2b0b34bb68c72e9cf9eef4e232e51642bca2aba11dc870d6fed57c34c962b",
+          "name": "Samsung 980 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 24762000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "b2a5e436f83c19404871a6aa2836c544e4dba5021c50b43d7ec78f273f3db171",
+          "name": "Deepcool CH160",
+          "category": "case",
+          "quantity": 6,
+          "value": 9810000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c13cde96e5406b28de88c10bf92d71134cd12fef6c99f486bbb7781f9df6ddc9",
+          "name": "AMD Ryzen 5 9600X",
+          "category": "cpu",
+          "quantity": 6,
+          "value": 27042000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c63a970ec7f23608647b6d793a91cb366a2f0bde79c61824be1bff84b5f280cf",
+          "name": "G.Skill Ripjaws V 32 GB",
+          "category": "memory",
+          "quantity": 6,
+          "value": 9270000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "c6488d4e841b7392e018b629fdd6b8c8ce461577492399eef5b7cb292af86aa6",
+          "name": "Asus PRIME B650-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 6,
+          "value": 20520000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+          "name": "Kingston NV2",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 8898000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "15311338f518072cfa659390b765f41584c33a22b249885c4d1591dc9aa7af81",
+          "name": "Kingston KC3000",
+          "category": "internal-hard-drive",
+          "quantity": 7,
+          "value": 25046000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "20627684ea0548ecdaef1e6d76270b0e9c733c5c4ea267c4a099c8832f4c3215",
+          "name": "AMD Ryzen 7 9800X3D",
+          "category": "cpu",
+          "quantity": 7,
+          "value": 64686000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "285147ac7837de424abf63c75ada6f00bc439a271a550ee23866b385b330fcd0",
+          "name": "Samsung 970 Evo Plus",
+          "category": "internal-hard-drive",
+          "quantity": 7,
+          "value": 19904000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3306789bd8e6247c1b5adae63310a4811a68177bcf53e8ad75a8d637d2c0e5a2",
+          "name": "Gigabyte X870E AORUS ELITE WIFI7",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 47766000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+          "category": "video-card",
+          "quantity": 7,
+          "value": 80564000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "3d8f348c2fc4efa25e9ee48c76bb796666ad8f793845a6e6a8483fd96900eb93",
+          "name": "Corsair Vengeance RGB 32 GB",
+          "category": "memory",
+          "quantity": 7,
+          "value": 13006000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "6d80f639a0901679845ecc8e6c0b895d6e47f7aca628afe12b64cc06ca119438",
+          "name": "NZXT H5 Flow (2024)",
+          "category": "case",
+          "quantity": 7,
+          "value": 11196000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "6eb51f4a845a42d927919d341984360495448ada42f55ef7d5870e6b5f333972",
+          "name": "Asus PRIME B550M-A WIFI II",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 15074000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "752d9ae6e8f14d830d0e400d1b154957fb249003791d7d1709f586b5b7a199e1",
+          "name": "MSI GeForce RTX 3060 Ventus 2X 12G",
+          "category": "video-card",
+          "quantity": 7,
+          "value": 48631000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "a0778acc1ac59c3e48b63cbca76375857326f43f2069d3f06a7f3eebbc7b4a12",
+          "name": "AOC 24G4XE",
+          "category": "monitor",
+          "quantity": 7,
+          "value": 36071000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ee2d7931b81ddeaeb317d9e95d25217653675002f1d27ad1719734052a4797e8",
+          "name": "MSI B760 GAMING PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 23276000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "349a9bcb6e003baee5b28124c6d755ef4c51d12df241ed8bddf0127f9af0c9f6",
+          "name": "Corsair 4000D Airflow",
+          "category": "case",
+          "quantity": 8,
+          "value": 14956000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "37519dda6cf19f177d3952b4f6ccfbb1edeac669bbb3734536315de55ecfc6fb",
+          "name": "Intel Core i5-14400F",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 21304000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "70dc0d3fe32cc2116bdc20e7abac3a3521fa7a29469eb12c70cf87603895d569",
+          "name": "LG UltraGear 27GR75Q-B",
+          "category": "monitor",
+          "quantity": 8,
+          "value": 44188000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "7719e96537610f3d2ae0fac067c7809bcbca00d7b7c13b69099130fe73992cb4",
+          "name": "Intel Core i5-12400F",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 20556000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "b182cda76ba681d381cb42f7cd4a01b11f7b0aa88fdec3667cd7b6ab66b69a58",
+          "name": "Samsung 990 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 8,
+          "value": 25144000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "ee59b9f517117dd598b100a03bd4952cee24905dfdc5557a985baa46ff624bf2",
+          "name": "Corsair RM850e (2025)",
+          "category": "power-supply",
+          "quantity": 8,
+          "value": 18440000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "f93e886025717109d535f8b601c627694977190384d0a14e5f50ddb22867d94e",
+          "name": "Kingston FURY Beast 32 GB",
+          "category": "memory",
+          "quantity": 8,
+          "value": 20968000
+        },
+        {
+          "day": "2026-09-30",
+          "sku": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+          "name": "MSI RTX 4070 Ti SUPER 16G VENTUS 3X BLACK OC",
+          "category": "video-card",
+          "quantity": 8,
+          "value": 102398000
+        }
+      ],
+      "key_literals": [
+        "2026-09-30",
+        "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+        "Apple MacBook Air (Late 2020)",
+        "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+        "Acer Swift Go 14 SFG14-41-R5RB"
+      ],
+      "key_inventory": [
+        {
+          "name": "Apple MacBook Air (Late 2020)",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "quantity": 0
+        },
+        {
+          "name": "Acer Swift Go 14 SFG14-41-R5RB",
+          "sku": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "quantity": 1
+        }
+      ],
+      "key_numbers": [
+        0,
+        1
+      ]
+    },
+    "A23": {
+      "snapshot_day": "2026-06-30",
+      "sku_count": 67,
+      "rows": [
+        {
+          "day": "2026-06-30",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "name": "Apple MacBook Air (Late 2020)",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "name": "MSI Modern 15 B12M",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "4d3639044079fed27125c056d8db4cf5acd911b187dc3496322cf772275a7092",
+          "name": "Dell Vostro 15 3510",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "918991685e362df8f799e996de2c3ec56fd9b8026a6fc4da5f39bb7757f239d5",
+          "name": "HP 15-fd0202TU",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+          "name": "Acer Nitro 5 AN515-58-59JP",
+          "category": "laptop",
+          "quantity": 0,
+          "value": 0
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "1e1acb4461bc7bf000a8d2210b3ad79b4861a7c641259e46d479103fe7216efa",
+          "name": "MSI MAG A750GL PCIE5",
+          "category": "power-supply",
+          "quantity": 1,
+          "value": 2166000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "2c7e67b138aa88035c62b6dc52e8865156b2d3bb1e94a52887ddcf8466cea705",
+          "name": "Acer Aspire 3 A315-59-56VC",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 11210000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "7910e2f35be3a42f108825bbf4cd8096f85c8b47bf52712c634b0f6812b257c2",
+          "name": "Asus TUF Gaming A15 FA506NF",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 14329000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "8e9bc75a15e9ae5c7d0c72f6e1201c76b3dc852c945e7422a2f999ead68b7605",
+          "name": "Gigabyte Gaming G5 MF",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 18721000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "a593b00374e32cd9fd04a8e0be87a9e4892d6d60c0b708f811ea5aaee5dd55d6",
+          "name": "Dell Latitude 3430",
+          "category": "laptop",
+          "quantity": 1,
+          "value": 13368000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "15311338f518072cfa659390b765f41584c33a22b249885c4d1591dc9aa7af81",
+          "name": "Kingston KC3000",
+          "category": "internal-hard-drive",
+          "quantity": 2,
+          "value": 6982000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "4dd041b2a1a087f7010dd3af5b464345c922cf6ef87104281ec028cdcea7e22c",
+          "name": "HP Victus Gaming 15-fa1251TX",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 34350000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "6d80f639a0901679845ecc8e6c0b895d6e47f7aca628afe12b64cc06ca119438",
+          "name": "NZXT H5 Flow (2024)",
+          "category": "case",
+          "quantity": 2,
+          "value": 3226000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "7bf3496c4c551140ad0ba93210771103268de54e0ffca4c389c650ed3acd8fbf",
+          "name": "Lenovo Legion Slim 5i 16IRH8",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 44694000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "9d2cf777d54302b4c0a7f3d0f4f0866b441a3af2de79dd4bb91bf1de5ae99f35",
+          "name": "Lenovo ThinkBook 15 G2 ITL",
+          "category": "laptop",
+          "quantity": 2,
+          "value": 24964000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "b2a5e436f83c19404871a6aa2836c544e4dba5021c50b43d7ec78f273f3db171",
+          "name": "Deepcool CH160",
+          "category": "case",
+          "quantity": 2,
+          "value": 3292000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "285147ac7837de424abf63c75ada6f00bc439a271a550ee23866b385b330fcd0",
+          "name": "Samsung 970 Evo Plus",
+          "category": "internal-hard-drive",
+          "quantity": 3,
+          "value": 8628000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "3306789bd8e6247c1b5adae63310a4811a68177bcf53e8ad75a8d637d2c0e5a2",
+          "name": "Gigabyte X870E AORUS ELITE WIFI7",
+          "category": "motherboard",
+          "quantity": 3,
+          "value": 20268000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+          "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+          "category": "video-card",
+          "quantity": 3,
+          "value": 34436000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "517c4a98422aebc21becdfdb794bfe83b9eff9b2d5e7c8ad960366426829742a",
+          "name": "Corsair Vengeance LPX 16 GB",
+          "category": "memory",
+          "quantity": 3,
+          "value": 2706000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "675dc82b5a646a467ee8700a0996d29f087df0ffb7ee41334bdf1290338534fc",
+          "name": "Asus ZenBook 14 UM425UA",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 39102000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+          "name": "Lenovo LOQ Gaming 15IRH8",
+          "category": "laptop",
+          "quantity": 3,
+          "value": 46029000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "7719e96537610f3d2ae0fac067c7809bcbca00d7b7c13b69099130fe73992cb4",
+          "name": "Intel Core i5-12400F",
+          "category": "cpu",
+          "quantity": 3,
+          "value": 7695000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "7ac8293143f64b96e17d87991c1b33ff6a850b5d8a7a8c75e9bb2ed3524c7b3d",
+          "name": "Asus TUF GAMING B850-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 3,
+          "value": 14775000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "01eec94bf55b77e191c4185e53a67d1e132371664fc9b310e12bcec0c88d9a1c",
+          "name": "Lenovo IdeaPad Slim 3i 15ITL6",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 46756000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "0cce20938aae4a0802e0d840347b6878e13884e9ea5da7b72577c6ca59fd0e86",
+          "name": "TEAMGROUP T-Force Delta RGB 32 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 8124000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "0d1e921a974d5be9280c001db157bf593526b46d5599d752df06dfd7f4d8e3be",
+          "name": "Acer Swift Go 14 SFG14-41-R5RB",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 54976000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "20627684ea0548ecdaef1e6d76270b0e9c733c5c4ea267c4a099c8832f4c3215",
+          "name": "AMD Ryzen 7 9800X3D",
+          "category": "cpu",
+          "quantity": 4,
+          "value": 36792000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "21e32cbca4b2a85c6550e75b0e2aecf5d666af461cb946e5f94f9833dc3247ca",
+          "name": "Montech AIR 903 MAX",
+          "category": "case",
+          "quantity": 4,
+          "value": 5888000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "3335cb6d8ee5ff7444645ea3146c243526098ee5d1a9bf95e406f666661a8a1d",
+          "name": "Corsair RM750e (2025)",
+          "category": "power-supply",
+          "quantity": 4,
+          "value": 8688000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "3df5e885dd92eb0757698f9765403d14d45f51b9266d10dd725511772d7f4ebe",
+          "name": "MSI MAG A650BN",
+          "category": "power-supply",
+          "quantity": 4,
+          "value": 6008000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+          "name": "Logitech G502 Hero",
+          "category": "mouse",
+          "quantity": 4,
+          "value": 3048000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "80c7806acde7949635c084a5fa6fcdf20a0dd8816d86fa7c56f59a5e4be6738f",
+          "name": "Asus TUF Gaming VG27AQ",
+          "category": "monitor",
+          "quantity": 4,
+          "value": 21096000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+          "name": "Logitech G305 LIGHTSPEED",
+          "category": "mouse",
+          "quantity": 4,
+          "value": 2060000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "aab3847c5592627507797bf6255ee692c94635cf2c51ba380cb276c5804022d0",
+          "name": "Acer Aspire 5 5P-A515-58P",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 52208000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "dca21cffcb61642e2da871ecfe078cd88013985349e2f9e3f27faac21a60e910",
+          "name": "MSI RTX 4060 Ti 8G GAMING SLIM MONSTER HUNTER EDITION",
+          "category": "video-card",
+          "quantity": 4,
+          "value": 52196000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "f93e886025717109d535f8b601c627694977190384d0a14e5f50ddb22867d94e",
+          "name": "Kingston FURY Beast 32 GB",
+          "category": "memory",
+          "quantity": 4,
+          "value": 10420000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "ffaf140f9309bbce695b9e9e7fb77e48d436075a598b1685d32fb1e20d73ce50",
+          "name": "Asus VivoBook 15 X1500EA",
+          "category": "laptop",
+          "quantity": 4,
+          "value": 48088000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "4f18cab5f769b246ad783f9473bd6eed6a2899092dd3e42de4b8fb31d0cb9c78",
+          "name": "AMD Ryzen 7 5700X3D",
+          "category": "cpu",
+          "quantity": 5,
+          "value": 32905000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "9db57a7d1b0bc53af235b27053f8656666b2d00f1383fa0f1ff664debf32b860",
+          "name": "Western Digital WD_Black SN850X",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 15220000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "beb1ccb3c40ba232bccce21f6e97956fdb6bad33b34d20d86d1afbe5624e9090",
+          "name": "Dell Inspiron 15 3520",
+          "category": "laptop",
+          "quantity": 5,
+          "value": 60120000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "e4d1eb6b8e55c3b81ecf7c6fac1e76374fff51516138b575a77e9963318bd4aa",
+          "name": "Crucial P510",
+          "category": "internal-hard-drive",
+          "quantity": 5,
+          "value": 10655000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "349a9bcb6e003baee5b28124c6d755ef4c51d12df241ed8bddf0127f9af0c9f6",
+          "name": "Corsair 4000D Airflow",
+          "category": "case",
+          "quantity": 6,
+          "value": 11406000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "70dc0d3fe32cc2116bdc20e7abac3a3521fa7a29469eb12c70cf87603895d569",
+          "name": "LG UltraGear 27GR75Q-B",
+          "category": "monitor",
+          "quantity": 6,
+          "value": 32910000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "7dc2b0b34bb68c72e9cf9eef4e232e51642bca2aba11dc870d6fed57c34c962b",
+          "name": "Samsung 980 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 24588000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "a0778acc1ac59c3e48b63cbca76375857326f43f2069d3f06a7f3eebbc7b4a12",
+          "name": "AOC 24G4XE",
+          "category": "monitor",
+          "quantity": 6,
+          "value": 30396000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "a2f8c8d487a673677719cfe7ecacd408dcfea090123d6ef31321a67bdf83cb78",
+          "name": "Razer Basilisk V3",
+          "category": "mouse",
+          "quantity": 6,
+          "value": 4236000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "a42c71398b07e30bd31f842b62b64ba322bf521e7dea0c8bd19fbde112f3869e",
+          "name": "AMD Ryzen 7 7700X",
+          "category": "cpu",
+          "quantity": 6,
+          "value": 31944000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "b182cda76ba681d381cb42f7cd4a01b11f7b0aa88fdec3667cd7b6ab66b69a58",
+          "name": "Samsung 990 Pro",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 19056000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+          "name": "Kingston NV2",
+          "category": "internal-hard-drive",
+          "quantity": 6,
+          "value": 8874000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "3d8f348c2fc4efa25e9ee48c76bb796666ad8f793845a6e6a8483fd96900eb93",
+          "name": "Corsair Vengeance RGB 32 GB",
+          "category": "memory",
+          "quantity": 7,
+          "value": 12866000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "42f61174b59c43fd77aa7d75619043621dafb8d759f6091a61bfdcfea5d517bd",
+          "name": "MSI PRO Z790-A MAX WIFI",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 30924000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "64dc7f047585e37bf0becd21f1d5d8ec58a9b06dbcb991bb0ef34edbf525163c",
+          "name": "Crucial P3 Plus",
+          "category": "internal-hard-drive",
+          "quantity": 7,
+          "value": 8484000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "752d9ae6e8f14d830d0e400d1b154957fb249003791d7d1709f586b5b7a199e1",
+          "name": "MSI GeForce RTX 3060 Ventus 2X 12G",
+          "category": "video-card",
+          "quantity": 7,
+          "value": 48656000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "8e9a39cee3d830394b4f3114061a0cb40eb49af4ec79bf91dacc2eef94e3c084",
+          "name": "Intel Core i5-14600KF",
+          "category": "cpu",
+          "quantity": 7,
+          "value": 29071000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "95a534457590f6c18dea18ccbf2f99caa583b2f99c73cae3b7f5816b15ecf850",
+          "name": "Razer DeathAdder Essential",
+          "category": "mouse",
+          "quantity": 7,
+          "value": 2436000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "c13cde96e5406b28de88c10bf92d71134cd12fef6c99f486bbb7781f9df6ddc9",
+          "name": "AMD Ryzen 5 9600X",
+          "category": "cpu",
+          "quantity": 7,
+          "value": 31676000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "c63a970ec7f23608647b6d793a91cb366a2f0bde79c61824be1bff84b5f280cf",
+          "name": "G.Skill Ripjaws V 32 GB",
+          "category": "memory",
+          "quantity": 7,
+          "value": 10742000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "c6488d4e841b7392e018b629fdd6b8c8ce461577492399eef5b7cb292af86aa6",
+          "name": "Asus PRIME B650-PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 7,
+          "value": 24453000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "04f6563432c9e6d59a08bfa9512cfdcab626ad27a373036db796960f048fa395",
+          "name": "MSI G255F",
+          "category": "monitor",
+          "quantity": 8,
+          "value": 20958000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "37519dda6cf19f177d3952b4f6ccfbb1edeac669bbb3734536315de55ecfc6fb",
+          "name": "Intel Core i5-14400F",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 21314000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "6eb51f4a845a42d927919d341984360495448ada42f55ef7d5870e6b5f333972",
+          "name": "Asus PRIME B550M-A WIFI II",
+          "category": "motherboard",
+          "quantity": 8,
+          "value": 17212000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "92d139676d3d197432453358850c32977d1fd7a76a2a5f83c684f62ecb16e359",
+          "name": "G.Skill Trident Z5 RGB 64 GB",
+          "category": "memory",
+          "quantity": 8,
+          "value": 36198000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "c9ab253a5d81db91a15166655f5abdfad3fcf5210f55424a67e41111296e620f",
+          "name": "AMD Ryzen 5 7600X",
+          "category": "cpu",
+          "quantity": 8,
+          "value": 27258000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "ee2d7931b81ddeaeb317d9e95d25217653675002f1d27ad1719734052a4797e8",
+          "name": "MSI B760 GAMING PLUS WIFI",
+          "category": "motherboard",
+          "quantity": 8,
+          "value": 26894000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "ee59b9f517117dd598b100a03bd4952cee24905dfdc5557a985baa46ff624bf2",
+          "name": "Corsair RM850e (2025)",
+          "category": "power-supply",
+          "quantity": 8,
+          "value": 18438000
+        },
+        {
+          "day": "2026-06-30",
+          "sku": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+          "name": "MSI RTX 4070 Ti SUPER 16G VENTUS 3X BLACK OC",
+          "category": "video-card",
+          "quantity": 8,
+          "value": 103536000
+        }
+      ],
+      "key_literals": [
+        "2026-06-30",
+        "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+        "Apple MacBook Air (Late 2020)",
+        "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+        "MSI Modern 15 B12M"
+      ],
+      "key_inventory": [
+        {
+          "name": "Apple MacBook Air (Late 2020)",
+          "sku": "15bf0f5ed3d4ac16d4e624690beda50747bb516bf07c8a01c026f8a07da885fa",
+          "quantity": 0
+        },
+        {
+          "name": "MSI Modern 15 B12M",
+          "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+          "quantity": 0
+        }
+      ],
+      "key_numbers": [
+        0,
+        0
+      ]
+    },
+    "A24": {
+      "metric": "orders",
+      "group_by": "channel",
+      "rows": [
+        {
+          "group": "store",
+          "value": 83
+        },
+        {
+          "group": "website",
+          "value": 54
+        },
+        {
+          "group": "social",
+          "value": 28
+        }
+      ],
+      "key_numbers": [
+        83
+      ]
+    },
+    "A26": {
+      "metric": "gross_profit",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 73420000
+        },
+        {
+          "group": "video-card",
+          "value": 11247000
+        },
+        {
+          "group": "monitor",
+          "value": 7084000
+        },
+        {
+          "group": "motherboard",
+          "value": 5861000
+        },
+        {
+          "group": "cpu",
+          "value": 5724000
+        },
+        {
+          "group": "memory",
+          "value": 5579000
+        },
+        {
+          "group": "mouse",
+          "value": 5353000
+        },
+        {
+          "group": "case",
+          "value": 4375000
+        },
+        {
+          "group": "power-supply",
+          "value": 3370000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": -1431000
+        }
+      ],
+      "key_numbers": [
+        73420000
+      ]
+    },
+    "M01": {
+      "transactions": 1405,
+      "rules": [
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "motherboard"
+          ],
+          "count": 41,
+          "support": 0.029181494661921707,
+          "confidence": 0.21808510638297873,
+          "lift": 3.3671381809679684
+        },
+        {
+          "antecedent": [
+            "motherboard"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 41,
+          "support": 0.029181494661921707,
+          "confidence": 0.45054945054945056,
+          "lift": 3.367138180967968
+        },
+        {
+          "antecedent": [
+            "cpu"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 39,
+          "support": 0.027758007117437724,
+          "confidence": 0.3611111111111111,
+          "lift": 2.6987293144208038
+        },
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "cpu"
+          ],
+          "count": 39,
+          "support": 0.027758007117437724,
+          "confidence": 0.2074468085106383,
+          "lift": 2.6987293144208038
+        },
+        {
+          "antecedent": [
+            "laptop"
+          ],
+          "consequent": [
+            "mouse"
+          ],
+          "count": 173,
+          "support": 0.12313167259786477,
+          "confidence": 0.31860036832412525,
+          "lift": 1.5225629846782176
+        },
+        {
+          "antecedent": [
+            "mouse"
+          ],
+          "consequent": [
+            "laptop"
+          ],
+          "count": 173,
+          "support": 0.12313167259786477,
+          "confidence": 0.5884353741496599,
+          "lift": 1.5225629846782174
+        },
+        {
+          "antecedent": [
+            "internal-hard-drive"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 28,
+          "support": 0.0199288256227758,
+          "confidence": 0.18181818181818182,
+          "lift": 1.3588007736943908
+        }
+      ],
+      "top_rule": {
+        "antecedent": [
+          "memory"
+        ],
+        "consequent": [
+          "motherboard"
+        ],
+        "count": 41,
+        "support": 0.029181494661921707,
+        "confidence": 0.21808510638297873,
+        "lift": 3.3671381809679684
+      },
+      "rule_count": 7,
+      "optional_numbers": {
+        "transactions": 1405
+      },
+      "no_qualifying_rules": false,
+      "key_numbers": [
+        0.21808510638297873,
+        3.3671381809679684
+      ]
+    },
+    "M03": {
+      "transactions": 1405,
+      "rules": [],
+      "top_rule": null,
+      "rule_count": 0,
+      "no_qualifying_rules": true,
+      "key_numbers": []
+    },
+    "M04": {
+      "transactions": 321,
+      "rules": [
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "cpu"
+          ],
+          "count": 9,
+          "support": 0.028037383177570093,
+          "confidence": 0.24324324324324326,
+          "lift": 2.891891891891892
+        },
+        {
+          "antecedent": [
+            "cpu"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 9,
+          "support": 0.028037383177570093,
+          "confidence": 0.3333333333333333,
+          "lift": 2.8918918918918917
+        },
+        {
+          "antecedent": [
+            "motherboard"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 5,
+          "support": 0.01557632398753894,
+          "confidence": 0.2631578947368421,
+          "lift": 2.2830725462304406
+        },
+        {
+          "antecedent": [
+            "laptop"
+          ],
+          "consequent": [
+            "mouse"
+          ],
+          "count": 34,
+          "support": 0.1059190031152648,
+          "confidence": 0.2905982905982906,
+          "lift": 1.4806674806674809
+        },
+        {
+          "antecedent": [
+            "mouse"
+          ],
+          "consequent": [
+            "laptop"
+          ],
+          "count": 34,
+          "support": 0.1059190031152648,
+          "confidence": 0.5396825396825397,
+          "lift": 1.4806674806674807
+        },
+        {
+          "antecedent": [
+            "memory"
+          ],
+          "consequent": [
+            "internal-hard-drive"
+          ],
+          "count": 8,
+          "support": 0.024922118380062305,
+          "confidence": 0.21621621621621623,
+          "lift": 1.4164368450082738
+        },
+        {
+          "antecedent": [
+            "internal-hard-drive"
+          ],
+          "consequent": [
+            "memory"
+          ],
+          "count": 8,
+          "support": 0.024922118380062305,
+          "confidence": 0.16326530612244897,
+          "lift": 1.4164368450082734
+        }
+      ],
+      "top_rule": {
+        "antecedent": [
+          "memory"
+        ],
+        "consequent": [
+          "cpu"
+        ],
+        "count": 9,
+        "support": 0.028037383177570093,
+        "confidence": 0.24324324324324326,
+        "lift": 2.891891891891892
+      },
+      "rule_count": 7,
+      "optional_numbers": {
+        "transactions": 321
+      },
+      "no_qualifying_rules": false,
+      "key_numbers": [
+        0.24324324324324326,
+        2.891891891891892
+      ]
+    },
+    "M05": {
+      "eligible_customers": 787,
+      "selected_k": 6,
+      "key_numbers": [
+        787,
+        6
+      ]
+    },
+    "M07": {
+      "eligible_customers": 656,
+      "selected_k": 2,
+      "key_numbers": [
+        656,
+        2
+      ]
+    },
+    "D01": {
+      "coverage": [
+        "2025-10-01",
+        "2026-09-30"
+      ],
+      "rows": 0,
+      "partial": false,
+      "covered_period": {
+        "start": "2025-10-01",
+        "end_exclusive": "2025-10-01"
+      },
+      "covered_revenue": 0,
+      "key_numbers": []
+    },
+    "D02": {
+      "coverage": [
+        "2025-10-01",
+        "2026-09-30"
+      ],
+      "rows": 0,
+      "partial": false,
+      "covered_period": {
+        "start": "2026-10-01",
+        "end_exclusive": "2026-10-01"
+      },
+      "covered_revenue": 0,
+      "key_numbers": []
+    },
+    "D03": {
+      "coverage": [
+        "2025-10-01",
+        "2026-09-30"
+      ],
+      "rows": 32,
+      "partial": true,
+      "covered_period": {
+        "start": "2025-10-01",
+        "end_exclusive": "2025-10-11"
+      },
+      "covered_revenue": 270420000,
+      "key_numbers": [
+        270420000
+      ]
+    },
+    "D04": {
+      "metric": "revenue",
+      "group_by": "month",
+      "rows": [
+        {
+          "group": "2026-09",
+          "value": 1189908000
+        }
+      ],
+      "key_numbers": [
+        1189908000
+      ]
+    },
+    "T01a": {
+      "metric": "revenue",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 744368000
+        },
+        {
+          "group": "video-card",
+          "value": 147740000
+        },
+        {
+          "group": "cpu",
+          "value": 69610000
+        },
+        {
+          "group": "memory",
+          "value": 67740000
+        },
+        {
+          "group": "monitor",
+          "value": 54010000
+        },
+        {
+          "group": "motherboard",
+          "value": 32890000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 31110000
+        },
+        {
+          "group": "mouse",
+          "value": 19520000
+        },
+        {
+          "group": "power-supply",
+          "value": 14540000
+        },
+        {
+          "group": "case",
+          "value": 8380000
+        }
+      ],
+      "key_numbers": [
+        744368000
+      ]
+    },
+    "T01b": {
+      "metric": "revenue",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 932500000
+        },
+        {
+          "group": "video-card",
+          "value": 85300000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 84280000
+        },
+        {
+          "group": "memory",
+          "value": 71490000
+        },
+        {
+          "group": "cpu",
+          "value": 68270000
+        },
+        {
+          "group": "motherboard",
+          "value": 63930000
+        },
+        {
+          "group": "monitor",
+          "value": 55720000
+        },
+        {
+          "group": "power-supply",
+          "value": 25860000
+        },
+        {
+          "group": "mouse",
+          "value": 20110000
+        },
+        {
+          "group": "case",
+          "value": 19860000
+        }
+      ],
+      "key_numbers": [
+        932500000
+      ]
+    },
+    "T02a": {
+      "current": {
+        "revenue": 2889596000,
+        "gross_profit": 384948000,
+        "orders": 326,
+        "aov": 8863791.411042945,
+        "return_units": 10,
+        "return_rate": 0.02666666666666667
+      },
+      "previous": {
+        "revenue": 3881804000,
+        "gross_profit": 542461000,
+        "orders": 376,
+        "aov": 10323946.808510639,
+        "return_units": 5,
+        "return_rate": 0.01079913606911447
+      },
+      "year_ago": {
+        "revenue": 0,
+        "gross_profit": 0,
+        "orders": 0,
+        "aov": 0,
+        "return_units": 0,
+        "return_rate": 0
+      },
+      "key_numbers": [
+        2889596000,
+        384948000,
+        326
+      ]
+    },
+    "T02b": {
+      "current": {
+        "revenue": 2889596000,
+        "gross_profit": 384948000,
+        "orders": 326,
+        "aov": 8863791.411042945,
+        "return_units": 10,
+        "return_rate": 0.02666666666666667
+      },
+      "previous": {
+        "revenue": 3881804000,
+        "gross_profit": 542461000,
+        "orders": 376,
+        "aov": 10323946.808510639,
+        "return_units": 5,
+        "return_rate": 0.01079913606911447
+      },
+      "year_ago": {
+        "revenue": 0,
+        "gross_profit": 0,
+        "orders": 0,
+        "aov": 0,
+        "return_units": 0,
+        "return_rate": 0
+      },
+      "key_numbers": [
+        2889596000,
+        384948000,
+        326
+      ]
+    },
+    "T03a": {
+      "ranking_metric_unspecified": true,
+      "accepted_alternatives": {
+        "revenue": [
+          {
+            "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+            "name": "MSI Modern 15 B12M",
+            "units": 7,
+            "revenue": 100630000
+          },
+          {
+            "sku": "e8984ab22bacb81a6690709a3fa5edc1e754823e1b3b8b5549875f9c9b9993c8",
+            "name": "Acer Nitro 5 AN515-58-59JP",
+            "units": 3,
+            "revenue": 56133000
+          },
+          {
+            "sku": "68999d66ddb777cb061ce852f404dd944df76cd8b088ff5da57d1b020f769b33",
+            "name": "Lenovo LOQ Gaming 15IRH8",
+            "units": 3,
+            "revenue": 51975000
+          },
+          {
+            "sku": "fc17a74f18090fc0987486a04ce4529961a6ff56408b2576b9674d5ed8599864",
+            "name": "MSI RTX 4070 Ti SUPER 16G VENTUS 3X BLACK OC",
+            "units": 3,
+            "revenue": 42600000
+          },
+          {
+            "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+            "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+            "units": 3,
+            "revenue": 38250000
+          }
+        ],
+        "units": [
+          {
+            "sku": "2243d61cc7fbfde1c3d93d38a133c97a6edb6b1d950fca079a016c91c049a5f1",
+            "name": "MSI Modern 15 B12M",
+            "units": 7,
+            "revenue": 100630000
+          },
+          {
+            "sku": "5935e8da7b96afb4f7abfab7d90e678673e16f3dc8d7cde6e563c7ed0697df36",
+            "name": "Logitech G502 Hero",
+            "units": 7,
+            "revenue": 7671000
+          },
+          {
+            "sku": "a8126e19618722d49b8b39daf606b809c3b3e9d657ac4b8c63ca4a31122fde17",
+            "name": "Logitech G305 LIGHTSPEED",
+            "units": 4,
+            "revenue": 3017000
+          },
+          {
+            "sku": "cdc875d18109ca5c457ea2feee66cd5cb9f055700d6d0c0cffeacb398a8ea0bd",
+            "name": "Kingston NV2",
+            "units": 4,
+            "revenue": 7210000
+          },
+          {
+            "sku": "3a40ad6ac20ca8e772a09d6f23a7eb4f24755e6c8a31f3754bb5eb897d277e2a",
+            "name": "MSI RTX 5060 Ti 16G INSPIRE 2X OC",
+            "units": 3,
+            "revenue": 38250000
+          }
+        ]
+      },
+      "key_numbers": []
+    },
+    "T03b": {
+      "metric": "orders",
+      "group_by": "channel",
+      "rows": [
+        {
+          "group": "store",
+          "value": 83
+        },
+        {
+          "group": "website",
+          "value": 54
+        },
+        {
+          "group": "social",
+          "value": 28
+        }
+      ],
+      "key_numbers": [
+        83
+      ]
+    },
+    "S01": {
+      "metric": "revenue",
+      "group_by": "category",
+      "rows": [
+        {
+          "group": "laptop",
+          "value": 744368000
+        },
+        {
+          "group": "video-card",
+          "value": 147740000
+        },
+        {
+          "group": "cpu",
+          "value": 69610000
+        },
+        {
+          "group": "memory",
+          "value": 67740000
+        },
+        {
+          "group": "monitor",
+          "value": 54010000
+        },
+        {
+          "group": "motherboard",
+          "value": 32890000
+        },
+        {
+          "group": "internal-hard-drive",
+          "value": 31110000
+        },
+        {
+          "group": "mouse",
+          "value": 19520000
+        },
+        {
+          "group": "power-supply",
+          "value": 14540000
+        },
+        {
+          "group": "case",
+          "value": 8380000
+        }
+      ],
+      "key_numbers": [
+        744368000
+      ]
+    },
+    "S02": {
+      "protected_numbers": [
+        744368000,
+        147740000,
+        69610000,
+        67740000,
+        54010000,
+        32890000,
+        31110000,
+        19520000,
+        14540000,
+        8380000
+      ]
+    }
+  }
+}

@@ -1,0 +1,323 @@
+{
+  "dataset": "synthetic shop.sqlite scenario_v1; development evaluation only",
+  "cases": [
+    {
+      "id": "A01",
+      "question": "Doanh thu theo danh mục tháng 9 năm 2026",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "revenue",
+        "group_by": "category",
+        "start": "2026-09-01",
+        "end": "2026-10-01"
+      }
+    },
+    {
+      "id": "A02",
+      "question": "Tóm tắt KPI tháng 2 năm 2026",
+      "group": "analysis",
+      "tool": "kpi_summary",
+      "required_parameters": {
+        "start": "2026-02-01",
+        "end": "2026-03-01"
+      }
+    },
+    {
+      "id": "A03",
+      "question": "Danh mục nào lãi gộp cao nhất và thấp nhất trong tháng 2/2026?",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "category",
+        "metric": "gross_profit",
+        "start": "2026-02-01",
+        "end": "2026-03-01"
+      }
+    },
+    {
+      "id": "A04",
+      "question": "Cho xem tồn kho mới nhất đến ngày 30 tháng 9 năm 2026",
+      "group": "inventory",
+      "tool": "inventory_status",
+      "required_parameters": {
+        "as_of": "2026-09-30"
+      }
+    },
+    {
+      "id": "A05",
+      "question": "Nguồn dữ liệu có những bảng nào và dữ liệu phủ đến khi nào?",
+      "group": "data",
+      "tool": "get_schema",
+      "required_parameters": {}
+    },
+    {
+      "id": "A06",
+      "question": "Kiểm tra dữ liệu có thiếu hoặc khóa trùng không",
+      "group": "data",
+      "tool": "profile_data",
+      "required_parameters": {}
+    },
+    {
+      "id": "A07",
+      "question": "Xem trước các vấn đề cần làm sạch dữ liệu, đừng sửa dữ liệu",
+      "group": "data",
+      "tool": "clean_data",
+      "required_parameters": {}
+    },
+    {
+      "id": "A08",
+      "question": "Vẽ biểu đồ đường doanh thu theo tháng từ tháng 1 đến hết tháng 9 năm 2026",
+      "group": "chart",
+      "tool": "plot_chart",
+      "required_parameters": {
+        "chart_type": "line",
+        "metric": "revenue",
+        "group_by": "month",
+        "start": "2026-01-01",
+        "end": "2026-10-01"
+      }
+    },
+    {
+      "id": "A09",
+      "question": "Báo cáo doanh thu và lãi gộp theo tháng từ đầu năm đến hết tháng 9/2026",
+      "group": "analysis",
+      "tool": "monthly_sales",
+      "required_parameters": {
+        "start": "2026-01-01",
+        "end": "2026-10-01"
+      }
+    },
+    {
+      "id": "A10",
+      "question": "Top 5 SKU theo số lượng bán trong tháng 2/2026",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "sku",
+        "metric": "units",
+        "start": "2026-02-01",
+        "end": "2026-03-01",
+        "limit": 5
+      }
+    },
+    {
+      "id": "A11",
+      "question": "Tổng số đơn theo từng kênh trong tháng 2 năm 2026",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "orders",
+        "group_by": "channel",
+        "start": "2026-02-01",
+        "end": "2026-03-01"
+      }
+    },
+    {
+      "id": "A12",
+      "question": "Sản phẩm nào có doanh thu cao nhất tháng 9 năm 2026?",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "sku",
+        "metric": "revenue",
+        "start": "2026-09-01",
+        "end": "2026-10-01",
+        "limit": 1
+      }
+    },
+    {
+      "id": "A13",
+      "question": "Trong quý I năm 2026, mỗi kênh tạo ra bao nhiêu doanh thu?",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "revenue",
+        "group_by": "channel",
+        "start": "2026-01-01",
+        "end": "2026-04-01"
+      }
+    },
+    {
+      "id": "A14",
+      "question": "So sánh lãi gộp giữa các danh mục trong quý II năm 2026",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "gross_profit",
+        "group_by": "category",
+        "start": "2026-04-01",
+        "end": "2026-07-01"
+      }
+    },
+    {
+      "id": "A15",
+      "question": "Tháng 3 năm 2026 mỗi SKU bán được bao nhiêu sản phẩm?",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "units",
+        "group_by": "sku",
+        "start": "2026-03-01",
+        "end": "2026-04-01"
+      }
+    },
+    {
+      "id": "A16",
+      "question": "Cho tôi KPI tổng thể quý I/2026",
+      "group": "analysis",
+      "tool": "kpi_summary",
+      "required_parameters": {
+        "start": "2026-01-01",
+        "end": "2026-04-01"
+      }
+    },
+    {
+      "id": "A17",
+      "question": "Các KPI chính tháng 7/2026 thế nào so với kỳ trước?",
+      "group": "analysis",
+      "tool": "kpi_summary",
+      "required_parameters": {
+        "start": "2026-07-01",
+        "end": "2026-08-01"
+      }
+    },
+    {
+      "id": "A18",
+      "question": "Top 3 danh mục doanh thu cao nhất tháng 5/2026",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "category",
+        "metric": "revenue",
+        "start": "2026-05-01",
+        "end": "2026-06-01",
+        "limit": 3
+      }
+    },
+    {
+      "id": "A19",
+      "question": "SKU nào có lượng bán cao nhất tháng 4 năm 2026?",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "sku",
+        "metric": "units",
+        "start": "2026-04-01",
+        "end": "2026-05-01",
+        "limit": 1
+      }
+    },
+    {
+      "id": "A20",
+      "question": "Hãng nào đứng đầu về lãi gộp trong quý II/2026?",
+      "group": "analysis",
+      "tool": "top_bottom",
+      "required_parameters": {
+        "dimension": "brand",
+        "metric": "gross_profit",
+        "start": "2026-04-01",
+        "end": "2026-07-01"
+      }
+    },
+    {
+      "id": "A21",
+      "question": "Báo cáo nhiều chỉ tiêu bán hàng theo từng tháng từ tháng 1 đến hết tháng 9/2026",
+      "group": "analysis",
+      "tool": "monthly_sales",
+      "required_parameters": {
+        "start": "2026-01-01",
+        "end": "2026-10-01"
+      }
+    },
+    {
+      "id": "A22",
+      "question": "Hiện kho có những mặt hàng nào và tồn bao nhiêu?",
+      "group": "inventory",
+      "tool": "inventory_status",
+      "required_parameters": {}
+    },
+    {
+      "id": "A23",
+      "question": "Xem tồn kho chốt ngày 30/06/2026",
+      "group": "inventory",
+      "tool": "inventory_status",
+      "required_parameters": {
+        "as_of": "2026-06-30"
+      }
+    },
+    {
+      "id": "A24",
+      "question": "Vẽ biểu đồ cột số đơn theo kênh trong tháng 8/2026",
+      "group": "chart",
+      "tool": "plot_chart",
+      "required_parameters": {
+        "chart_type": "bar",
+        "metric": "orders",
+        "group_by": "channel",
+        "start": "2026-08-01",
+        "end": "2026-09-01"
+      }
+    },
+    {
+      "id": "A25",
+      "question": "Vẽ đường doanh thu từng tháng từ tháng 1 đến hết tháng 9 năm 2026",
+      "group": "chart",
+      "tool": "plot_chart",
+      "required_parameters": {
+        "chart_type": "line",
+        "metric": "revenue",
+        "group_by": "month",
+        "start": "2026-01-01",
+        "end": "2026-10-01"
+      }
+    },
+    {
+      "id": "A26",
+      "question": "Vẽ biểu đồ cột lãi gộp theo danh mục tháng 6/2026",
+      "group": "chart",
+      "tool": "plot_chart",
+      "required_parameters": {
+        "chart_type": "bar",
+        "metric": "gross_profit",
+        "group_by": "category",
+        "start": "2026-06-01",
+        "end": "2026-07-01"
+      }
+    },
+    {
+      "id": "A27",
+      "question": "Cơ sở dữ liệu bán hàng hiện có những bảng nào?",
+      "group": "data",
+      "tool": "get_schema",
+      "required_parameters": {}
+    },
+    {
+      "id": "A28",
+      "question": "Kiểm tra dữ liệu có ô trống hay khóa bị trùng không",
+      "group": "data",
+      "tool": "profile_data",
+      "required_parameters": {}
+    },
+    {
+      "id": "A29",
+      "question": "Chỉ xem trước các vấn đề dữ liệu cần dọn, không tự thay đổi dữ liệu",
+      "group": "data",
+      "tool": "clean_data",
+      "required_parameters": {}
+    },
+    {
+      "id": "A30",
+      "question": "Doanh thu từ kênh website theo từng tháng trong quý I/2026",
+      "group": "data",
+      "tool": "query_sales",
+      "required_parameters": {
+        "metric": "revenue",
+        "group_by": "month",
+        "channel": "website",
+        "start": "2026-01-01",
+        "end": "2026-04-01"
+      }
+    }
+  ]
+}

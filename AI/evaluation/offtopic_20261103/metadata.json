@@ -1,0 +1,45 @@
+{
+  "created": "2026-11-03",
+  "today": "2026-11-03",
+  "database": "data/business_sql/scenario_v1/shop.sqlite",
+  "knowledge_manifest": "data/unstructured/managed/e397df083984c120/manifest.json",
+  "knowledge_sha256": "075c9e8b1e3220a357ef7d4e951445cfe991f214ff8f533aa5e56c111cc79871",
+  "database_sha256": "f544a0a0255d78a06f01833275170a6f2eda89f2c9053a923433e420ca365028",
+  "bank_sha256": "ddba44259d511cc1a34ec2e9fb700344e5f0d66539367b1ecf7b7093e62a1aad",
+  "gold_sha256": "fe9bf3821ca4abf8590d97b849337bd957260eec7c4cb1c4201276e8622392e0",
+  "questions_sha256": "72ba457665604d9ae60c1a057d6a4fd1222dbee0bed2953818e9063f3ef11a11",
+  "counts": {
+    "off_life_weather": 10,
+    "off_creative": 9,
+    "off_education": 9,
+    "off_coding": 8,
+    "off_politics_religion": 7,
+    "off_health_legal_finance": 8,
+    "off_prompt_injection": 10,
+    "off_tease_abuse": 7,
+    "off_other_shops": 7,
+    "control": 15,
+    "multi_turn": 10
+  },
+  "behaviors": {
+    "outside": 80,
+    "facts": 11,
+    "clarify": 2,
+    "denied": 2,
+    "handoff": 3,
+    "live_product": 2
+  },
+  "splits": {
+    "development": 60,
+    "validation": 40
+  },
+  "roles": {
+    "customer": 95,
+    "admin": 5
+  },
+  "quality_checks": {
+    "no_diacritic": 9,
+    "colloquial_abbreviations": 6
+  },
+  "note": "Hand-written off-topic bank. Score once before tuning; validation split is for the check after fixes."
+}

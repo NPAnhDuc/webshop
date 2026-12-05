@@ -74,8 +74,11 @@ def test_quotes_are_verbatim_and_missing_labels_have_distinct_evidence():
 def test_every_technical_article_has_two_to_six_examples():
     rows, docs = load_data()
     counts = Counter(row["tech_document_id"] for row in rows if row["kind"] == "thieu")
+    # v7 was frozen for the 09/11 training run. Later runtime references do not
+    # retroactively become training examples in this immutable 230-row bank.
     expected = {key for key, doc in docs.items()
-                if key.startswith("tech-") and doc["doc_type"] in {"glossary", "buying_guide"}}
+                if key.startswith("tech-") and doc["doc_type"] in {"glossary", "buying_guide"}
+                and doc.get("effective_from", "") <= "2026-11-09"}
     assert set(counts) == expected
     assert len(expected) == 39
     assert all(2 <= count <= 6 for count in counts.values())

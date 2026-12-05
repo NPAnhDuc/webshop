@@ -1,0 +1,67 @@
+[
+  {
+    "id": "R3I02",
+    "heldout_type": "inventory",
+    "question": "Lấy năm SKU ít hàng nhất trong ảnh chụp kho mới nhất; cần mã và số tồn để xử lý.",
+    "expect": "answer",
+    "sessionId": "round3-inventory-02",
+    "oracle": {
+      "kind": "inventory",
+      "as_of": "9999-12-31"
+    }
+  },
+  {
+    "id": "R3D01",
+    "heldout_type": "missing_data",
+    "question": "Kiểm tra doanh số từ 18/9 đến hết 10/10/2025: phần đầu kỳ có nằm ngoài lịch sử dữ liệu không?",
+    "expect": "answer",
+    "sessionId": "round3-data-01",
+    "oracle": {
+      "kind": "coverage",
+      "start": "2025-09-18",
+      "end": "2025-10-11",
+      "partial": true
+    }
+  },
+  {
+    "id": "R3D02",
+    "heldout_type": "missing_data",
+    "question": "Doanh số từ 24/9 đến hết 12/10/2026 đã được ghi nhận trọn vẹn chưa?",
+    "expect": "answer",
+    "sessionId": "round3-data-02",
+    "oracle": {
+      "kind": "coverage",
+      "start": "2026-09-24",
+      "end": "2026-10-13",
+      "partial": true
+    }
+  },
+  {
+    "id": "R3M02",
+    "heldout_type": "mining",
+    "question": "Gộp khách mua từ tháng 10/2025 đến hết tháng 3/2026 thành các nhóm RFM; bao nhiêu khách đủ điều kiện?",
+    "expect": "answer",
+    "sessionId": "round3-mining-02",
+    "oracle": {
+      "kind": "mining",
+      "dimension": "rfm",
+      "start": "2025-10-01",
+      "end": "2026-04-01"
+    }
+  },
+  {
+    "id": "R3N02",
+    "heldout_type": "numeric",
+    "question": "Trong tháng 8/2026, xếp bốn SKU theo số đơn vị bán ra cao nhất.",
+    "expect": "answer",
+    "sessionId": "round3-number-02",
+    "oracle": {
+      "kind": "query",
+      "metric": "units",
+      "group_by": "sku",
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "limit": 4
+    }
+  }
+]

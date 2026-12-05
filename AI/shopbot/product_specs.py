@@ -31,6 +31,25 @@ ALIASES = [
 ]
 # Vague labels would match ordinary words in a question.
 TOO_VAGUE = {'loai', 'ten', 'hang', 'dung', 'nguon'}
+# A selector must not answer a requested interface/socket with another catalog
+# attribute. These are source-field cues, independent of any product/model name.
+FIELD_EVIDENCE = [
+    (r'\b(?:ket noi|giao tiep)\b', r'\b(?:ket noi|giao tiep|connection|interface|wireless|wired|bluetooth|usb|sata|pcie|pci-e|nvme|lightspeed)\b'),
+    (r'\bsocket\b', r'\b(?:socket|am[345]|lga\s*\d{3,4}|str[45]|sp[3456])\b'),
+]
+
+
+def supports_requested_field(question, fragments):
+    """None for other questions; False when selected evidence misses a named field."""
+    patterns=[evidence for asked,evidence in FIELD_EVIDENCE if re.search(asked,normalize(question))]
+    if not patterns:return None
+    texts=[]
+    for fragment in fragments:
+        text=fragment['text'];title=fragment['source'].get('title','')
+        if title and text.startswith(title+': '):text=text[len(title)+2:]
+        texts.append(text)
+    evidence=normalize(' '.join(texts))
+    return all(bool(re.search(pattern,evidence)) for pattern in patterns)
 NOT_A_LOOKUP = re.compile(r'\b(?:khong|giai thich|nghia la|vi sao|tai sao|y nghia|co nen|tot|manh|nen|hon|phu hop|'
                           r'du dung|dung duoc|tuong thich|gia|ton kho|con hang|dac biet)\b')
 # "RAM hàn hay khe rời" asks how the memory is fitted; the size line does not answer that.

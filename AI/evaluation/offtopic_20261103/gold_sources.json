@@ -1,0 +1,34 @@
+[
+  {
+    "document_id": "policy-returns",
+    "version": 1,
+    "title": "Chính sách đổi trả TechStore",
+    "source": "policy-returns-v1.md",
+    "text": "# Chính sách đổi trả TechStore\n\nTechStore đổi 1 đổi 1 trong 30 ngày cho sản phẩm lỗi phần cứng do nhà sản xuất, được kỹ thuật xác nhận, đủ hộp và phụ kiện.\n\nSản phẩm đổi 1 đổi 1 là sản phẩm cùng mẫu; hết hàng cùng mẫu thì đổi mẫu tương đương hoặc hoàn tiền.\n\nTechStore nhận trả hàng hoàn tiền trong 7 ngày với sản phẩm chưa kích hoạt, còn nguyên tem và đủ hộp, phụ kiện.\n\nTrả hàng trong 7 ngày được hoàn 100% giá đã trả.\n\nTiền hoàn về đúng phương thức đã thanh toán.\n\nĐổi trả không áp dụng cho sản phẩm hư hỏng do người dùng.\n\nTechStore đền 200% giá trị sản phẩm nếu phát hiện hàng giả.",
+    "audience": "customer"
+  },
+  {
+    "document_id": "policy-shipping",
+    "version": 1,
+    "title": "Chính sách giao hàng TechStore",
+    "source": "policy-shipping-v1.md",
+    "text": "# Chính sách giao hàng TechStore\n\nTechStore miễn phí giao hàng cho đơn từ 500.000đ.\n\nĐơn dưới 500.000đ tính phí giao hàng khi thanh toán.\n\nTechStore giao nhanh 2 giờ ở nội thành Hà Nội và TP.HCM.\n\nCác tỉnh thành khác nhận hàng trong 2–4 ngày làm việc.\n\nKhách được kiểm tra hàng trước khi nhận.\n\nLắp đặt PC build được miễn phí khi giao ở nội thành Hà Nội và TP.HCM.",
+    "audience": "customer"
+  },
+  {
+    "document_id": "policy-warranty",
+    "version": 1,
+    "title": "Chính sách bảo hành TechStore",
+    "source": "policy-warranty-v1.md",
+    "text": "# Chính sách bảo hành TechStore\n\nLaptop được bảo hành 24 tháng tại TechStore.\n\nCPU, mainboard, RAM, ổ cứng, card đồ hoạ, nguồn và màn hình được bảo hành 24 tháng tại TechStore.\n\nVỏ case và chuột được bảo hành 12 tháng tại TechStore.\n\nThời hạn bảo hành tính từ ngày mua, tra theo số đơn hàng hoặc số điện thoại đặt hàng.\n\nBảo hành áp dụng cho lỗi phần cứng do nhà sản xuất.\n\nBảo hành không áp dụng khi máy bị rơi vỡ, vào nước, cháy nổ do nguồn điện ngoài, hoặc đã bị sửa chữa ngoài TechStore.\n\nVệ sinh máy và tra keo tản nhiệt được miễn phí trong thời hạn bảo hành.",
+    "audience": "customer"
+  },
+  {
+    "document_id": "tech-ssd-m2-nvme",
+    "version": 1,
+    "title": "SSD SATA, NVMe và M.2 khác nhau thế nào?",
+    "source": "tech-ssd-m2-nvme-v1.md",
+    "text": "# SSD SATA, NVMe và M.2 khác nhau thế nào?\n\nM.2 là dạng thiết kế ổ cắm/ổ lưu trữ, không đồng nghĩa với NVMe. Ổ M.2 có thể dùng SATA hoặc NVMe qua PCIe. NVMe và SATA khác giao tiếp và đặc tính hiệu năng. Trước khi nâng cấp phải kiểm tra giao tiếp mà khe của máy hỗ trợ; thấy cùng hình dáng M.2 chưa đủ kết luận lắp được. Không dùng tốc độ quảng cáo tối đa làm cam kết tốc độ cho mọi tác vụ.\n\nNguồn: https://www.kingston.com/en/blog/pc-performance/two-types-m2-vs-ssd\n\nĐối chiếu: 20/10/2026. Tài liệu tham khảo bên ngoài; không phải chính sách hoặc cam kết của shop.",
+    "audience": "customer"
+  }
+]
