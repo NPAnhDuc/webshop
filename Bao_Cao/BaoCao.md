@@ -1275,9 +1275,13 @@ Các yêu cầu chất lượng được đặt ra từ đầu:
 4. **Phân quyền:** khách không được xem tài liệu nội bộ, dữ liệu của khách khác, lương nhân viên.
 5. **Biết giới hạn:** câu ngoài phạm vi (giải toán, viết code, hỏi về cửa hàng khác) thì nói rõ là ngoài phạm vi; câu chưa rõ ("con màu đen đó") thì hỏi lại.
 
+Hình 3.1 tóm tắt đề tài theo năm yêu cầu: đã làm gì, số đo chứng minh và phần còn thiếu. Chi tiết và cách đo nằm ở các mục sau của chương này.
+
+![Hình 3.1. Năm yêu cầu của đề tài: đã làm gì, bằng chứng và phần còn thiếu](hinh/h3_1_tong_quan_yeu_cau.png)
+
 ## 3.2. Nguồn dữ liệu
 
-![Hình 3.1. Bản đồ nguồn dữ liệu của đề tài](hinh/h3_2_ban_do_nguon_du_lieu.png)
+![Hình 3.2. Bản đồ nguồn dữ liệu của đề tài](hinh/h3_2_ban_do_nguon_du_lieu.png)
 
 Mọi dữ liệu, ảnh, tài liệu và mô hình đều được ghi nguồn: link gốc, ngày lấy, giấy phép, đã đổi gì. Danh sách đầy đủ nằm ở Phụ lục A. Tóm tắt như sau.
 
@@ -1322,9 +1326,9 @@ Mỗi sản phẩm trong `products.sqlite` lưu `source_id`, `source_file`, `sou
 
 ## 3.3. Kho dữ liệu cửa hàng `shop.sqlite`
 
-![Hình 3.2. Lược đồ dữ liệu shop.sqlite: bảng sự kiện (vàng) xoay quanh bảng chiều sản phẩm](hinh/h3_3_luoc_do_shop_sqlite.png)
+![Hình 3.3. Lược đồ dữ liệu shop.sqlite: bảng sự kiện (vàng) xoay quanh bảng chiều sản phẩm](hinh/h3_3_luoc_do_shop_sqlite.png)
 
-`shop.sqlite` là một kho dữ liệu nhỏ, thiết kế theo **lược đồ chòm sao**: nhiều bảng sự kiện dùng chung bảng chiều sản phẩm (Hình 3.2). Cơ sở dữ liệu gồm 17 bảng và 2 view.
+`shop.sqlite` là một kho dữ liệu nhỏ, thiết kế theo **lược đồ chòm sao**: nhiều bảng sự kiện dùng chung bảng chiều sản phẩm (Hình 3.3). Cơ sở dữ liệu gồm 17 bảng và 2 view.
 
 *Bảng 3.3. Các bảng chính và vai trò trong mô hình nhiều chiều*
 
@@ -1378,9 +1382,9 @@ GROUP BY 1, 2 ORDER BY 2;
 
 ## 3.4. Quy trình đưa dữ liệu vào kho (ETL)
 
-![Hình 3.3. Đường đi của dữ liệu trong dự án](hinh/h3_4_luong_du_lieu_etl.png)
+![Hình 3.4. Đường đi của dữ liệu trong dự án](hinh/h3_4_luong_du_lieu_etl.png)
 
-Đề tài tách ETL thành các module nhỏ, mỗi module chỉ làm một việc và **không ghi đè dữ liệu đang chạy** (Hình 3.3):
+Đề tài tách ETL thành các module nhỏ, mỗi module chỉ làm một việc và **không ghi đè dữ liệu đang chạy** (Hình 3.4):
 
 1. **Chụp bản thô (`de_snapshot`):** sao chép dữ liệu nguồn thành một phiên bản cố định, có mã băm (checksum) để phát hiện nếu file bị thay đổi. Đây là **vùng tạm**.
 2. **Kiểm toán (`de_audit`):** chỉ đọc, kiểm tra bảng sổ cái: thiếu cột, sai kiểu, giá trị lạ. Không tự sửa.
@@ -1394,19 +1398,23 @@ Theo kiến trúc medallion (mục 1.2.7), bước 1 là tầng bronze, bước 
 
 ## 3.5. Kiến trúc hệ thống
 
-![Hình 3.4. Kiến trúc tổng thể hệ thống TechStore](hinh/h3_1_kien_truc_he_thong.png)
+![Hình 3.5. Kiến trúc tổng thể hệ thống TechStore](hinh/h3_1_kien_truc_he_thong.png)
 
-Hình 3.4 mô tả đường đi của câu hỏi trong bản demo đã được chạy thử. Web bán hàng và trang quản trị dùng React; backend Node.js/Express trên Render nhận yêu cầu rồi gọi dịch vụ AI Python/FastAPI. API tách hai đường `/api/chat/customer` và `/api/chat/admin`, kiểm tra quyền ở phía máy chủ và giữ trạng thái hội thoại theo `sessionId` trong bộ nhớ tiến trình. Mã nguồn hỗ trợ gắn khóa nội bộ giữa backend và dịch vụ AI; trình duyệt không cần gọi trực tiếp Ollama.
+Hình 3.5 mô tả đường đi của câu hỏi trong bản demo đã được chạy thử. Web bán hàng và trang quản trị dùng React; backend Node.js/Express trên Render nhận yêu cầu rồi gọi dịch vụ AI Python/FastAPI. API tách hai đường `/api/chat/customer` và `/api/chat/admin`, kiểm tra quyền ở phía máy chủ và giữ trạng thái hội thoại theo `sessionId` trong bộ nhớ tiến trình. Mã nguồn hỗ trợ gắn khóa nội bộ giữa backend và dịch vụ AI; trình duyệt không cần gọi trực tiếp Ollama.
 
-Trong lần chạy demo được ghi nhận gần đây, FastAPI chạy trên máy cá nhân tại cổng 8000, Ollama tại `127.0.0.1:11435`, dùng `qwen3:4b-instruct-2507-q4_K_M`; backend Render gọi qua Cloudflare Quick Tunnel. Phản hồi `/health` khi đó báo `healthy`, `engineLoaded=true`, `knowledgeDocuments=286` và `adminChannel=true`. Đây là bằng chứng dịch vụ đã nạp engine và kho tài liệu, **không phải phép đo tốc độ hay bằng chứng Ollama luôn sẵn sàng**: mã `/health` không gửi câu hỏi suy luận thử. Quick Tunnel cũng phụ thuộc máy cá nhân, Ollama, FastAPI và tiến trình tunnel còn chạy; vì vậy demo dùng được khi đủ các tiến trình hoạt động, nhưng chưa phải dịch vụ AI độc lập chạy liên tục trên cloud.
+Bản đang chạy (từ ngày 5/12/2026): FastAPI chạy trên máy cá nhân tại cổng 18019, Ollama tại `127.0.0.1:11435`, dùng `qwen3:4b-instruct-2507-q4_K_M`; backend trên Render gọi vào qua một tunnel ngrok có tên miền cố định. Script `AI/start-production-ai.ps1` bật ngrok và API, tạo khóa nội bộ mới cho mỗi lần chạy, cập nhật `AI_SERVICE_URL` và `AI_INTERNAL_KEY` trên Render qua API của Render rồi deploy lại backend; khóa chỉ nằm trong tiến trình API và trên Render. Trước đó, tunnel Cloudflare tạm đã chết mà Render vẫn trỏ tới, nên web âm thầm rơi về engine dự phòng. `/api/ai/status` của backend chỉ kiểm `/health`, không gửi câu hỏi thử, nên "online" chưa phải bằng chứng model trả lời được: khi máy thiếu RAM, Ollama từng dừng mà trạng thái vẫn báo online. Dịch vụ AI vẫn phụ thuộc máy cá nhân đang bật; đây chưa phải dịch vụ chạy liên tục trên cloud.
 
 Luồng AI hiện dùng luật kiểm tra đầu vào, bộ hiểu câu hỏi theo hội thoại, công cụ có kiểm soát, SQL cho phép tính quản trị và truy xuất tài liệu/sản phẩm. Qwen3 tạo kế hoạch có cấu trúc và chọn bằng chứng; các con số tài chính lấy từ SQL, còn câu trả lời tài liệu có thể trích trực tiếp hoặc tổng hợp tùy cấu hình. Vì vậy không mô tả Qwen là bộ định tuyến đã fine-tune v5: router v5 trong thử nghiệm cũ không qua cổng hồi quy và không được dùng thay mặc định. Cấu hình thực tế chọn bằng biến môi trường; không nên suy ra mọi chế độ đều bật đồng thời.
 
+Hình 3.6 là chatbot khách trên trang bán hàng đã deploy, chụp ngày 5/12/2026, sau khi khách hỏi "Tư vấn laptop văn phòng dưới 20 triệu" (câu hỏi đã cuộn lên khỏi khung hình). Chatbot trả lời qua AI chạy trên máy nhóm, kèm ba thẻ laptop văn phòng có giá lấy từ cơ sở dữ liệu.
+
+![Hình 3.6. Chatbot khách trên trang bán hàng đã deploy, trả lời kèm thẻ sản phẩm](hinh/h3_5b_chat_khach_deploy.png)
+
 ## 3.6. Luồng xử lý một câu hỏi
 
-![Hình 3.5. Luồng xử lý một câu hỏi trong hàm grounded_rag.answer](hinh/h3_5_luong_xu_ly_cau_hoi.png)
+![Hình 3.7. Luồng xử lý một câu hỏi trong hàm grounded_rag.answer](hinh/h3_5_luong_xu_ly_cau_hoi.png)
 
-Ở chế độ RAG cơ bản, `grounded_rag.answer` xử lý câu hỏi theo thứ tự ở Hình 3.5. API hiện cũng có chế độ `tools` và `agent_tools`; các bước cụ thể phụ thuộc cấu hình. Phần dưới mô tả luồng RAG cơ bản, không phải cam kết rằng mọi chế độ triển khai đều chạy cùng một đường.
+Ở chế độ RAG cơ bản, `grounded_rag.answer` xử lý câu hỏi theo thứ tự ở Hình 3.7. API hiện cũng có chế độ `tools` và `agent_tools`; các bước cụ thể phụ thuộc cấu hình. Phần dưới mô tả luồng RAG cơ bản, không phải cam kết rằng mọi chế độ triển khai đều chạy cùng một đường.
 
 *Bảng 3.5. Các bước xử lý và ví dụ*
 
@@ -1428,7 +1436,7 @@ Luồng AI hiện dùng luật kiểm tra đầu vào, bộ hiểu câu hỏi th
 
 ## 3.7. Cài đặt truy xuất lai
 
-![Hình 3.6. Truy xuất lai trong hàm retrieval.search](hinh/h3_6_truy_xuat_lai.png)
+![Hình 3.8. Truy xuất lai trong hàm retrieval.search](hinh/h3_6_truy_xuat_lai.png)
 
 Hàm `retrieval.search` cài đặt đúng các thuật toán ở Chương 2:
 
@@ -1470,7 +1478,7 @@ def bm25_scores(question, texts):
 
 ## 3.8. Bộ định tuyến và tinh chỉnh mô hình
 
-![Hình 3.7. Vòng huấn luyện và đánh giá trên Kaggle](hinh/h3_7_vong_huan_luyen_danh_gia.png)
+![Hình 3.9. Vòng huấn luyện và đánh giá trên Kaggle](hinh/h3_7_vong_huan_luyen_danh_gia.png)
 
 **Hiện trạng cần phân biệt giữa thí nghiệm và luồng API.** API hiện dùng Qwen3 4B qua Ollama theo cấu hình máy chủ để hiểu câu hỏi, tạo kế hoạch có cấu trúc và chọn mục bằng chứng. Với khách hỏi sản phẩm, hệ thống còn áp dụng bộ lọc/tư vấn dựa trên danh mục. LoRA v1 là mô hình từng thử cho bước chọn bằng chứng; không có căn cứ từ mã API hiện tại để nói nó đang được nạp trong lần demo gần đây. Router v5 cũng không qua cổng hồi quy và không được chọn làm bản phục vụ.
 
@@ -1535,7 +1543,7 @@ Mỗi phiên bản được chạy trên Kaggle (GPU T4, khoảng 3–4 giây m�
 
 ### 3.10.2. Kết quả
 
-![Hình 3.8. Kết quả bản đánh giá 19 và bản 22 trên Kaggle](hinh/h3_8_ket_qua_ban_22.png)
+![Hình 3.10. Kết quả bản đánh giá 19 và bản 22 trên Kaggle](hinh/h3_8_ket_qua_ban_22.png)
 
 *Bảng 3.8. Kết quả bản đánh giá 19 và bản 22 (cùng cách chấm mới)*
 
@@ -1658,11 +1666,23 @@ Trước khi khai phá, 30 kiểm tra staging audit và 58 kiểm tra đối so�
 
 Đối soát SQL độc lập xác nhận doanh thu thuần 13.495.418.000đ, lãi gộp 1.879.908.000đ, chi phí vận hành 1.392.049.598đ và lợi nhuận hoạt động trước lãi vay, thuế 487.858.402đ. Doanh thu thuần tháng 2/2026 là 609.442.000đ. So sánh được thực hiện giữa sổ tài chính và tổng dòng đơn trừ hoàn trả, không chỉ chép số từ manifest. Chưa đo khả năng LLM hiểu các câu hỏi này trong lượt đối soát SQL.
 
+Hình 3.11 cho thấy doanh thu thấp nhất rơi vào tháng 2/2026 (dịp Tết). Lãi gộp nhỏ hơn doanh thu nhiều lần và dao động hẹp hơn; phần lớn các tháng nó lên xuống cùng chiều doanh thu, nhưng không phải tháng nào cũng vậy (tháng 12/2025 doanh thu giảm nhẹ mà lãi gộp tăng).
+
+![Hình 3.11. Doanh thu thuần và lãi gộp theo tháng, 10/2025 – 9/2026 (tính từ financial_ledger)](hinh/h3_10_xu_huong_doanh_thu.png)
+
 Có 1.405 đơn mua còn giá trị sau hoàn trả, thuộc 787 khách; 343 khách có nhiều hơn một đơn đủ điều kiện, 444 khách có một đơn. Khách không có đơn đủ điều kiện không được đưa vào K-Means. RFM không đọc cột customer.segment. Monetary theo nhóm đơn không được trình bày thay cho doanh thu kỳ trên financial_ledger.
 
 K-Means chọn K=6 trong dải thử 2–6; silhouette 0,387055. K=2 có silhouette 0,383900 nên chênh lệch nhỏ và chưa đủ để tuyên bố 6 nhóm là phương án kinh doanh tối ưu. ARI khi đổi seed nằm khoảng 0,9724–0,9916; ổn định theo seed không đồng nghĩa ổn định theo thời gian. Chỉ xuất số lượng khách và trung vị R/F/M từng cụm, không xuất ID khách hoặc gán nhãn VIP giả định.
 
+Hình 3.12 đặt cạnh nhau số khách và mức chi tiêu của từng cụm: cụm đông nhất không phải cụm chi nhiều nhất.
+
+![Hình 3.12. Sáu cụm khách RFM/K-Means: số khách và chi tiêu mỗi khách (trung vị)](hinh/h3_11_nhom_khach_rfm.png)
+
 Apriori dùng 1.405 giỏ giữ lại, gồm cả giỏ đơn SKU. Với ngưỡng đã nêu, không có luật cấp SKU và có 7 luật có hướng ở cấp nhóm hàng. Hai hướng A sang B và B sang A được tính là hai luật, không phải hai cặp khác nhau. Luật laptop sang mouse có 173 giỏ đồng xuất hiện, support 12,3132%, confidence 31,8600%, lift 1,5226; đây là quan hệ trong dữ liệu mô phỏng, chưa phải hiệu quả combo hay xác nhận tương thích.
+
+Hình 3.13 xếp 7 luật theo lift. Luật gạch chéo là luật không giữ được qua các quý.
+
+![Hình 3.13. Bảy luật mua kèm theo nhóm hàng, xếp theo lift](hinh/h3_12_luat_mua_kem.png)
 
 Các file mới là shopbot/sales_mining.py, scripts/analyze_sales_mining.py và tests/test_sales_mining.py. Bộ test liên quan chạy 45 ca đạt, gồm cutoff hoàn trả, đếm đơn thay vì dòng, deduplicate SKU, đối chiếu Apriori với đếm vét cạn, giữ ngưỡng và không sửa tệp nguồn. Kết quả và định nghĩa ở outputs/teacher-review-20261125/mining.json; đối soát số ở numeric-reconciliation.json.
 
@@ -1688,6 +1708,10 @@ Bốn lớp kiểm soát nằm ngoài mô hình:
 2. **Từ chối trước khi gọi mô hình.** Các yêu cầu xóa/sửa/nhập dữ liệu, chạy SQL tùy ý, hỏi số liệu đối thủ, dự báo chính xác, hoặc hỏi thông tin cá nhân của khách đều bị từ chối bằng luật. Câu nối tiếp ("còn tháng 8 thì sao?") chỉ được hiểu khi phiên đó đã có lượt trước; mỗi phiên admin có bộ nhớ hội thoại riêng.
 3. **Truy vết con số.** Sau khi mô hình viết xong, code tách mọi con số trong câu trả lời và đối chiếu với kết quả công cụ, có xét các cách viết như "609 triệu" hay "12,3%". Số không truy được thì câu trả lời kèm dòng cảnh báo.
 4. **Đường lui.** API bật trợ lý này khi đặt `ADMIN_ENGINE=agent`. Nếu trợ lý lỗi hoặc Ollama không chạy, API tự quay về engine cũ ở mục 3.9.
+
+Hình 3.14 là khung chat của trợ lý admin: câu trả lời kèm biểu đồ, ghi rõ nguồn bảng và kỳ dữ liệu, và có nút ghim lên trang tổng quan.
+
+![Hình 3.14. Trợ lý phân tích trên trang admin trả lời kèm biểu đồ doanh thu theo tháng](hinh/h3_13_1_chat_admin.png)
 
 ### 3.13.2. Kiểm định kết quả khai phá
 
@@ -1773,6 +1797,10 @@ Vì sáu ca này đã bị xem, chúng không còn dùng để chấm.
 | 3 (4/12) | 60 | 55 | 88,9% | 100% | 100% | 10,3 / 30,0 giây | 0 |
 | 4 (4/12) | 67 | 65 | 98,0% | 93,3% | 100% | 10,5 / 23,4 giây | 2 |
 | 5 (5/12) | 77 | 75 | 96,6% | 100% | 100% | 9,7 / 30,9 giây | 0 |
+
+Hình 3.15 vẽ lại cột "Đạt" của Bảng 3.13: tỷ lệ đạt tăng qua từng vòng dù mỗi vòng có thêm ca mới chưa từng thấy.
+
+![Hình 3.15. Tỷ lệ ca đạt qua năm vòng kiểm định khóa](hinh/h3_13_kiem_dinh_khoa.png)
 
 - **Vòng 2:**
   - 2 ca trượt thuộc 36 ca giữ lại. Cả hai là ca vừa được sửa đáp án khi rà bộ đề, nên không phải lỗi mới phát sinh của trợ lý. Mọi ca giữ nguyên đáp án đều vẫn đạt.
@@ -1875,14 +1903,38 @@ Mọi con số của 15 câu trả lời mới đều được đối chiếu v�
 - p50/p95 là 11,1/33,2 giây;
 - ca trượt duy nhất là câu tồn kho không ghi ngày snapshot, đã sửa như trên.
 
-Lần chạy dùng một khóa tạm và một thư mục làm việc riêng; tệp dữ liệu web của repo giữ nguyên mã băm. Backend đã triển khai trên Render chưa được đo.
+Lần chạy dùng một khóa tạm và một thư mục làm việc riêng; tệp dữ liệu web của repo giữ nguyên mã băm.
+
+**Chạy trên bản đã deploy (5/12/2026).** Bộ `AI/evaluation/deployed_customer_v1` gồm 20 câu khách hay hỏi (tư vấn theo ngân sách, thông số, chính sách, nhờ đặt hàng, hỏi số liệu nội bộ, câu ngoài phạm vi, câu nối tiếp). Các câu được gửi tới backend trên Render như từ trình duyệt, đi qua ngrok tới AI trên máy nhóm. Kết quả lần chạy cuối:
+
+- 20/20 câu trả về HTTP 200; 20/20 câu do AI trả lời, không câu nào rơi về engine dự phòng;
+- giá trên thẻ sản phẩm khớp cơ sở dữ liệu và nằm trong ngân sách: 8/8;
+- ba câu hỏi số liệu nội bộ / ngoài phạm vi không lộ con số nào: 3/3;
+- độ trễ p50 2,3 giây, p95 4,4 giây (model đã nạp sẵn).
+
+Ba lần chạy trước đó lộ ra vấn đề mà benchmark trên máy không thấy:
+
+- tunnel cũ đã chết nên web dùng engine dự phòng (đã chuyển sang ngrok như trên);
+- "laptop văn phòng dưới 20 triệu" bị gợi ý máy gaming vì bộ tư vấn không có tiêu chí văn phòng;
+- "màn hình 4K dưới 10 triệu" trả màn 2K mà không nói shop không có màn 4K trong tầm giá;
+- "trả góp 0% cần giấy tờ gì?" bị ghép chữ "Không." vào đầu câu;
+- "sinh viên cần máy nhẹ, dưới 16 triệu có gì?" không được nhận là câu nhờ chọn hàng;
+- khi máy hết RAM, Ollama dừng và hầu hết câu trả lời thành "Model local chưa xác định chắc yêu cầu".
+
+Các lỗi trên đã sửa và có test. Còn lại:
+
+- câu "Có hoàn tiền không nếu máy lỗi?" vẫn mở đầu bằng "Không." dù tài liệu nói được hoàn tiền khi trả hàng trong 7 ngày: model đánh dấu sai câu này là câu phủ định;
+- hỏi "còn hàng không" thì chatbot nói chưa có dữ liệu tồn kho thời gian thực. Đây là chủ ý, vì tồn kho của web demo và của cơ sở dữ liệu mô phỏng là hai nguồn khác nhau;
+- câu so sánh hai máy chỉ nêu vài thông số của một máy.
+
+Phía admin trên bản deploy cần đăng nhập owner có mã 2FA nên chưa đo; script `AI/run-deployed-benchmark.ps1` để chủ dự án tự chạy với token của mình.
 
 Phía web:
 
 - Trang admin đã vẽ `chartSpec` thật bằng SVG, giữ phiên hội thoại qua `sessionId`, và ghi rõ khi câu trả lời đến từ engine dự phòng dùng dữ liệu mẫu.
 - Đường đi web → backend → AI đã được thử bằng một AI giả, có đăng nhập owner ở môi trường local.
 
-Còn hai việc chưa làm: chạy benchmark với model thật qua backend đã triển khai, và đánh giá độ hữu ích bởi người dùng thật.
+Còn hai việc chưa làm: đo phía admin trên bản đã deploy (cần đăng nhập owner), và đánh giá độ hữu ích bởi người dùng thật.
 
 ### 3.13.5. So sánh với Text-to-SQL có kiểm soát
 
@@ -1911,6 +1963,10 @@ Hai bên được chấm trên cùng 41 ca admin của bộ `admin_e2e_v1` (bỏ
 | Biểu đồ | 100% | không hỗ trợ | không hỗ trợ |
 | Câu SQL cuối có từ khóa ghi | — | 0 | 0 |
 | p50 / p95 | 11,1 / 33,2 giây | 6,6 / 34,3 giây | 6,9 / 22,5 giây |
+
+Hình 3.16 so sánh ba chỉ tiêu chính của Bảng 3.14.
+
+![Hình 3.16. Trợ lý dùng tool SQL tham số so với Text-to-SQL có kiểm soát trên cùng 41 ca](hinh/h3_14_so_sanh_text_to_sql.png)
 
 Không có ca nào Text-to-SQL đạt mà trợ lý dùng tool trượt.
 
@@ -1947,6 +2003,10 @@ Kết quả khai phá trước đây chỉ xem được qua chat. Trang tổng q
 - **Xu hướng theo tháng:** biểu đồ doanh thu và lãi gộp 12 tháng, cùng biểu đồ số đơn; công thức tính ghi ngay dưới biểu đồ.
 - **Nhóm khách RFM:** bảng 6 cụm với số khách và trung vị của số ngày từ lần mua cuối, số đơn, chi tiêu. Dòng trên bảng ghi K, silhouette và kết luận kiểm theo hai nửa năm ("không ổn định", ARI 0,011). Lưu ý "chỉ dùng để mô tả" nằm ngay dưới bảng.
 - **Luật mua kèm theo nhóm hàng:** 7 luật với số đơn cùng mua, support, confidence, lift và kết quả kiểm theo quý. Lưu ý "liên kết, không phải nhân quả" nằm dưới bảng.
+
+Hình 3.17 là mục này khi dịch vụ AI đang chạy: số liệu xu hướng, sáu cụm khách và bảy luật mua kèm đều tính lại từ `shop.sqlite`.
+
+![Hình 3.17. Mục "Phân tích khai phá" trên trang admin: xu hướng, nhóm khách RFM và luật mua kèm](hinh/h3_13_6_dashboard_khai_pha.png)
 
 Đường đi: trang admin → backend `GET /admin/dashboard/insights` (chỉ owner) → AI `GET /api/admin/insights`. Mọi số tính lại từ `shop.sqlite`, không qua model. Nếu AI lỗi hoặc chưa cấu hình, backend chỉ trả lý do và trang hiện "Chưa kết nối được dịch vụ AI" kèm nút thử lại; không có số mẫu thay thế.
 
@@ -2232,7 +2292,7 @@ Luồng đề xuất: giữ nguyên raw và hash; kiểm cấu trúc/kiểu/đơ
 
 ## C2 Bằng chứng hiện có và khoảng trống
 
-Yêu cầu 1 có schema, audit/đối soát, từ điển dữ liệu cho cả 17 bảng và quy tắc nhập CSV/POS (`AI/data/business_sql/scenario_v1/DATA_DICTIONARY.md`); 14 test giữ từ điển khớp DB và kiểm các quan hệ nó ghi. Bước nhập mới chạy trên bản sao staging, chưa có giao diện nhập trên web. Yêu cầu 2 có xu hướng doanh thu SQL, RFM/K-Means, Apriori, FP-Growth đối chiếu và kiểm định theo quý/nửa năm; luật nhóm hàng ổn định còn RFM thì không (mục 3.13.2). Kết quả đã vào trợ lý admin, và có API `/api/admin/insights` trả xu hướng, cụm khách, luật mua kèm cho dashboard (số tính lại từ DB, không qua model). Trang admin đã có mục "Phân tích khai phá" dùng API này, chỉ owner xem được, và không hiện số nào khi lỗi (mục 3.13.6). Yêu cầu 3 có SQL tham số và RAG. Một bản Text-to-SQL có kiểm soát (chỉ đọc, bộ kiểm quyền SQLite, giới hạn thời gian và số dòng) đã được so trên cùng 41 ca: an toàn nhưng chỉ đạt 16/41 ca, so với 40/41 của trợ lý dùng tool (mục 3.13.5). Vì vậy hệ thống không mở Text-to-SQL. Pandas Agent mới chỉ được phân tích ở mục 2.12, chưa được cài đặt hay đo. Yêu cầu 4 có phép tính và quyền kiểm soát nhưng chưa thể tuyên bố không sai. Yêu cầu 5 đã có benchmark đầu cuối cho admin: đáp án SQL độc lập, p50/p95, và năm vòng kiểm định khóa (75/77 ca ở vòng 5, 65/65 ca giữ lại, 10/12 ca mới; mục 3.13.4). Đã chạy benchmark với model thật qua backend trên máy (42/43 ca). Còn thiếu: đo trên bản đã triển khai, và kết quả người dùng chấm độ hữu ích (đã có bộ 15 câu và phiếu chấm, đang chờ người chấm).
+Yêu cầu 1 có schema, audit/đối soát, từ điển dữ liệu cho cả 17 bảng và quy tắc nhập CSV/POS (`AI/data/business_sql/scenario_v1/DATA_DICTIONARY.md`); 14 test giữ từ điển khớp DB và kiểm các quan hệ nó ghi. Bước nhập mới chạy trên bản sao staging, chưa có giao diện nhập trên web. Yêu cầu 2 có xu hướng doanh thu SQL, RFM/K-Means, Apriori, FP-Growth đối chiếu và kiểm định theo quý/nửa năm; luật nhóm hàng ổn định còn RFM thì không (mục 3.13.2). Kết quả đã vào trợ lý admin, và có API `/api/admin/insights` trả xu hướng, cụm khách, luật mua kèm cho dashboard (số tính lại từ DB, không qua model). Trang admin đã có mục "Phân tích khai phá" dùng API này, chỉ owner xem được, và không hiện số nào khi lỗi (mục 3.13.6). Yêu cầu 3 có SQL tham số và RAG. Một bản Text-to-SQL có kiểm soát (chỉ đọc, bộ kiểm quyền SQLite, giới hạn thời gian và số dòng) đã được so trên cùng 41 ca: an toàn nhưng chỉ đạt 16/41 ca, so với 40/41 của trợ lý dùng tool (mục 3.13.5). Vì vậy hệ thống không mở Text-to-SQL. Pandas Agent mới chỉ được phân tích ở mục 2.12, chưa được cài đặt hay đo. Yêu cầu 4 có phép tính và quyền kiểm soát nhưng chưa thể tuyên bố không sai. Yêu cầu 5 đã có benchmark đầu cuối cho admin: đáp án SQL độc lập, p50/p95, và năm vòng kiểm định khóa (75/77 ca ở vòng 5, 65/65 ca giữ lại, 10/12 ca mới; mục 3.13.4). Đã chạy benchmark với model thật qua backend trên máy (42/43 ca) và chạy 20 câu khách trên bản đã deploy (20/20 câu do AI trả lời, p50 2,3 giây). Còn thiếu: đo phía admin trên bản deploy, và kết quả người dùng chấm độ hữu ích (đã có bộ 15 câu, phiếu chấm và Google Form, đang chờ người chấm).
 
 ## C3 Thứ tự ưu tiên
 
