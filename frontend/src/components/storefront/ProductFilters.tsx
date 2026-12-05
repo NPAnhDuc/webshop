@@ -61,7 +61,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
         </div>
         <button
           onClick={onReset}
-          className="text-[#d70018] dark:text-red-400 hover:text-[#b91c1c] dark:hover:text-red-300 flex items-center space-x-1 font-semibold text-[11px] transition cursor-pointer"
+          className="text-[#d70018] dark:text-red-400 hover:text-[#b91c1c] dark:hover:text-red-300 flex items-center space-x-1 font-semibold text-[11px] transition-colors motion-reduce:transition-none cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
         >
           <RotateCcw className="w-3 h-3" />
           <span>{t('clearFilters')}</span>
@@ -75,7 +75,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
             type="checkbox"
             checked={inStockOnly}
             onChange={e => onFilterChange({ inStockOnly: e.target.checked })}
-            className="w-4 h-4 text-[#d70018] rounded border-gray-300 dark:border-slate-600 focus:ring-[#d70018]"
+            className="w-4 h-4 text-[#d70018] rounded border-gray-300 dark:border-slate-600 focus:ring-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
           />
           <span className="font-semibold text-slate-800 dark:text-slate-200">{t('inStockOnly')}</span>
         </label>
@@ -84,7 +84,7 @@ export const ProductFilters: React.FC<ProductFiltersProps> = ({
             type="checkbox"
             checked={hasInstallment0}
             onChange={e => onFilterChange({ hasInstallment0: e.target.checked })}
-            className="w-4 h-4 text-[#d70018] rounded border-gray-300 dark:border-slate-600 focus:ring-[#d70018]"
+            className="w-4 h-4 text-[#d70018] rounded border-gray-300 dark:border-slate-600 focus:ring-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
           />
           <span className="font-semibold text-slate-800 dark:text-slate-200 flex items-center space-x-1">
             <span>{t('filterInstallment0')}</span>

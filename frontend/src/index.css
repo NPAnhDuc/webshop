@@ -3,8 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-[#f4f6f8] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-200;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid #d70018;
+    outline-offset: 2px;
   }
 }
 
@@ -84,5 +94,23 @@
 
 .animate-robot-glow {
   animation: robot-pulse-glow 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-robot-float,
+  .animate-robot-wave,
+  .animate-robot-blink,
+  .animate-robot-glow {
+    animation: none !important;
+  }
 }
 

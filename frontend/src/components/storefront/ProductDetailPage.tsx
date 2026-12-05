@@ -124,28 +124,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     }
   }, [product?.id, product?.categorySlug]);
 
-  const defaultReviews = [
-    {
-      id: 'rev-1',
-      customerName: 'Hoàng Anh Đức',
-      rating: 5,
-      createdAt: new Date().toISOString(),
-      comment: 'Sản phẩm chính hãng nguyên seal tem Viễn Sơn, test benchmark nhiệt độ cực mát, đóng gói 3 lớp xốp chống sốc rất cẩn thận!'
-    },
-    {
-      id: 'rev-2',
-      customerName: 'Nguyễn Thanh Tùng',
-      rating: 5,
-      createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-      comment: 'Giao hàng hỏa tốc trong 2 giờ đúng hẹn. Kỹ thuật viên TechStore hỗ trợ cài đặt và test FPS game Wukong rất nhiệt tình 10/10!'
-    }
-  ];
-
   const reviews = serverReviews && serverReviews.length > 0
     ? [...localReviews, ...serverReviews]
-    : localReviews.length > 0
-    ? localReviews
-    : defaultReviews;
+    : localReviews;
+
+  const reviewCount = reviews.length;
+  const averageRating = reviewCount > 0
+    ? reviews.reduce((sum, rev) => sum + Number(rev.rating || 0), 0) / reviewCount
+    : 0;
+  const roundedAverageRating = Math.round(averageRating);
 
   const currentPrice = selectedVariant ? selectedVariant.price : (product?.price || 0);
   const originalPrice = selectedVariant?.originalPrice || product?.originalPrice;
@@ -247,7 +234,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="flex items-center space-x-2 overflow-x-auto scrollbar-none py-1">
             <button
               onClick={onNavigateHome}
-              className="text-slate-500 hover:text-[#d70018] dark:text-slate-400 dark:hover:text-red-400 font-bold flex items-center space-x-1 cursor-pointer flex-shrink-0"
+              className="text-slate-500 hover:text-[#d70018] dark:text-slate-400 dark:hover:text-red-400 font-bold flex items-center space-x-1 cursor-pointer flex-shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Trang chủ</span>
@@ -255,7 +242,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
             <button
               onClick={() => onNavigateCategory(product.categorySlug)}
-              className="text-slate-500 hover:text-[#d70018] dark:text-slate-400 dark:hover:text-red-400 font-bold uppercase cursor-pointer flex-shrink-0"
+              className="text-slate-500 hover:text-[#d70018] dark:text-slate-400 dark:hover:text-red-400 font-bold uppercase cursor-pointer flex-shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
             >
               {product.categorySlug}
             </button>
@@ -309,7 +296,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     toggleWishlist(product.id);
                     sound.playPop();
                   }}
-                  className={`p-2.5 rounded-xl border backdrop-blur-md transition shadow-xs cursor-pointer ${
+                  className={`p-2.5 rounded-xl border backdrop-blur-md transition-colors motion-reduce:transition-none shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                     isFav
                       ? 'bg-red-50 text-red-600 border-red-300 dark:bg-red-950/80 dark:border-red-800'
                       : 'bg-white/90 dark:bg-slate-800/90 text-slate-500 hover:text-red-500 border-gray-200 dark:border-slate-700'
@@ -331,7 +318,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       setSelectedImage(img);
                       sound.playClick();
                     }}
-                    className={`w-16 h-16 rounded-xl p-1 border-2 transition-all flex-shrink-0 cursor-pointer overflow-hidden bg-white dark:bg-slate-900 ${
+                    className={`w-16 h-16 rounded-xl p-1 border-2 transition-colors motion-reduce:transition-none flex-shrink-0 cursor-pointer overflow-hidden bg-white dark:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                       selectedImage === img
                         ? 'border-[#d70018] shadow-xs'
                         : 'border-gray-200 dark:border-slate-700 hover:border-gray-400 opacity-70 hover:opacity-100'
@@ -377,13 +364,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </h1>
 
               <div className="flex items-center space-x-3 mt-2 text-xs">
-                <div className="flex items-center text-amber-400">
-                  {[1, 2, 3, 4, 5].map(s => (
-                    <Star key={s} className="w-4 h-4 fill-amber-400" />
-                  ))}
-                </div>
-                <span className="font-bold text-slate-800 dark:text-slate-200">4.9/5</span>
-                <span className="text-slate-400">({reviews.length * 12 + 18} đánh giá)</span>
+                {reviewCount > 0 ? (
+                  <>
+                    <div className="flex items-center text-amber-400">
+                      {[1, 2, 3, 4, 5].map(s => (
+                        <Star
+                          key={s}
+                          className={`w-4 h-4 ${s <= roundedAverageRating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
+                        />
+                      ))}
+                    </div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">{averageRating.toFixed(1)}/5</span>
+                    <span className="text-slate-500 dark:text-slate-400">({reviewCount} đánh giá)</span>
+                  </>
+                ) : (
+                  <span className="text-slate-500 dark:text-slate-400 font-medium">Chưa có đánh giá</span>
+                )}
                 <span className="text-slate-300 dark:text-slate-700">|</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold flex items-center space-x-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -517,7 +513,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       sound.playPop();
                       onToast('Đã thêm vào giỏ hàng!', `${quantity}x ${product.name}`);
                     }}
-                    className="flex-1 py-3.5 px-4 border-2 border-[#d70018] text-[#d70018] hover:bg-red-50 dark:hover:bg-red-950/40 font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 transition cursor-pointer shadow-xs"
+                    className="flex-1 py-3.5 px-4 border-2 border-[#d70018] text-[#d70018] hover:bg-red-50 dark:hover:bg-red-950/40 font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 transition-colors motion-reduce:transition-none cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                   >
                     <ShoppingCart className="w-4 h-4" />
                     <span>Thêm Vào Giỏ Hàng</span>
@@ -531,7 +527,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         onProceedToCheckout();
                       }
                     }}
-                    className="flex-1 py-3.5 px-4 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 transition cursor-pointer shadow-md hover:shadow-lg active:scale-98"
+                    className="flex-1 py-3.5 px-4 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-2xl text-xs sm:text-sm flex items-center justify-center space-x-2 transition-colors motion-reduce:transition-none cursor-pointer shadow-md hover:shadow-lg active:scale-98 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                   >
                     <Zap className="w-4 h-4 fill-white" />
                     <span>Mua Ngay (Giao 2H)</span>
@@ -571,7 +567,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <div className="flex space-x-2 border-b border-gray-200 dark:border-slate-800 pb-3 overflow-x-auto scrollbar-none text-xs font-bold">
             <button
               onClick={() => setActiveTab('specs')}
-              className={`px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center space-x-1.5 flex-shrink-0 ${
+              className={`px-4 py-2.5 rounded-xl transition-colors motion-reduce:transition-none cursor-pointer flex items-center space-x-1.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                 activeTab === 'specs'
                   ? 'bg-[#d70018] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800'
@@ -584,7 +580,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {gamingTelemetry.length > 0 && (
               <button
                 onClick={() => setActiveTab('telemetry')}
-                className={`px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center space-x-1.5 flex-shrink-0 ${
+                className={`px-4 py-2.5 rounded-xl transition-colors motion-reduce:transition-none cursor-pointer flex items-center space-x-1.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                   activeTab === 'telemetry'
                     ? 'bg-[#d70018] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800'
@@ -597,7 +593,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             <button
               onClick={() => setActiveTab('review')}
-              className={`px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center space-x-1.5 flex-shrink-0 ${
+              className={`px-4 py-2.5 rounded-xl transition-colors motion-reduce:transition-none cursor-pointer flex items-center space-x-1.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                 activeTab === 'review'
                   ? 'bg-[#d70018] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800'
@@ -609,7 +605,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             <button
               onClick={() => setActiveTab('ratings')}
-              className={`px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center space-x-1.5 flex-shrink-0 ${
+              className={`px-4 py-2.5 rounded-xl transition-colors motion-reduce:transition-none cursor-pointer flex items-center space-x-1.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                 activeTab === 'ratings'
                   ? 'bg-[#d70018] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-gray-100 dark:hover:bg-slate-800'
@@ -772,7 +768,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     </div>
 
                     <div className="w-full bg-gray-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
-                      <div className="bg-[#d70018] h-full rounded-full transition-all duration-500" style={{ width: `${game.progressPct}%` }} />
+                      <div className="bg-[#d70018] h-full rounded-full transition-colors duration-500 motion-reduce:transition-none" style={{ width: `${game.progressPct}%` }} />
                     </div>
                   </div>
                 ))}
@@ -808,16 +804,31 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-150 dark:border-slate-800 gap-4">
                 <div>
                   <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">
-                    Khách Hàng Nói Gì Về Sản Phẩm Này ({reviews.length} đánh giá)
+                    Khách Hàng Nói Gì Về Sản Phẩm Này ({reviewCount} đánh giá)
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">100% đánh giá từ khách hàng đã mua và trải nghiệm thực tế</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {reviewCount > 0
+                      ? `Tổng hợp từ ${reviewCount} nhận xét của khách hàng`
+                      : 'Chưa có nhận xét nào — hãy chia sẻ trải nghiệm của bạn bên dưới'}
+                  </p>
                 </div>
 
                 <div className="flex items-center space-x-2">
-                  <div className="flex items-center text-amber-400">
-                    {[1, 2, 3, 4, 5].map(s => <Star key={s} className="w-4 h-4 fill-amber-400" />)}
-                  </div>
-                  <strong className="text-lg font-black text-slate-900 dark:text-slate-100 font-mono">4.9 / 5</strong>
+                  {reviewCount > 0 ? (
+                    <>
+                      <div className="flex items-center text-amber-400">
+                        {[1, 2, 3, 4, 5].map(s => (
+                          <Star
+                            key={s}
+                            className={`w-4 h-4 ${s <= roundedAverageRating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`}
+                          />
+                        ))}
+                      </div>
+                      <strong className="text-lg font-black text-slate-900 dark:text-slate-100 font-mono">{averageRating.toFixed(1)} / 5</strong>
+                    </>
+                  ) : (
+                    <span className="text-sm font-bold text-slate-600 dark:text-slate-300">Chưa có đánh giá</span>
+                  )}
                 </div>
               </div>
 
@@ -858,7 +869,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                         type="button"
                         key={s}
                         onClick={() => setNewRating(s)}
-                        className="cursor-pointer"
+                        aria-label={`Chọn ${s} sao`}
+                        className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                       >
                         <Star className={`w-5 h-5 ${s <= newRating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'}`} />
                       </button>
@@ -873,7 +885,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     value={newAuthor}
                     onChange={e => setNewAuthor(e.target.value)}
                     placeholder="Họ và tên của bạn *"
-                    className="px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 font-medium"
+                    className="px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 font-medium focus-visible:ring-2 focus-visible:ring-[#d70018]"
                   />
                 </div>
 
@@ -883,13 +895,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   value={newComment}
                   onChange={e => setNewComment(e.target.value)}
                   placeholder="Chia sẻ cảm nhận về hiệu năng, độ mát, độ êm hoặc thời gian giao hàng... *"
-                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100"
+                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl outline-none text-slate-900 dark:text-slate-100 focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 />
 
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="px-5 py-2.5 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl transition cursor-pointer shadow-xs disabled:opacity-50"
+                  className="px-5 py-2.5 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl transition-colors motion-reduce:transition-none cursor-pointer shadow-xs disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                 >
                   {submittingReview ? 'Đang gửi...' : 'Gửi Đánh Giá Ngay'}
                 </button>
@@ -922,11 +934,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               {relatedProducts.map(rel => (
                 <div
                   key={rel.id}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => onSelectProduct(rel)}
-                  className="bg-white dark:bg-[#151c2c] rounded-2xl p-4 border border-gray-200 dark:border-slate-800 hover:border-red-400 dark:hover:border-red-500 transition-all hover:shadow-md cursor-pointer flex flex-col justify-between space-y-3 group"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectProduct(rel);
+                    }
+                  }}
+                  className="bg-white dark:bg-[#151c2c] rounded-2xl p-4 border border-gray-200 dark:border-slate-800 hover:border-red-400 dark:hover:border-red-500 transition-[border-color,box-shadow] motion-reduce:transition-none hover:shadow-md cursor-pointer flex flex-col justify-between space-y-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 >
                   <div className="aspect-square bg-gray-50 dark:bg-slate-900/60 rounded-xl p-3 flex items-center justify-center overflow-hidden">
-                    <img src={rel.imageUrl} alt={rel.name} className="max-h-36 w-full object-contain group-hover:scale-105 transition-transform" />
+                    <img src={rel.imageUrl} alt={rel.name} className="max-h-36 w-full object-contain group-hover:scale-105 transition-transform motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                   </div>
 
                   <div className="space-y-1">
@@ -977,7 +997,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       {showStickyBuyBar && product && (
         <aside
           aria-label="Thanh mua hàng nhanh"
-          className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-4 py-2.5 transition-all duration-300 animate-in slide-in-from-bottom"
+          className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] px-4 py-2.5 transition-[transform,opacity] duration-300 motion-reduce:transition-none animate-in slide-in-from-bottom motion-reduce:animate-none"
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
             {/* Product snapshot (thumbnail + title + variant) */}

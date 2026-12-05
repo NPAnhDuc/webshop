@@ -130,6 +130,75 @@ export async function fetchAdminKPIs(): Promise<any> {
   return json.data;
 }
 
+// Mining dashboard (requirement 2): computed by the AI service from shop.sqlite; never sample numbers.
+export interface MiningTrendRow { month: string; revenue: number; gross_profit: number; orders: number; units: number }
+export interface MiningCluster {
+  cluster: number;
+  customers: number;
+  median_days_since_last_purchase: number;
+  median_orders_per_customer: number;
+  median_total_spend_per_customer_vnd: number;
+}
+export interface MiningRule {
+  antecedent: string[];
+  consequent: string[];
+  cooccurrence_count: number;
+  support: number;
+  confidence: number;
+  lift: number;
+  quarterly_check?: string;
+}
+export interface MiningInsights {
+  status: string;
+  message?: string;
+  period?: { start_inclusive: string; end_exclusive: string };
+  database?: { file: string; sha256: string };
+  source?: string;
+  trend?: { currency: string; rows: MiningTrendRow[]; formulas?: Record<string, string> };
+  segments?: {
+    status?: string;
+    customers: number;
+    selected_k: number | null;
+    silhouette: number | null;
+    clusters: MiningCluster[];
+    definitions?: Record<string, string>;
+    temporal_check?: { conclusion?: string; adjusted_rand_index?: number; common_customers?: number };
+    caveat?: string;
+  };
+  basket_rules?: {
+    level: string;
+    transactions: number;
+    multi_item_transactions?: number;
+    thresholds?: { min_support: number; min_count: number; min_confidence: number };
+    rules: MiningRule[];
+    caveat?: string;
+  };
+  note?: string;
+}
+// Reasons the backend sends (same set as /admin/chat fallbacks), plus the two the client detects itself.
+const BACKEND_INSIGHTS_FAILURES = ['ai_unconfigured', 'timeout', 'ai_error', 'bad_response'] as const;
+export type MiningInsightsFailure = (typeof BACKEND_INSIGHTS_FAILURES)[number] | 'network' | 'forbidden';
+export type MiningInsightsResult = { ok: true; data: MiningInsights } | { ok: false; reason: MiningInsightsFailure };
+
+export async function fetchMiningInsights(): Promise<MiningInsightsResult> {
+  let res: Response;
+  try {
+    res = await adminFetch(`${BASE_URL}/admin/dashboard/insights`);
+  } catch {
+    return { ok: false, reason: 'network' };
+  }
+  if (res.status === 401 || res.status === 403) return { ok: false, reason: 'forbidden' };
+  let json: any;
+  try {
+    json = await res.json();
+  } catch {
+    return { ok: false, reason: 'bad_response' };  // e.g. an HTML error page from a proxy
+  }
+  if (res.ok && json?.success && json.data && typeof json.data.status === 'string') return { ok: true, data: json.data };
+  const reason = BACKEND_INSIGHTS_FAILURES.find(r => r === json?.reason);
+  return { ok: false, reason: reason ?? 'bad_response' };
+}
+
 export async function fetchAdminCharts(): Promise<ChartSpec[]> {
   const res = await adminFetch(`${BASE_URL}/admin/dashboard/charts`);
   const json = await res.json();
@@ -149,6 +218,17 @@ export async function pinChartWidget(widget: ChartSpec): Promise<any> {
     body: JSON.stringify({ widget })
   });
   return await res.json();
+}
+
+export async function unpinDashboardWidget(chartId: string): Promise<ChartSpec[]> {
+  const res = await adminFetch(`${BASE_URL}/admin/dashboard/widgets/${encodeURIComponent(chartId)}`, {
+    method: 'DELETE'
+  });
+  const json = await res.json();
+  if (!res.ok || json.success === false) {
+    throw new Error(json.message || `HTTP ${res.status}`);
+  }
+  return json.data || [];
 }
 
 // INVENTORY
@@ -201,18 +281,28 @@ export async function uploadStrategicDoc(doc: any): Promise<any> {
 }
 
 // STRATEGY CHATBOT
-export async function sendAdminChatMessage(query: string): Promise<{
+export type AdminChatSource = 'ai' | 'fallback';
+export type AdminFallbackReason = 'ai_unconfigured' | 'timeout' | 'ai_error' | 'bad_response';
+
+// Do not enforce a client timeout shorter than 90s because backend waits up to 90s for AI.
+export async function sendAdminChatMessage(
+  query: string,
+  sessionId?: string
+): Promise<{
   thoughtSummary: string;
   insight: string;
   chartSpec?: ChartSpec;
   tableData?: any[];
   citations: string[];
   proposal?: StrategyProposal;
+  source?: AdminChatSource;
+  fallbackReason?: AdminFallbackReason;
 }> {
+  const payload = sessionId ? { query, sessionId } : { query };
   const res = await adminFetch(`${BASE_URL}/admin/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query })
+    body: JSON.stringify(payload)
   });
   const json = await res.json();
   if (!res.ok || json.success === false) {

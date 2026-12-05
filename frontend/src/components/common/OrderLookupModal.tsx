@@ -59,7 +59,8 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
       <div className="bg-white dark:bg-[#151c2c] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative text-slate-800 dark:text-slate-200">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          aria-label="Đóng tra cứu"
+          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
         >
           <X className="w-5 h-5" />
         </button>
@@ -84,7 +85,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
                 placeholder="Ví dụ: 0981234567"
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 required
               />
             </div>
@@ -95,7 +96,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
                 value={orderCode}
                 onChange={e => setOrderCode(e.target.value)}
                 placeholder="Ví dụ: ORD-2026-1005"
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none uppercase font-mono"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] uppercase font-mono"
                 required
               />
             </div>
@@ -104,7 +105,7 @@ export const OrderLookupModal: React.FC<OrderLookupModalProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition shadow-xs active:scale-95"
+            className="w-full py-2.5 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors motion-reduce:transition-none shadow-xs active:scale-95 motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
           >
             <Search className="w-3.5 h-3.5" />
             <span>{loading ? 'Đang tra cứu dữ liệu...' : 'Tìm kiếm đơn hàng'}</span>

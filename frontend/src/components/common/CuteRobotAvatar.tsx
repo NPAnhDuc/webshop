@@ -72,7 +72,7 @@ export const CuteRobotAvatar: React.FC<CuteRobotAvatarProps> = ({
     >
       {/* Interactive Speech Bubble */}
       {bubbleVisible && (
-        <div className="absolute -top-12 right-0 sm:-right-4 z-30 whitespace-nowrap bg-white text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-2xl shadow-xl border border-slate-200 animate-in fade-in zoom-in-90 duration-200 pointer-events-none flex items-center space-x-1.5">
+        <div className="absolute -top-12 right-0 sm:-right-4 z-30 whitespace-nowrap bg-white text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-2xl shadow-xl border border-slate-200 animate-in fade-in zoom-in-90 duration-200 motion-reduce:animate-none pointer-events-none flex items-center space-x-1.5">
           <span>{speechText || defaultGreeting}</span>
           {/* Bubble tail */}
           <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white border-b border-r border-slate-200 transform rotate-45" />
@@ -80,7 +80,7 @@ export const CuteRobotAvatar: React.FC<CuteRobotAvatarProps> = ({
       )}
 
       {/* Robot SVG Graphics */}
-      <div className={`relative ${sizeDimensions.container} ${isHappy ? 'animate-bounce' : 'animate-robot-float'} transition-transform duration-300 group-hover:scale-105`}>
+      <div className={`relative ${sizeDimensions.container} ${isHappy ? 'animate-bounce motion-reduce:animate-none' : 'animate-robot-float motion-reduce:animate-none'} transition-transform duration-300 motion-reduce:transition-none group-hover:scale-105 motion-reduce:group-hover:scale-100`}>
         <svg
           viewBox="0 0 100 110"
           width="100%"
@@ -99,7 +99,7 @@ export const CuteRobotAvatar: React.FC<CuteRobotAvatarProps> = ({
               cy="8"
               r="6.5"
               fill={themeColors.antennaGlow}
-              className="animate-robot-glow"
+              className="animate-robot-glow motion-reduce:animate-none"
             />
             <circle cx="48" cy="6" r="2" fill="#ffffff" opacity="0.8" />
           </g>

@@ -430,7 +430,7 @@ const AppContent: React.FC = () => {
         <main className="max-w-[1440px] xl:max-w-[1536px] mx-auto px-4 sm:px-6 py-5 w-full flex-1">
           {/* Order Placed Success Banner */}
           {successOrderCode && (
-            <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-2xl flex items-center justify-between text-xs text-emerald-900 dark:text-emerald-200 shadow-xs animate-in fade-in">
+            <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-2xl flex items-center justify-between text-xs text-emerald-900 dark:text-emerald-200 shadow-xs animate-in fade-in motion-reduce:animate-none">
               <div className="flex items-center space-x-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                 <div>
@@ -477,9 +477,9 @@ const AppContent: React.FC = () => {
             <div className="mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
               <button
                 onClick={() => navigateToView('pc-builder')}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-[#d70018] group-hover:text-white transition flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-[#d70018] group-hover:text-white transition-colors motion-reduce:transition-none flex items-center justify-center font-bold flex-shrink-0">
                   <SlidersHorizontal className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -493,9 +493,9 @@ const AppContent: React.FC = () => {
                   setSelectedDemand('gaming');
                   document.getElementById('product-catalog-section')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-[#d70018] group-hover:text-white transition flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-[#d70018] group-hover:text-white transition-colors motion-reduce:transition-none flex items-center justify-center font-bold flex-shrink-0">
                   <Flame className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -509,9 +509,9 @@ const AppContent: React.FC = () => {
                   setHasInstallment0(true);
                   document.getElementById('product-catalog-section')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition-colors motion-reduce:transition-none flex items-center justify-center font-bold flex-shrink-0">
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -525,9 +525,9 @@ const AppContent: React.FC = () => {
                   setSelectedDemand('thin_light');
                   document.getElementById('product-catalog-section')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-slate-700 transition flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-slate-700 transition-colors motion-reduce:transition-none flex items-center justify-center font-bold flex-shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -541,9 +541,9 @@ const AppContent: React.FC = () => {
                   setSelectedPanel('OLED');
                   document.getElementById('product-catalog-section')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
-                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-purple-600 group-hover:text-white transition flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-purple-600 group-hover:text-white transition-colors motion-reduce:transition-none flex items-center justify-center font-bold flex-shrink-0">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -554,7 +554,7 @@ const AppContent: React.FC = () => {
 
               <button
                 onClick={handleResetFilters}
-                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer"
+                className="p-3 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 hover:border-red-500 dark:hover:border-red-500 rounded-xl transition-colors motion-reduce:transition-none shadow-2xs hover:shadow-xs flex items-center space-x-2.5 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
                 <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 group-hover:bg-red-600 group-hover:text-white transition flex items-center justify-center font-bold flex-shrink-0">
                   <ShieldCheck className="w-4 h-4" />
@@ -884,7 +884,7 @@ const AppContent: React.FC = () => {
                     <select
                       value={sortBy}
                       onChange={e => setSortBy(e.target.value as any)}
-                      className="px-3 py-1.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold focus:outline-none focus:border-[#d70018] text-xs cursor-pointer"
+                      className="px-3 py-1.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018] text-xs cursor-pointer"
                     >
                       <option value="featured">{t('sortFeatured')}</option>
                       <option value="price_asc">{t('sortPriceAsc')}</option>
@@ -899,7 +899,7 @@ const AppContent: React.FC = () => {
                 {loading ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                     {[1, 2, 3, 4, 5, 6].map(n => (
-                      <div key={n} className="bg-white dark:bg-[#151c2c] rounded-2xl border border-gray-200 dark:border-slate-800 p-4 h-80 animate-pulse space-y-4 shadow-xs">
+                      <div key={n} className="bg-white dark:bg-[#151c2c] rounded-2xl border border-gray-200 dark:border-slate-800 p-4 h-80 animate-pulse motion-reduce:animate-none space-y-4 shadow-xs">
                         <div className="bg-gray-100 dark:bg-slate-800 aspect-square rounded-xl" />
                         <div className="h-4 bg-gray-100 dark:bg-slate-800 rounded w-3/4" />
                         <div className="h-4 bg-gray-100 dark:bg-slate-800 rounded w-1/2" />

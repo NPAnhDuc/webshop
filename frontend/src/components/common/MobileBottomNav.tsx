@@ -45,7 +45,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             sound.playPop();
             onNavigateHome();
           }}
-          className={`flex flex-col items-center justify-center py-1 transition cursor-pointer ${
+          className={`flex flex-col items-center justify-center py-1 transition-colors motion-reduce:transition-none cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
             isHomeActive
               ? 'text-[#d70018] dark:text-red-400 font-bold'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -61,7 +61,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             sound.playPop();
             onOpenCategories();
           }}
-          className="flex flex-col items-center justify-center py-1 transition cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+          className="flex flex-col items-center justify-center py-1 transition-colors motion-reduce:transition-none cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
         >
           <LayoutGrid className="w-5 h-5 mb-0.5" />
           <span className="text-[10px] leading-tight">Danh mục</span>
@@ -73,7 +73,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             sound.playPop();
             onNavigatePCBuilder();
           }}
-          className={`flex flex-col items-center justify-center py-1 transition cursor-pointer ${
+          className={`flex flex-col items-center justify-center py-1 transition-colors motion-reduce:transition-none cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
             isPCBuilderActive
               ? 'text-[#d70018] dark:text-red-400 font-bold'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -81,7 +81,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         >
           <div className="relative">
             <SlidersHorizontal className="w-5 h-5 mb-0.5 text-amber-500" />
-            <span className="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-red-600 animate-ping" />
+            <span className="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-red-600 animate-ping motion-reduce:animate-none" />
           </div>
           <span className="text-[10px] leading-tight">Tự Ráp PC</span>
         </button>
@@ -92,7 +92,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             sound.playPop();
             onToggleWishlist();
           }}
-          className={`flex flex-col items-center justify-center py-1 transition cursor-pointer relative ${
+          className={`flex flex-col items-center justify-center py-1 transition-colors motion-reduce:transition-none cursor-pointer relative rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
             isWishlistActive
               ? 'text-rose-600 font-bold'
               : 'text-slate-500 dark:text-slate-400 hover:text-rose-500'
@@ -115,7 +115,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             sound.playPop();
             openCart();
           }}
-          className="flex flex-col items-center justify-center py-1 transition cursor-pointer text-slate-500 dark:text-slate-400 hover:text-[#d70018] dark:hover:text-red-400 relative"
+          className="flex flex-col items-center justify-center py-1 transition-colors motion-reduce:transition-none cursor-pointer text-slate-500 dark:text-slate-400 hover:text-[#d70018] dark:hover:text-red-400 relative rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
         >
           <div className="relative">
             <ShoppingCart className="w-5 h-5 mb-0.5" />

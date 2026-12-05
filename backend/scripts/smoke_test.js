@@ -139,6 +139,19 @@ async function run() {
       (await request(server, 'POST', '/admin/chat', { token: warehouseToken, body: { query: 'doanh thu' } })).status === 403);
     await check('POST /admin/chat with owner token -> 200', async () =>
       ok2xx(await request(server, 'POST', '/admin/chat', { token: ownerToken, body: { query: 'doanh thu tháng này' } })));
+    await check('DELETE /admin/dashboard/widgets/:id with warehouse token -> 403', async () =>
+      (await request(server, 'DELETE', '/admin/dashboard/widgets/x', { token: warehouseToken })).status === 403);
+    await check('POST /admin/dashboard/widgets/pin with warehouse token -> 403', async () =>
+      (await request(server, 'POST', '/admin/dashboard/widgets/pin', { token: warehouseToken, body: { widget: { chart_id: 'x' } } })).status === 403);
+    // Mining dashboard: owner only; with no AI service it must give a reason and no figures.
+    await check('GET /admin/dashboard/insights without token -> 401', async () =>
+      (await request(server, 'GET', '/admin/dashboard/insights')).status === 401);
+    await check('GET /admin/dashboard/insights with warehouse token -> 403', async () =>
+      (await request(server, 'GET', '/admin/dashboard/insights', { token: warehouseToken })).status === 403);
+    await check('GET /admin/dashboard/insights with owner token, no AI -> reason, no data', async () => {
+      const res = await request(server, 'GET', '/admin/dashboard/insights', { token: ownerToken });
+      return res.status === 200 && res.body.success === false && res.body.reason === 'ai_unconfigured' && res.body.data === undefined;
+    });
     // TOTP pairing QR: closed unless ADMIN_TOTP_ENROLLMENT=true; wrong passwords count toward the login lockout.
     await check('GET /admin/auth/setup-qr reports enrollment closed', async () =>
       (await request(server, 'GET', '/admin/auth/setup-qr')).body?.data?.enrollmentOpen === false);

@@ -23,11 +23,14 @@ import {
   Globe,
   HelpCircle,
   Eye,
-  Filter
+  Filter,
+  Trash2
 } from 'lucide-react';
-import { fetchAdminKPIs, fetchAdminCharts, fetchPinnedWidgets } from '../../services/api';
+import { fetchAdminKPIs, fetchAdminCharts, fetchPinnedWidgets, unpinDashboardWidget } from '../../services/api';
 import { ChartSpec } from '../../types';
 import { CuteRobotAvatar } from '../common/CuteRobotAvatar';
+import { ChartSpecView } from './ChartSpecView';
+import { MiningInsightsView } from './MiningInsightsView';
 import { sound } from '../../utils/sound';
 
 interface DashboardViewProps {
@@ -82,6 +85,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToChatbo
   const [kpis, setKpis] = useState<any>(null);
   const [charts, setCharts] = useState<ChartSpec[]>([]);
   const [pinnedWidgets, setPinnedWidgets] = useState<ChartSpec[]>([]);
+  const [unpinningId, setUnpinningId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   // Time Period Filter
@@ -137,6 +141,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToChatbo
     setEnabledSections(prev =>
       prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
     );
+  };
+
+  const handleUnpinWidget = async (chartId: string, title?: string) => {
+    if (!chartId || unpinningId) return;
+    if (!window.confirm(`Bạn có chắc muốn gỡ biểu đồ "${title || chartId}" khỏi Dashboard?`)) {
+      return;
+    }
+    setUnpinningId(chartId);
+    try {
+      const updated = await unpinDashboardWidget(chartId);
+      setPinnedWidgets(updated);
+      sound.playClick();
+    } catch (err) {
+      console.error('Failed to unpin widget', err);
+    } finally {
+      setUnpinningId(null);
+    }
   };
 
   useEffect(() => {
@@ -716,26 +737,33 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigateToChatbo
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pinnedWidgets.map((w, i) => (
-              <div key={i} className="bg-white dark:bg-[#151c2c] p-5 rounded-2xl border border-blue-200 dark:border-blue-900/60 shadow-xs space-y-3">
-                <div className="flex justify-between items-start">
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">{w.title}</h4>
-                  <span className="text-[10px] bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded font-semibold">
-                    Đã ghim
-                  </span>
+              <div key={w.chart_id || i} className="bg-white dark:bg-[#151c2c] p-4 sm:p-5 rounded-2xl border border-blue-200 dark:border-blue-900/60 shadow-xs space-y-3 min-w-0">
+                <div className="flex justify-between items-start gap-2">
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 min-w-0">{w.title}</h4>
+                  <div className="flex items-center space-x-1.5 flex-shrink-0">
+                    <span className="text-[10px] bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded font-semibold">
+                      Đã ghim
+                    </span>
+                    <button
+                      type="button"
+                      disabled={unpinningId === w.chart_id}
+                      onClick={() => handleUnpinWidget(w.chart_id, w.title)}
+                      className="text-[10px] bg-red-50 hover:bg-red-100 dark:bg-red-950/50 dark:hover:bg-red-900/60 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800/70 px-2 py-0.5 rounded font-semibold flex items-center space-x-1 transition cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span>Gỡ</span>
+                    </button>
+                  </div>
                 </div>
-                <div className="p-4 bg-slate-50 dark:bg-slate-900/60 rounded-xl text-xs space-y-2 border border-slate-150 dark:border-slate-800">
-                  {w.data?.slice(0, 4).map((row: any, idx: number) => (
-                    <div key={idx} className="flex justify-between text-slate-700 dark:text-slate-300">
-                      <span>{row.name || row.week || row.period}</span>
-                      <strong className="text-slate-900 dark:text-slate-100">{row.daysInStock ? `${row.daysInStock} ngày` : row.actual ? `${row.actual} tỷ` : ''}</strong>
-                    </div>
-                  ))}
-                </div>
+                <ChartSpecView spec={w} height={210} />
               </div>
             ))}
           </div>
         </div>
       )}
+
+      {/* Mining insights (trend, RFM segments, basket rules) from the AI service; no numbers on failure */}
+      <MiningInsightsView />
 
       {/* 8. CUSTOM METRIC & WIDGET SELECTOR MODAL */}
       {showConfigModal && (

@@ -1,4 +1,5 @@
 import { Product, Category, Brand, Order, ChartSpec, StrategyProposal, StrategicDocument } from '../types';
+import { requestCustomerChat } from './customerChat';
 
 const getApiBaseUrl = () => {
   let url = (import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '').trim();
@@ -93,14 +94,8 @@ export async function validatePCBuild(parts: Record<string, string>): Promise<an
   return json.data;
 }
 
-export async function sendCustomerChatMessage(message: string, pageContext?: any): Promise<any> {
-  const res = await fetch(`${BASE_URL}/api/chat/customer`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, pageContext })
-  });
-  const json = await res.json();
-  return json.data;
+export async function sendCustomerChatMessage(message: string, pageContext?: unknown, sessionId = '', signal?: AbortSignal) {
+  return requestCustomerChat({ baseUrl: BASE_URL, message, pageContext, sessionId, signal });
 }
 
 // ADMIN APIS

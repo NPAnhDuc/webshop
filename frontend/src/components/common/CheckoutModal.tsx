@@ -145,7 +145,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="Nguyễn Văn A"
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 required
               />
             </div>
@@ -156,7 +156,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
                 placeholder="0912 345 678"
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 required
               />
             </div>
@@ -170,7 +170,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={address}
                 onChange={e => setAddress(e.target.value)}
                 placeholder="Số 45, Đường Xuân Thủy, Cầu Giấy"
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 required
               />
             </div>
@@ -179,7 +179,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <select
                 value={city}
                 onChange={e => setCity(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
                 <option value="Hà Nội">Hà Nội</option>
                 <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
@@ -197,7 +197,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="Giao trong giờ hành chính / Gọi trước khi đến"
-              className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none"
+              className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:border-[#d70018] dark:focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
             />
           </div>
 

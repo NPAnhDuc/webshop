@@ -18,7 +18,7 @@ export const ComparisonBar: React.FC<ComparisonBarProps> = ({
   if (products.length === 0) return null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/95 dark:bg-[#151c2c]/95 backdrop-blur-md text-slate-800 dark:text-slate-100 px-5 py-3 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 flex items-center space-x-5 animate-in slide-in-from-bottom-5 duration-200 max-w-2xl w-[94%] sm:w-auto">
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/95 dark:bg-[#151c2c]/95 backdrop-blur-md text-slate-800 dark:text-slate-100 px-5 py-3 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 flex items-center space-x-5 animate-in slide-in-from-bottom-5 duration-200 motion-reduce:animate-none max-w-2xl w-[94%] sm:w-auto">
       <div className="flex items-center space-x-2 text-xs font-bold text-slate-900 dark:text-slate-100">
         <Layers className="w-4 h-4 text-[#059669] dark:text-emerald-400" />
         <span>So sánh ({products.length}/3):</span>

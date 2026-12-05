@@ -102,13 +102,27 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
     });
   }, []);
 
-  // Auto-rotate every 5.5 seconds
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  );
+
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setPrefersReducedMotion(mq.matches);
+    setPrefersReducedMotion(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  // Auto-rotate every 5.5 seconds (disabled under prefers-reduced-motion)
+  useEffect(() => {
+    if (prefersReducedMotion) return;
     const timer = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % slides.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, prefersReducedMotion]);
 
   const active = slides[currentSlide];
 
@@ -136,7 +150,8 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
             {categoryTree.map((item, idx) => {
               const ItemIcon = item.icon;
               return (
-                <div
+                <button
+                  type="button"
                   key={idx}
                   onClick={() => {
                     if (item.isBuilder) {
@@ -145,14 +160,14 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
                       onSelectCategory(item.slug);
                     }
                   }}
-                  className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#d70018] dark:hover:text-red-400 cursor-pointer transition group"
+                  className="w-full text-left flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-[#d70018] dark:hover:text-red-400 cursor-pointer transition-colors motion-reduce:transition-none group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                 >
-                  <div className="flex items-center space-x-2.5">
-                    <ItemIcon className="w-4 h-4 text-slate-500 group-hover:text-[#d70018] transition-colors flex-shrink-0" />
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <ItemIcon className="w-4 h-4 text-slate-500 group-hover:text-[#d70018] transition-colors motion-reduce:transition-none flex-shrink-0" />
                     <span className="truncate">{item.label}</span>
                   </div>
-                  <ChevronRightIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#d70018] group-hover:translate-x-0.5 transition" />
-                </div>
+                  <ChevronRightIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#d70018] group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                </button>
               );
             })}
           </div>
@@ -163,7 +178,7 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
           <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-md min-h-[300px] sm:min-h-[340px] flex items-center flex-1">
             {/* Background Image */}
             <div
-              className="absolute inset-0 bg-cover bg-center transition-all duration-700 opacity-40 transform scale-105"
+              className="absolute inset-0 bg-cover bg-center transition-[opacity,transform] duration-700 motion-reduce:transition-none opacity-40 transform scale-105"
               style={{ backgroundImage: `url(${active.image.replace(/\.(png|jpg|jpeg)$/i, '.webp')})` }}
             />
             {/* Gradient Overlay */}
@@ -187,7 +202,7 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
                 {active.isBuilder ? (
                   <button
                     onClick={onNavigatePCBuilder}
-                    className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 transition shadow-md active:scale-95 cursor-pointer"
+                    className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 transition-colors motion-reduce:transition-none shadow-md active:scale-95 motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     <span>{active.ctaText}</span>
@@ -196,7 +211,7 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
                 ) : (
                   <button
                     onClick={() => onFilterDemand(active.demand!)}
-                    className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 transition shadow-md active:scale-95 cursor-pointer"
+                    className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 transition-colors motion-reduce:transition-none shadow-md active:scale-95 motion-reduce:active:scale-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                   >
                     <span>{active.ctaText}</span>
                     <ArrowRight className="w-3 h-3" />
@@ -212,14 +227,14 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
             {/* Arrow Controls */}
             <button
               onClick={() => setCurrentSlide(prev => (prev - 1 + slides.length) % slides.length)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-xs transition cursor-pointer"
+              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-xs transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Previous Slide"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={() => setCurrentSlide(prev => (prev + 1) % slides.length)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-xs transition cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/40 hover:bg-black/70 text-white/90 hover:text-white backdrop-blur-xs transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Next Slide"
             >
               <ChevronRight className="w-4 h-4" />
@@ -234,7 +249,7 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
                 <button
                   key={idx}
                   onClick={() => setCurrentSlide(idx)}
-                  className={`py-1.5 px-2 rounded-lg text-center transition flex flex-col items-center justify-center cursor-pointer ${
+                  className={`py-1.5 px-2 rounded-lg text-center transition-colors motion-reduce:transition-none flex flex-col items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] ${
                     isActive
                       ? 'bg-red-50 dark:bg-red-950/40 border-b-2 border-[#d70018] text-[#d70018] dark:text-red-400'
                       : 'hover:bg-gray-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
@@ -269,21 +284,22 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
           </div>
 
           {/* Card 2: Build PC Gaming Studio */}
-          <div
+          <button
+            type="button"
             onClick={onNavigatePCBuilder}
-            className="flex-1 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 shadow-xs hover:shadow-md transition flex items-center space-x-3 group cursor-pointer"
+            className="w-full text-left flex-1 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 shadow-xs hover:shadow-md transition-shadow motion-reduce:transition-none flex items-center space-x-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
           >
-            <div className="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:rotate-12 transition">
+            <div className="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:rotate-12 transition-transform motion-reduce:transition-none motion-reduce:group-hover:rotate-0">
               <SlidersHorizontal className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center space-x-1.5">
                 <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-200 rounded">PRO</span>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition">Xây Dựng Cấu Hình PC</h4>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors motion-reduce:transition-none">Xây Dựng Cấu Hình PC</h4>
               </div>
               <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-tight mt-0.5">Tự ráp máy theo ý, tặng voucher <strong className="text-red-600 dark:text-red-400">2.500.000₫</strong></p>
             </div>
-          </div>
+          </button>
 
           {/* Card 3: Ưu đãi thanh toán ngân hàng / VNPAY */}
           <div className="flex-1 bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs hover:shadow-md transition flex items-center space-x-3 group cursor-pointer">

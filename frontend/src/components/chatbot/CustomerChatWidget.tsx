@@ -12,6 +12,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { sendCustomerChatMessage } from '../../services/api';
+import { ChatProduct } from '../../services/customerChat';
+import { ChatProductCards } from './ChatProductCards';
 import { Product } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { CuteRobotAvatar } from '../common/CuteRobotAvatar';
@@ -20,7 +22,7 @@ interface Message {
   id: string;
   sender: 'user' | 'bot';
   text: string;
-  products?: Product[];
+  products?: ChatProduct[];
   suggestedPills?: string[];
   action?: string;
   timestamp: string;
@@ -39,6 +41,21 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [waitingSeconds, setWaitingSeconds] = useState(0);
+  const requestRef = useRef<AbortController | null>(null);
+  // crypto.randomUUID needs a secure context (https/localhost); plain-http LAN and older Safari lack it.
+  const sessionId = useRef<string>('');
+  if (!sessionId.current) {
+    sessionId.current = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `cust-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+  useEffect(() => () => requestRef.current?.abort(), []);
+  useEffect(() => {
+    if (!loading) { setWaitingSeconds(0); return; }
+    const timer = setInterval(() => setWaitingSeconds(s => s + 1), 1000);
+    return () => clearInterval(timer);
+  }, [loading]);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 'msg-welcome',
@@ -68,7 +85,9 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
 
   const handleSend = async (textToSend?: string) => {
     const text = textToSend || input;
-    if (!text.trim() || loading) return;
+    if (!text.trim() || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
 
     const userMsg: Message = {
       id: `user-${Date.now()}`,
@@ -83,7 +102,7 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
 
     try {
       const pageContext = currentProduct ? { currentProductSlug: currentProduct.slug } : undefined;
-      const res = await sendCustomerChatMessage(text, pageContext);
+      const res = await sendCustomerChatMessage(text, pageContext, sessionId.current, controller.signal);
 
       const botMsg: Message = {
         id: `bot-${Date.now()}`,
@@ -103,12 +122,14 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
         {
           id: `bot-err-${Date.now()}`,
           sender: 'bot',
-          text: 'Xin lỗi bạn, đường truyền kết nối đến máy chủ đang bận. Bạn vui lòng thử lại hoặc gọi tổng đài miễn phí 1800.2097 để được hỗ trợ ngay nhé!',
-          suggestedPills: ['Gọi tổng đài 1800.2097', 'Thử lại'],
+          text: controller.signal.aborted ? 'Đã dừng chờ phản hồi. Bạn có thể gửi câu hỏi khác.'
+            : 'AI chưa phản hồi được lúc này. Bạn vui lòng thử lại sau ít phút.',
+          suggestedPills: [],
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
     } finally {
+      requestRef.current = null;
       setLoading(false);
     }
   };
@@ -129,7 +150,7 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
           />
           <button
             onClick={() => setIsOpen(true)}
-            className="mt-1 flex items-center space-x-1.5 bg-[#d70018] hover:bg-[#b91c1c] text-white px-3.5 py-1.5 rounded-full shadow-lg text-[11px] font-bold tracking-wide transition-all duration-300 hover:shadow-xl active:scale-95 cursor-pointer"
+            className="mt-1 flex items-center space-x-1.5 bg-[#d70018] hover:bg-[#b91c1c] text-white px-3.5 py-1.5 rounded-full shadow-lg text-[11px] font-bold tracking-wide transition-[background-color,box-shadow,transform] duration-300 motion-reduce:transition-none hover:shadow-xl active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#d70018]"
             aria-label="Mở trợ lý AI"
           >
             <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-spin-slow" />
@@ -156,7 +177,8 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
             <div className="flex items-center space-x-1">
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-black/20 transition cursor-pointer"
+                aria-label="Đóng khung chat"
+                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-black/20 transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -169,7 +191,7 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
               <span className="truncate">Đang xem: <strong>{currentProduct.name}</strong></span>
               <button
                 onClick={() => handleSend(`Con ${currentProduct.name} này còn hàng không?`)}
-                className="text-[#d70018] dark:text-red-400 font-bold hover:underline ml-2 flex-shrink-0 cursor-pointer"
+                className="text-[#d70018] dark:text-red-400 font-bold hover:underline ml-2 flex-shrink-0 cursor-pointer rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
               >
                 Hỏi về máy này
               </button>
@@ -200,56 +222,7 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
                   </div>
                 </div>
 
-                {/* Embedded Product Cards in Bot Message */}
-                {msg.products && msg.products.length > 0 && (
-                  <div className="mt-2.5 space-y-2 w-full max-w-[95%]">
-                    {msg.products.map(p => (
-                      <div
-                        key={p.id}
-                        className="bg-white dark:bg-[#151c2c] rounded-xl border border-gray-200 dark:border-slate-800 p-2.5 flex items-center space-x-3 shadow-xs hover:border-[#d70018] dark:hover:border-emerald-500 transition"
-                      >
-                        <img
-                          src={p.imageUrl}
-                          alt={p.name}
-                          className="w-14 h-14 object-contain rounded-lg bg-white dark:bg-slate-800 border border-gray-150 dark:border-slate-700 p-1 flex-shrink-0"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <h5
-                            onClick={() => onSelectProduct(p)}
-                            className="font-bold text-slate-900 dark:text-slate-100 text-xs line-clamp-1 hover:text-[#d70018] dark:hover:text-emerald-400 cursor-pointer"
-                          >
-                            {p.name}
-                          </h5>
-                          <div className="flex items-center space-x-1.5 mt-0.5">
-                            <span className="font-bold text-[#d70018] dark:text-red-400 font-mono">
-                              {new Intl.NumberFormat('vi-VN').format(p.price)}₫
-                            </span>
-                            {p.specs.panel && (
-                              <span className="text-[10px] px-1 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 rounded">
-                                {p.specs.panel}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center space-x-2 mt-1">
-                            <button
-                              onClick={() => onSelectProduct(p)}
-                              className="text-[11px] text-[#d70018] dark:text-red-400 font-semibold hover:underline cursor-pointer"
-                            >
-                              Xem chi tiết &rarr;
-                            </button>
-                            <span className="text-slate-300 dark:text-slate-700">•</span>
-                            <button
-                              onClick={() => addToCart(p)}
-                              className="text-[11px] text-emerald-600 dark:text-red-400 font-semibold hover:underline cursor-pointer"
-                            >
-                              + Thêm giỏ
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <ChatProductCards products={msg.products} onSelectProduct={onSelectProduct} addToCart={addToCart} />
 
                 {/* Quick Pills */}
                 {msg.suggestedPills && msg.suggestedPills.length > 0 && (
@@ -258,7 +231,7 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
                       <button
                         key={idx}
                         onClick={() => handleSend(pill)}
-                        className="text-[11px] px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#d70018] dark:hover:text-emerald-400 border border-gray-200 dark:border-slate-700 rounded-full transition shadow-2xs text-left cursor-pointer"
+                        className="text-[11px] px-2.5 py-1 bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#d70018] dark:hover:text-emerald-400 border border-gray-200 dark:border-slate-700 rounded-full transition-colors motion-reduce:transition-none shadow-2xs text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                       >
                         {pill}
                       </button>
@@ -277,7 +250,11 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
                 <div className="w-2 h-2 bg-[#d70018] rounded-full animate-bounce" />
                 <div className="w-2 h-2 bg-[#d70018] rounded-full animate-bounce delay-100" />
                 <div className="w-2 h-2 bg-[#d70018] rounded-full animate-bounce delay-200" />
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 italic ml-1">Trợ lý AI đang đối chiếu dữ liệu kho...</span>
+                <span role="status" className="text-[11px] text-slate-500 dark:text-slate-400 italic ml-1">
+                  {waitingSeconds < 10 ? 'Trợ lý AI đang đối chiếu dữ liệu kho...'
+                    : `AI đang xử lý (${waitingSeconds}s). Câu hỏi này có thể cần thêm thời gian.`}
+                </span>
+                <button type="button" onClick={() => requestRef.current?.abort()} className="underline rounded px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]">Dừng chờ</button>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -297,12 +274,13 @@ export const CustomerChatWidget: React.FC<CustomerChatWidgetProps> = ({
                 value={input}
                 onChange={e => setInput(e.target.value)}
                 placeholder="Nhập câu hỏi... (VD: laptop 20tr màn OLED)"
-                className="flex-1 px-3.5 py-2 border border-gray-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-[#d70018] focus:ring-1 focus:ring-[#059669] bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                className="flex-1 min-w-0 px-3.5 py-2 border border-gray-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018] bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="p-2 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-gray-300 dark:disabled:bg-slate-800 text-white rounded-xl transition cursor-pointer"
+                aria-label="Gửi tin nhắn"
+                className="p-2 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-gray-300 dark:disabled:bg-slate-800 text-white rounded-xl transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
               >
                 <Send className="w-4 h-4" />
               </button>

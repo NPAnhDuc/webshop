@@ -21,7 +21,7 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
       {toasts.map(t => (
         <div
           key={t.id}
-          className="pointer-events-auto bg-white rounded-xl shadow-xl border border-slate-200 p-3.5 flex items-start space-x-3 animate-in slide-in-from-top-3 fade-in duration-200"
+          className="pointer-events-auto bg-white rounded-xl shadow-xl border border-slate-200 p-3.5 flex items-start space-x-3 animate-in slide-in-from-top-3 fade-in duration-200 motion-reduce:animate-none"
         >
           <div className="flex-shrink-0 mt-0.5">
             {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600" />}
@@ -34,7 +34,8 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
           </div>
           <button
             onClick={() => onDismiss(t.id)}
-            className="text-slate-400 hover:text-slate-600 p-1 -mr-1"
+            aria-label="Đóng thông báo"
+            className="text-slate-400 hover:text-slate-600 p-1 -mr-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
           >
             <X className="w-4 h-4" />
           </button>

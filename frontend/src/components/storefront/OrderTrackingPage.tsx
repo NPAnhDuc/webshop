@@ -209,7 +209,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
                     placeholder="Ví dụ: 0981234567"
-                    className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#d70018] font-medium"
+                    className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018] font-medium"
                     required
                   />
                 </div>
@@ -223,7 +223,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({
                     value={orderCode}
                     onChange={e => setOrderCode(e.target.value.toUpperCase())}
                     placeholder="Ví dụ: ORD-2026-1005"
-                    className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#d70018] font-mono font-bold"
+                    className="w-full px-3.5 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018] font-mono font-bold"
                     required
                   />
                   <p className="text-[10px] text-slate-400 mt-1">
@@ -234,7 +234,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({
                 <button
                   type="submit"
                   disabled={loadingOrder}
-                  className="w-full py-3 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-slate-300 text-white font-extrabold rounded-xl transition flex items-center justify-center space-x-2 shadow-xs cursor-pointer active:scale-95"
+                  className="w-full py-3 bg-[#d70018] hover:bg-[#b91c1c] disabled:bg-slate-300 text-white font-extrabold rounded-xl transition-colors motion-reduce:transition-none flex items-center justify-center space-x-2 shadow-xs cursor-pointer active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>{loadingOrder ? 'Đang Tra Cứu...' : 'Tra Cứu Ngay'}</span>
@@ -501,13 +501,13 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({
                   value={serialQuery}
                   onChange={e => setSerialQuery(e.target.value.toUpperCase())}
                   placeholder="Ví dụ: ROG-SN-89240129 hoặc SỐ ĐT"
-                  className="flex-1 px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono font-bold focus:outline-none focus:border-[#d70018]"
+                  className="flex-1 px-4 py-2.5 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono font-bold focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
                   required
                 />
                 <button
                   type="submit"
                   disabled={loadingWarranty}
-                  className="px-6 py-2.5 bg-[#d70018] hover:bg-[#b91c1c] text-white font-extrabold rounded-xl transition flex items-center space-x-1.5 shadow-xs cursor-pointer active:scale-95"
+                  className="px-6 py-2.5 bg-[#d70018] hover:bg-[#b91c1c] text-white font-extrabold rounded-xl transition-colors motion-reduce:transition-none flex items-center space-x-1.5 shadow-xs cursor-pointer active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>{loadingWarranty ? 'Đang Tra...' : 'Tra Cứu'}</span>

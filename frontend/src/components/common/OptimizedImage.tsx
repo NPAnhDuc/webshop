@@ -41,8 +41,8 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     >
       {/* Skeleton Shimmer Loading Placeholder */}
       {!isLoaded && (
-        <div className="absolute inset-0 bg-slate-150 dark:bg-slate-800/80 animate-pulse rounded-xl flex items-center justify-center pointer-events-none">
-          <div className="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-700 border-t-red-600 animate-spin opacity-40" />
+        <div className="absolute inset-0 bg-slate-150 dark:bg-slate-800/80 animate-pulse motion-reduce:animate-none rounded-xl flex items-center justify-center pointer-events-none">
+          <div className="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-700 border-t-red-600 animate-spin motion-reduce:animate-none opacity-40" />
         </div>
       )}
 

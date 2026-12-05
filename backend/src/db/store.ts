@@ -1162,6 +1162,15 @@ export class Store {
     return this.state.pinnedWidgets;
   }
 
+  public unpinWidget(chartId: string) {
+    const before = this.state.pinnedWidgets.length;
+    this.state.pinnedWidgets = this.state.pinnedWidgets.filter(w => w.chart_id !== chartId);
+    if (this.state.pinnedWidgets.length !== before) {
+      this.persist(this.state);
+    }
+    return this.state.pinnedWidgets;
+  }
+
   public getPinnedWidgets(): ChartSpec[] {
     return this.state.pinnedWidgets;
   }

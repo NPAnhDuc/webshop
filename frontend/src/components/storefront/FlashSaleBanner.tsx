@@ -62,7 +62,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
       {/* Header: Title, Live Countdown & Filter Tabs */}
       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/20 dark:border-white/10 gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center space-x-2 bg-white text-red-600 px-3 py-1 rounded-full font-black text-xs uppercase tracking-wider shadow-sm animate-pulse">
+          <div className="flex items-center space-x-2 bg-white text-red-600 px-3 py-1 rounded-full font-black text-xs uppercase tracking-wider shadow-sm animate-pulse motion-reduce:animate-none">
             <Flame className="w-4 h-4 fill-red-600" />
             <span>FLASH SALE GIỜ VÀNG</span>
           </div>
@@ -91,7 +91,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
         <div className="flex items-center space-x-1 self-start md:self-auto">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+            className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
               activeTab === 'all'
                 ? 'bg-white text-red-600 shadow-sm'
                 : 'bg-black/20 hover:bg-black/30 text-white/90'
@@ -101,7 +101,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('laptop')}
-            className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+            className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
               activeTab === 'laptop'
                 ? 'bg-white text-red-600 shadow-sm'
                 : 'bg-black/20 hover:bg-black/30 text-white/90'
@@ -111,7 +111,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
           </button>
           <button
             onClick={() => setActiveTab('component')}
-            className={`px-3 py-1 rounded-xl text-xs font-bold transition cursor-pointer ${
+            className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
               activeTab === 'component'
                 ? 'bg-white text-red-600 shadow-sm'
                 : 'bg-black/20 hover:bg-black/30 text-white/90'
@@ -134,7 +134,15 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
             <div
               key={p.id}
               onClick={() => onSelectProduct && onSelectProduct(p)}
-              className="bg-white dark:bg-[#151c2c] rounded-2xl p-2.5 sm:p-3 text-slate-800 dark:text-slate-100 flex flex-col justify-between hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-transparent dark:border-slate-800/80 relative"
+              className="bg-white dark:bg-[#151c2c] rounded-2xl p-2.5 sm:p-3 text-slate-800 dark:text-slate-100 flex flex-col justify-between hover:shadow-2xl transition-[box-shadow,transform] duration-300 motion-reduce:transition-none group cursor-pointer border border-transparent dark:border-slate-800/80 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-600"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && onSelectProduct) {
+                  e.preventDefault();
+                  onSelectProduct(p);
+                }
+              }}
             >
               {/* Discount Ribbon Badge */}
               <div className="absolute top-2 left-2 z-20 flex flex-col gap-1 items-start">
@@ -153,7 +161,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
                 <img
                   src={p.imageUrl}
                   alt={p.name}
-                  className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-300"
+                  className="max-h-full max-w-full object-contain group-hover:scale-110 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   loading="lazy"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600&auto=format&fit=crop&q=80';
@@ -183,7 +191,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
                 <div className="space-y-1 pt-1">
                   <div className="w-full bg-gray-150 dark:bg-slate-800 h-3 rounded-full overflow-hidden relative">
                     <div
-                      className="bg-gradient-to-r from-red-600 to-amber-500 h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-red-600 to-amber-500 h-full rounded-full transition-colors duration-500 motion-reduce:transition-none"
                       style={{ width: `${soldPct}%` }}
                     />
                     <span className="absolute inset-0 flex items-center justify-center text-[9px] font-black text-white drop-shadow-xs uppercase">
@@ -197,7 +205,7 @@ export const FlashSaleBanner: React.FC<FlashSaleBannerProps> = ({
                       addToCart(p);
                       sound.playCartAdd();
                     }}
-                    className="w-full py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1 transition shadow-xs active:scale-95 cursor-pointer mt-1"
+                    className="w-full py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[11px] font-bold flex items-center justify-center space-x-1 transition-colors motion-reduce:transition-none shadow-xs active:scale-95 motion-reduce:active:scale-100 cursor-pointer mt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                   >
                     <ShoppingCart className="w-3 h-3" />
                     <span>Mua Ngay</span>

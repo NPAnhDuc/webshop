@@ -61,32 +61,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             verified: true,
             comment: r.comment,
             reply: r.reply,
-            helpful: Math.floor(Math.random() * 8) + 2
+            helpful: typeof (r as any).helpful === 'number' ? (r as any).helpful : 0
           }));
           setReviews(formatted);
         } else {
-          setReviews([
-            {
-              id: 'rev-default-1',
-              author: 'Võ Minh Tuấn',
-              location: 'Hà Nội',
-              rating: 5,
-              date: '15/10/2026',
-              verified: true,
-              comment: 'Máy bọc chống sốc 3 lớp rất kỹ, mở hộp thơm mùi máy mới seal zin. Màn hình nét căng, test nhiệt độ render 4K rất êm và mát. Shop tư vấn nhiệt tình 10/10!',
-              helpful: 12
-            },
-            {
-              id: 'rev-default-2',
-              author: 'Nguyễn Thảo Ly',
-              location: 'Đà Nẵng',
-              rating: 5,
-              date: '12/10/2026',
-              verified: true,
-              comment: 'Giao hàng hỏa tốc trong 2 tiếng đúng như cam kết, shipper thân thiện cho kiểm tra bật máy trước khi nhận. Đang dùng mượt mà không có điểm chết màn hình.',
-              helpful: 8
-            }
-          ]);
+          setReviews([]);
         }
       })
       .catch(() => {});
@@ -245,16 +224,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     {product.name}
                   </h1>
                   <div className="flex items-center space-x-2 mt-1">
-                    <div className="flex items-center text-amber-400">
-                      {[1, 2, 3, 4, 5].map(s => (
-                        <Star key={s} className="w-3.5 h-3.5 fill-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">4.9/5</span>
-                    <span className="text-[11px] text-slate-400">({reviews.length * 16} đánh giá)</span>
-                    <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-1.5 py-0.5 rounded font-bold border border-emerald-200 dark:border-emerald-800">
-                      98% hài lòng
-                    </span>
+                    {reviews.length > 0 ? (() => {
+                      const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length;
+                      const rounded = Math.round(avg);
+                      return (
+                        <>
+                          <div className="flex items-center text-amber-400">
+                            {[1, 2, 3, 4, 5].map(s => (
+                              <Star key={s} className={`w-3.5 h-3.5 ${s <= rounded ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                            ))}
+                          </div>
+                          <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{avg.toFixed(1)}/5</span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">({reviews.length} đánh giá)</span>
+                        </>
+                      );
+                    })() : (
+                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Chưa có đánh giá</span>
+                    )}
                   </div>
                 </div>
 
@@ -510,29 +496,41 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             <div className="pt-6 border-t border-gray-200 dark:border-slate-800 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gray-50 dark:bg-slate-900/60 p-4 rounded-2xl border border-gray-200 dark:border-slate-800">
                 <div className="flex items-center space-x-4">
-                  <div className="text-center">
-                    <span className="text-3xl font-black text-[#d70018] dark:text-red-400 font-mono">4.9</span>
-                    <div className="flex items-center justify-center text-amber-400 mt-0.5">
-                      {[1, 2, 3, 4, 5].map(s => (
-                        <Star key={s} className="w-3.5 h-3.5 fill-amber-400" />
-                      ))}
+                  {reviews.length > 0 ? (() => {
+                    const avg = reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / reviews.length;
+                    const rounded = Math.round(avg);
+                    return (
+                      <div className="text-center">
+                        <span className="text-3xl font-black text-[#d70018] dark:text-red-400 font-mono">{avg.toFixed(1)}</span>
+                        <div className="flex items-center justify-center text-amber-400 mt-0.5">
+                          {[1, 2, 3, 4, 5].map(s => (
+                            <Star key={s} className={`w-3.5 h-3.5 ${s <= rounded ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-600'}`} />
+                          ))}
+                        </div>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400">{reviews.length} đánh giá</span>
+                      </div>
+                    );
+                  })() : (
+                    <div className="text-left sm:text-center">
+                      <span className="text-sm font-bold text-slate-600 dark:text-slate-300">Chưa có đánh giá</span>
                     </div>
-                    <span className="text-[10px] text-slate-400">48 đánh giá</span>
-                  </div>
+                  )}
                   <div className="h-10 w-px bg-gray-200 dark:bg-slate-700 hidden sm:block" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                       Đánh Giá & Nhận Xét Từ Khách Hàng
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      100% đánh giá từ khách hàng đã mua và trải nghiệm thực tế tại TechStore
+                      {reviews.length > 0
+                        ? `Tổng hợp từ ${reviews.length} nhận xét của khách hàng`
+                        : 'Hãy là người đầu tiên chia sẻ trải nghiệm thực tế về sản phẩm này'}
                     </p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setShowReviewForm(!showReviewForm)}
-                  className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center space-x-1.5 cursor-pointer self-start sm:self-auto"
+                  className="px-4 py-2 bg-[#d70018] hover:bg-[#b91c1c] text-white rounded-xl text-xs font-bold transition-colors motion-reduce:transition-none shadow-xs flex items-center justify-center space-x-1.5 cursor-pointer self-start sm:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>{showReviewForm ? 'Đóng lại' : 'Viết đánh giá'}</span>
@@ -541,7 +539,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Success Notification after submitting review */}
               {reviewSubmitted && (
-                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 font-bold flex items-center space-x-2 animate-in fade-in">
+                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 font-bold flex items-center space-x-2 animate-in fade-in motion-reduce:animate-none">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-red-400" />
                   <span>Cảm ơn bạn! Đánh giá của bạn đã được xuất bản công khai trên TechStore.</span>
                 </div>
@@ -549,7 +547,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
               {/* Review Submission Form */}
               {showReviewForm && (
-                <form onSubmit={handleAddReview} className="bg-white dark:bg-slate-800/80 p-4 rounded-2xl border border-gray-200 dark:border-slate-700 space-y-3 animate-in fade-in">
+                <form onSubmit={handleAddReview} className="bg-white dark:bg-slate-800/80 p-4 rounded-2xl border border-gray-200 dark:border-slate-700 space-y-3 animate-in fade-in motion-reduce:animate-none">
                   <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Gửi nhận xét về sản phẩm này</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
@@ -560,7 +558,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         onChange={e => setNewAuthor(e.target.value)}
                         placeholder="Ví dụ: Hoàng Long"
                         required
-                        className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018]"
+                        className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
                       />
                     </div>
                     <div>
@@ -568,7 +566,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       <select
                         value={newRating}
                         onChange={e => setNewRating(Number(e.target.value))}
-                        className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018]"
+                        className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
                       >
                         <option value={5}>⭐⭐⭐⭐⭐ Tuyệt vời (5 sao)</option>
                         <option value={4}>⭐⭐⭐⭐ Rất tốt (4 sao)</option>
@@ -584,20 +582,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       rows={2}
                       placeholder="Chia sẻ trải nghiệm sử dụng thực tế của bạn để giúp khách hàng khác có thêm thông tin..."
                       required
-                      className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018]"
+                      className="w-full px-3 py-2 border border-gray-200 dark:border-slate-700 rounded-xl bg-gray-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs focus:outline-none focus:border-[#d70018] focus-visible:ring-2 focus-visible:ring-[#d70018]"
                     />
                   </div>
                   <div className="flex justify-end space-x-2">
                     <button
                       type="button"
                       onClick={() => setShowReviewForm(false)}
-                      className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 font-medium"
+                      className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700 dark:text-slate-400 font-medium rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                     >
                       Hủy
                     </button>
                     <button
                       type="submit"
-                      className="px-4 py-1.5 bg-[#d70018] hover:bg-[#b91c1c] text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
+                      className="px-4 py-1.5 bg-[#d70018] hover:bg-[#b91c1c] text-white rounded-xl text-xs font-bold transition-colors motion-reduce:transition-none shadow-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018] focus-visible:ring-offset-2"
                     >
                       Gửi đánh giá
                     </button>
@@ -640,11 +638,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => sound.playPop()}
-                        className="flex items-center space-x-1 text-[11px] text-slate-400 hover:text-[#d70018] dark:hover:text-emerald-400 transition"
+                        className="flex items-center space-x-1 text-[11px] text-slate-500 hover:text-[#d70018] dark:hover:text-emerald-400 transition-colors motion-reduce:transition-none rounded-md px-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d70018]"
                       >
                         <ThumbsUp className="w-3 h-3" />
-                        <span>Hữu ích ({rev.helpful})</span>
+                        <span>Hữu ích{rev.helpful > 0 ? ` (${rev.helpful})` : ''}</span>
                       </button>
                     </div>
 

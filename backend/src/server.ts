@@ -34,6 +34,8 @@ const AI_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS) || 90000;
 // Shared secret checked by the AI service (X-Internal-Key); its admin channel is locked without it.
 const AI_HEADERS: Record<string, string> = { 'Content-Type': 'application/json' };
 if (process.env.AI_INTERNAL_KEY) AI_HEADERS['X-Internal-Key'] = process.env.AI_INTERNAL_KEY;
+// Why a call to the AI service gave no usable answer; shared by /admin/chat and /admin/dashboard/insights.
+type AiBridgeFailure = 'ai_unconfigured' | 'timeout' | 'ai_error' | 'bad_response';
 
 if (AI_SERVICE_URL) {
   console.log(`[AI Bridge] Active: Forwarding chatbot requests to Docker AI Service at ${AI_SERVICE_URL}`);
@@ -481,10 +483,18 @@ app.get('/admin/dashboard/widgets', (req: Request, res: Response) => {
   res.json({ success: true, data: pinned });
 });
 
-app.post('/admin/dashboard/widgets/pin', (req: Request, res: Response) => {
+// Pinned charts come from the owner-only admin chat, so changing them is owner-only too; any admin may view them.
+app.post('/admin/dashboard/widgets/pin', requireRole('owner'), (req: Request, res: Response) => {
   const { widget } = req.body;
   if (!widget) return res.status(400).json({ success: false, message: 'Thiếu dữ liệu widget' });
   const pinned = store.pinWidget(widget);
+  res.json({ success: true, data: pinned });
+});
+
+app.delete('/admin/dashboard/widgets/:chartId', requireRole('owner'), (req: Request, res: Response) => {
+  const chartId = String(req.params.chartId || '').trim();
+  if (!chartId) return res.status(400).json({ success: false, message: 'Thiếu chartId' });
+  const pinned = store.unpinWidget(chartId);
   res.json({ success: true, data: pinned });
 });
 
@@ -545,11 +555,12 @@ app.post('/admin/chat', requireRole('owner'), async (req: Request, res: Response
     return res.status(400).json({ success: false, message: 'Câu hỏi không được để trống' });
   }
 
-  if (AI_SERVICE_URL) {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+  let fallbackReason: AiBridgeFailure = 'ai_unconfigured';
 
+  if (AI_SERVICE_URL) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+    try {
       const aiRes = await fetch(`${AI_SERVICE_URL}/api/chat/admin`, {
         method: 'POST',
         headers: AI_HEADERS,
@@ -559,30 +570,71 @@ app.post('/admin/chat', requireRole('owner'), async (req: Request, res: Response
         }),
         signal: controller.signal
       });
-      clearTimeout(timeout);
 
-      if (aiRes.ok) {
+      if (!aiRes.ok) {
+        fallbackReason = 'ai_error';
+      } else {
         const aiData: any = await aiRes.json();
-        const data = aiData.data || aiData;
-        if (data.thoughtSummary || data.insight || data.answer) {
+        const data = aiData?.data || aiData || {};
+        const hasValidContent = Boolean(
+          String(data.thoughtSummary || '').trim() ||
+          String(data.insight || '').trim() ||
+          String(data.answer || '').trim()
+        );
+        if (hasValidContent) {
           return res.json({
             success: true,
             data: {
               thoughtSummary: data.thoughtSummary || 'Phân tích tổng hợp từ Docker AI RAG Engine',
               insight: data.insight || data.answer || '',
               chartSpec: data.chartSpec,
-              proposal: data.proposal
+              proposal: data.proposal,
+              source: 'ai' as const
             }
           });
         }
+        fallbackReason = 'bad_response';
       }
     } catch (err: any) {
-      console.warn(`[AI Bridge Warning] Docker AI Admin request failed: ${err.message}.`);
+      fallbackReason = err?.name === 'AbortError' || controller.signal.aborted ? 'timeout' : 'ai_error';
+      console.warn(`[AI Bridge Warning] Docker AI Admin request failed (${fallbackReason}): ${err.message}.`);
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
   const result = store.processAdminChat(query);
-  res.json({ success: true, data: result });
+  res.json({
+    success: true,
+    data: {
+      ...result,
+      source: 'fallback' as const,
+      fallbackReason
+    }
+  });
+});
+
+// Mining dashboard (trend, RFM segments, basket rules) computed by the AI service from shop.sqlite.
+// Business data, so owner only like /admin/chat. On any failure no figure is returned: there is no sample fallback.
+app.get('/admin/dashboard/insights', requireRole('owner'), async (_req: Request, res: Response) => {
+  const fail = (reason: AiBridgeFailure) => res.json({ success: false, reason });
+  if (!AI_SERVICE_URL) return fail('ai_unconfigured');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+  try {
+    const aiRes = await fetch(`${AI_SERVICE_URL}/api/admin/insights`, { headers: AI_HEADERS, signal: controller.signal });
+    if (!aiRes.ok) return fail('ai_error');
+    const body: any = await aiRes.json();
+    const data = body?.data;
+    if (!body?.success || !data || typeof data.status !== 'string') return fail('bad_response');
+    return res.json({ success: true, source: 'ai' as const, data });
+  } catch (err: any) {
+    const reason: AiBridgeFailure = err?.name === 'AbortError' || controller.signal.aborted ? 'timeout' : 'ai_error';
+    console.warn(`[AI Bridge Warning] Mining insights request failed (${reason}): ${err?.message}`);
+    return fail(reason);
+  } finally {
+    clearTimeout(timeout);
+  }
 });
 
 app.post('/admin/recommendations/:id/decision', (req: Request, res: Response) => {
