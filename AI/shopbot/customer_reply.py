@@ -29,6 +29,7 @@ def customer_reply(question, result, text):
            for i, (line, row) in enumerate(zip(picks, rows), 1)):
         return compact
     extras = [line for line in lines[1:] if line.strip() and line not in picks and line != NOTE]
+    finding = re.match(r'^(.*?\bkhông có [^.]*\.)', lines[0]) if lines else None
     if len(rows) == 1:
         description = re.sub(r'^1\. ', '', picks[0])
         over = rows[0]['price'] - budget
@@ -46,4 +47,4 @@ def customer_reply(question, result, text):
                 line += f' (vượt ngân sách {vnd(over)})'
             descriptions.append(line)
         answer = f'Có {len(rows)} mẫu còn hàng để bạn cân nhắc:\n\n' + '\n'.join(descriptions)
-    return '\n\n'.join([answer, *extras, 'Bạn kiểm tra lại giá và tồn kho khi đặt mua nhé.'])
+    return '\n\n'.join([*([finding[1]] if finding else []), answer, *extras, 'Bạn kiểm tra lại giá và tồn kho khi đặt mua nhé.'])

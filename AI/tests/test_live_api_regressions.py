@@ -66,6 +66,8 @@ def test_explicit_calculate_request_without_total_still_keeps_period():
 @pytest.mark.parametrize('question,negative_prefix',[
  ('Chuột X dùng kết nối kiểu gì?',False),
  ('Chuột X dùng kết nối bằng gì?',False),
+ ('Chuột X cần driver gì?',False),
+ ('Chuột X có cần driver gì không?',True),
  ('Chuột X có dùng Bluetooth không?',True)])
 def test_selector_negative_does_not_prefix_an_open_question(monkeypatch,question,negative_prefix):
  from shopbot.grounded_rag import answer

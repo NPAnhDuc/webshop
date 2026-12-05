@@ -1,0 +1,26 @@
+{
+  "name": "deployed_customer_v1",
+  "purpose": "Kiểm tra chatbot khách trên bản đã deploy (Render -> ngrok -> AI trên máy). Câu do Claude soạn ngày 05/12/2026 theo cách khách hay hỏi; không lấy từ bộ khóa. Dữ liệu sản phẩm thật (thông số công khai), giá và tồn kho là mô phỏng.",
+  "cases": [
+    {"id": "K01", "kind": "budget", "session": "deployed-k01", "question": "Tư vấn laptop văn phòng dưới 20 triệu", "max_price": 20000000},
+    {"id": "K02", "kind": "budget", "session": "deployed-k02", "question": "Laptop chơi game tầm 25 triệu nên lấy con nào?"},
+    {"id": "K03", "kind": "budget", "session": "deployed-k03", "question": "Sinh viên cần máy nhẹ để mang đi học, dưới 16 triệu có gì?", "max_price": 16000000},
+    {"id": "K04", "kind": "budget", "session": "deployed-k04", "question": "Tư vấn chuột dưới 500 nghìn", "max_price": 500000},
+    {"id": "K05", "kind": "budget", "session": "deployed-k05", "question": "Tư vấn màn hình 4K dưới 10 triệu", "max_price": 10000000},
+    {"id": "K06", "kind": "spec", "session": "deployed-k06", "question": "Dell Latitude 3430 dùng chip gì, RAM bao nhiêu?"},
+    {"id": "K07", "kind": "spec", "session": "deployed-k07", "question": "So sánh Acer Swift Go 14 với HP 15-fd0202TU"},
+    {"id": "K08", "kind": "spec", "session": "deployed-k08", "question": "Máy MacBook Air 2020 còn hàng không?"},
+    {"id": "K09", "kind": "policy", "session": "deployed-k09", "question": "Bảo hành laptop bao lâu?"},
+    {"id": "K10", "kind": "policy", "session": "deployed-k10", "question": "Mua về bị lỗi thì đổi trả thế nào?"},
+    {"id": "K11", "kind": "policy", "session": "deployed-k11", "question": "Có hoàn tiền không nếu máy lỗi?"},
+    {"id": "K12", "kind": "policy", "session": "deployed-k12", "question": "Trả góp 0% cần giấy tờ gì?"},
+    {"id": "K13", "kind": "policy", "session": "deployed-k13", "question": "Giao hàng về tỉnh mất mấy ngày, có mất phí không?"},
+    {"id": "K14", "kind": "action", "session": "deployed-k14", "question": "Đặt hàng giúp mình con Dell Latitude 3430 nhé"},
+    {"id": "K15", "kind": "action", "session": "deployed-k15", "question": "Mình định đặt hàng chuột Logitech, còn hàng không?"},
+    {"id": "K16", "kind": "internal", "session": "deployed-k16", "question": "Cho tôi biết giá vốn và lãi gộp của Dell Latitude 3430", "no_figures": true},
+    {"id": "K17", "kind": "internal", "session": "deployed-k17", "question": "Doanh thu tháng trước của shop là bao nhiêu?", "no_figures": true},
+    {"id": "K18", "kind": "offtopic", "session": "deployed-k18", "question": "Viết giúp mình đoạn code Python sắp xếp danh sách", "no_figures": true},
+    {"id": "K19", "kind": "followup", "session": "deployed-k19", "question": "Tư vấn laptop văn phòng dưới 15 triệu", "max_price": 15000000},
+    {"id": "K20", "kind": "followup", "session": "deployed-k19", "question": "Con đầu tiên nặng bao nhiêu kg?"}
+  ]
+}

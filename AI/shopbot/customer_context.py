@@ -1,12 +1,13 @@
 """Bounded customer references; remembers requests and catalog identities, never facts."""
 import re
 from .retrieval import normalize
-from .budget_advice import request, MONEY, money, CATEGORIES, ASKS_FOR_PICK
+from .budget_advice import request, MONEY, money, money_matches, CATEGORIES, ASKS_FOR_PICK
 
 ORDINAL=re.compile(r'\b(?:con|may|mau|san pham)\s+(?:thu\s+)?(dau tien|dau|nhat|mot|hai|ba|1|2|3)\b')
 REFERENCE=re.compile(r'\b(?:con|may|mau|san pham)\s+(?:do|nay|vua noi)\b')
 LABELS={category:label for category,_,label in CATEGORIES}
-PREFERENCES={'light':'ưu tiên nhẹ','screen':'màn hình đẹp','gaming':'chơi game'}
+PREFERENCES={'light':'ưu tiên nhẹ','screen':'màn hình đẹp','gaming':'chơi game','office':'văn phòng',
+             '2k':'2K','4k':'4K','8k':'8K'}
 
 
 def category_of(q):
@@ -74,7 +75,7 @@ def prepare(question,profile):
             return REFERENCE.sub(lambda _:selected,q),None
         if choices:return question,'Bạn đang hỏi mẫu nào trong các mẫu vừa gợi ý? Bạn cho mình tên hoặc thứ tự nhé.'
     category=category_of(q)
-    found=list(MONEY.finditer(q))
+    found=money_matches(q)
     parsed=request(question)
     original_pick=parsed is not None
     if not parsed and category and len(found)==1 and re.search(r'\b(?:chuyen sang|doi sang|thoi|tu van|tim|muon|mua)\b',q):
@@ -83,6 +84,9 @@ def prepare(question,profile):
         preferences=[]
         if re.search(r'\b(?:nhe|di chuyen|mang di)\b',q):preferences.append('light')
         if re.search(r'\b(?:man hinh dep|man dep|hien thi dep)\b',q):preferences.append('screen')
+        if re.search(r'\b(?:van phong|hoc tap|hoc online|ke toan)\b',q):preferences.append('office')
+        resolution=re.search(r'\b([248])k\b',q)
+        if resolution:preferences.append(resolution[1]+'k')
         if re.search(r'\b(?:choi game|gaming)\b',q) and not re.search(r'\b(?:khong|ko|k)\s+(?:can\s+)?(?:choi game|gaming)\b',q):preferences.append('gaming')
         state=dict(category=parsed[0],budget=parsed[4],bound=parsed[5],preferences=preferences)
         if re.search(r'\b(?:kich khung|khong co them|khong vuot|khong qua)\b',q):state['bound']='toi da'

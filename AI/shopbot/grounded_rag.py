@@ -826,7 +826,7 @@ Không chọn câu phụ, miễn trách nhiệm chung, URL hay thông tin liên 
         if key in validity_parts:selected=[i for i in selected if i not in keyed]
         told=any(normalize(part).strip() in clause for clause in story)
         if key not in computed_parts and not told and (not selected or key in selection['missing']):missing.append(part)
-        open_question=(re.search(r'\b(?:bao nhieu|nao|bang gi|kieu gi|la gi|the nao|ra sao)\b',normalize(part))
+        open_question=((re.search(r'\b(?:bao nhieu|nao|gi|la gi|the nao|ra sao)\b',normalize(part)) and not re.search(r'\bkhong\W*$',normalize(part)))
                        or re.search(r'\bmấy\b',part.casefold()))
         if selected and key in selection['negative'] and key not in selection['missing'] and not open_question:lines.append('Không.')
         for identifier in selected:

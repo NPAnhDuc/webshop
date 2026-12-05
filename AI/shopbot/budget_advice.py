@@ -12,7 +12,7 @@ from .retrieval import normalize
 
 # Customer wording that asks the shop to pick products for them.
 ASKS_FOR_PICK = re.compile(r'\b(?:goi y|tu van|nen mua|nen chon|nen lay|chon giup|chon dum|tim giup|tim dum|tim (?:may|con|mau|laptop)'
-                           r'|kiem (?:may|con|giup)|recommend|co [a-z0-9 ]{1,30}? nao|(?:may|con|mau|laptop) nao|mua (?:may|con|laptop|man hinh)'
+                           r'|kiem (?:may|con|giup)|recommend|co [a-z0-9 ]{1,30}? nao|co gi|(?:may|con|mau|laptop) nao|mua (?:may|con|laptop|man hinh)'
                            r'|(?:cho (?:toi|minh)|(?:toi |minh )?muon|tim)\s+(?:mot |chiec |con )?(?:laptop|may|chuot|ssd|ram|man hinh|ban phim)'
                            r'|co (?:laptop|chuot|ssd|ram|man hinh|ban phim)\s+(?:duoi|toi da|khong qua))\b')
 MONEY = re.compile(r'(?P<bound>khoang|tam|tam khoang|quanh|duoi|nho hon|toi da|khong qua|khong vuot qua|tren|tu|hon)?\s*'
@@ -31,9 +31,11 @@ CATEGORIES = [
     ('case', r'\b(?:case|vo may)\b', 'vỏ case'),
     ('laptop', r'\b(?:laptop|may tinh xach tay|notebook|may)\b', 'laptop'),
 ]
-SCREEN = re.compile(r'\b(?:man hinh|man|hien thi)\b.{0,12}\b(?:dep|net|sac net|chat luong|xin|tot|dinh)\b|\b(?:do hoa|chinh anh|thiet ke|xem phim)\b')
+SCREEN = re.compile(r'\b(?:man hinh|man|hien thi)\b.{0,12}\b(?:dep|net|sac net|chat luong|xin|tot|dinh)\b|\b(?:do hoa|chinh anh|thiet ke|xem phim)\b|\b[248]k\b')
 GAMING = re.compile(r'\b(?:choi game|gaming|game)\b')
 LIGHT = re.compile(r'\b(?:nhe|mong nhe|di chuyen|mang di)\b')
+# Office/study use: rank the catalog's office-segment laptops first (product_facts.segment).
+OFFICE = re.compile(r'\b(?:van phong|hoc tap|hoc online|ke toan|word|excel)\b')
 NOTE = 'Giá theo danh mục của shop; giá và tồn kho chính xác tại thời điểm mua xem trên trang sản phẩm.'
 
 
@@ -46,12 +48,16 @@ def money(match):
     return int(round(value * (1_000 if match['unit'] in ('nghin','ngan','k') else 1_000_000)))
 
 
+def money_matches(q):
+    """MONEY matches in normalized text, minus resolutions such as 4K/2K (a thousands unit counts from 10 up)."""
+    return [m for m in MONEY.finditer(q)
+            if not (m['unit'] in ('nghin', 'ngan', 'k') and float(m['number'].replace(',', '.')) < 10)]
+
+
 def request(question):
     """(category, label, low, high, budget) for a pick-with-budget request, else None."""
     q = normalize(question)
-    # "4K"/"2K"/"8K" are screen resolutions, not 4.000 VND: a thousands unit only counts from 10 up.
-    found = [m for m in MONEY.finditer(q)
-             if not (m['unit'] in ('nghin', 'ngan', 'k') and float(m['number'].replace(',', '.')) < 10)]
+    found = money_matches(q)
     if len(found) != 1 or not ASKS_FOR_PICK.search(q):
         return None
     m = found[0]
@@ -126,10 +132,14 @@ def advise(question, db_path):
     category, label, low, high, budget, bound = parsed
     q = normalize(question)
     with sqlite3.connect(f'file:{db_path}?mode=ro', uri=True) as con:
-        rows = con.execute('SELECT p.name, p.price, p.stock, f.record_json FROM products p '
+        # Older or trimmed copies of the catalog may lack product_facts.segment; then no office ranking.
+        has_segment = any(r[1] == 'segment' for r in con.execute('PRAGMA table_info(product_facts)'))
+        segment_column = 'f.segment' if has_segment else 'NULL'
+        rows = con.execute(f'SELECT p.name, p.price, p.stock, f.record_json, {segment_column} FROM products p '
                            'LEFT JOIN product_facts f USING(sku) WHERE p.category=?', (category,)).fetchall()
-    items = [dict(name=n, price=int(price), stock=int(stock or 0), specs=_specs(json.loads(rec) if rec else {}))
-             for n, price, stock, rec in rows if price]
+    items = [dict(name=n, price=int(price), stock=int(stock or 0), segment=segment,
+                  specs=_specs(json.loads(rec) if rec else {}))
+             for n, price, stock, rec, segment in rows if price]
     in_band = [p for p in items if low <= p['price'] <= high]
     if SCREEN.search(q) and category in ('laptop', 'monitor'):
         criterion = 'độ phân giải màn hình cao nhất trước'
@@ -140,6 +150,9 @@ def advise(question, db_path):
     elif LIGHT.search(q) and category == 'laptop':
         criterion = 'nhẹ nhất trước'
         key = lambda p: (p['specs']['weight'] or 99, p['price'])
+    elif OFFICE.search(q) and category == 'laptop':
+        criterion = 'máy văn phòng trước, giá gần ngân sách nhất'
+        key = lambda p: (p['segment'] != 'office', abs(p['price'] - budget), p['price'])
     else:
         criterion = 'giá gần ngân sách nhất trước'
         key = lambda p: (abs(p['price'] - budget), p['price'])
@@ -155,6 +168,11 @@ def advise(question, db_path):
             picks.append(f"{sold_out[0]['name']} ({vnd(sold_out[0]['price'])}) hợp tiêu chí hơn nhưng đang hết hàng.")
         if criterion.startswith('độ phân giải'):
             best = available[0]['specs']['pixels']
+            wanted = re.search(r'\b([248])k\b', q)
+            needed = {'2': 2560 * 1440, '4': 3840 * 2160, '8': 7680 * 4320}.get(wanted[1]) if wanted else None
+            if needed and best and best < needed:
+                head = (f"Trong tầm {band}, shop không có {label} {wanted[1]}K nào còn hàng. "
+                        f"{len(available)} mẫu còn hàng, xếp theo {criterion}:")
             if best and all(p['specs']['pixels'] == best for p in available[:3]):
                 picks.append(f"Các mẫu còn hàng trong tầm này có cùng độ phân giải {available[0]['specs']['resolution']}.")
             sharper = sorted([p for p in items if p['stock'] > 0 and p['specs']['pixels'] > best and p not in in_band],
