@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,23 +7,48 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        }
+        paper: 'var(--color-paper)',
+        'paper-2': 'var(--color-paper-2)',
+        'paper-3': 'var(--color-paper-3)',
+        surface: 'var(--color-surface)',
+        ink: 'oklch(var(--color-ink-lch) / <alpha-value>)',
+        'ink-2': 'var(--color-ink-2)',
+        muted: 'var(--color-muted)',
+        rule: 'var(--color-rule)',
+        'field-border': 'var(--color-field-border)',
+        accent: {
+          DEFAULT: 'var(--color-accent)',
+          hover: 'var(--color-accent-hover)',
+          ink: 'var(--color-accent-ink)',
+          wash: 'var(--color-accent-wash)',
+          rule: 'var(--color-accent-rule)',
+        },
+        ok: {
+          DEFAULT: 'var(--color-success)',
+          bg: 'var(--color-success-bg)',
+          rule: 'var(--color-success-rule)',
+        },
+        warn: {
+          DEFAULT: 'var(--color-warning)',
+          bg: 'var(--color-warning-bg)',
+          rule: 'var(--color-warning-rule)',
+        },
+        danger: {
+          DEFAULT: 'var(--color-danger)',
+          bg: 'var(--color-danger-bg)',
+          rule: 'var(--color-danger-rule)',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-      }
+        sans: ['var(--font-body)'],
+        display: ['var(--font-display)'],
+        mono: ['var(--font-mono)'],
+      },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        input: 'var(--radius-input)',
+      },
     },
   },
   plugins: [],
-}
+};

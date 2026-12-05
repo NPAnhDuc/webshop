@@ -28,7 +28,7 @@ const queryClient = new QueryClient({
 });
 
 const AdminMainApp: React.FC = () => {
-  const { isAuthenticated, logout, user } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [currentTab, setCurrentTab] = useState<AdminTabType>('dashboard');
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -45,7 +45,6 @@ const AdminMainApp: React.FC = () => {
   };
 
   const handleOpenStorefront = () => {
-    // Open the customer-facing storefront in a new tab
     const storefrontUrl = window.location.port === '5174'
       ? `${window.location.protocol}//${window.location.hostname}:5173`
       : '/';
@@ -66,7 +65,7 @@ const AdminMainApp: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-paper text-ink flex flex-col">
       <AdminLayout
         currentTab={currentTab}
         onSelectTab={setCurrentTab}

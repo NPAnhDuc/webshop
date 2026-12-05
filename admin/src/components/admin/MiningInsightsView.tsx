@@ -35,10 +35,10 @@ function monthLabel(month: string): string {
   return `${m}/${y}`;
 }
 
-const panelClass = 'bg-white dark:bg-[#151c2c] p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 min-w-0';
-const th = 'px-2 py-2 text-left font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap';
-const td = 'px-2 py-2 text-slate-800 dark:text-slate-100 whitespace-nowrap';
-const tdNum = `${td} text-right tabular-nums`;
+const panelClass = 'bg-surface p-4 sm:p-5 rounded-card border border-rule space-y-3 min-w-0';
+const th = 'px-2.5 py-2 text-left text-xs font-semibold text-ink-2 whitespace-nowrap';
+const td = 'px-2.5 py-2 text-ink whitespace-nowrap';
+const tdNum = `${td} text-right num`;
 
 export const MiningInsightsView: React.FC = () => {
   const [result, setResult] = useState<MiningInsightsResult | null>(null);
@@ -55,10 +55,10 @@ export const MiningInsightsView: React.FC = () => {
   return (
     <section className="space-y-4 pt-2" aria-labelledby="mining-insights-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Database className="w-4 h-4 text-indigo-600" />
-          <h3 id="mining-insights-title" className="text-sm font-bold text-slate-900 dark:text-slate-100">Phân tích khai phá</h3>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+        <div className="flex flex-wrap items-center gap-2">
+          <Database className="w-4 h-4 text-accent" />
+          <h3 id="mining-insights-title" className="text-sm font-semibold text-ink">Phân tích khai phá</h3>
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-input bg-warn-bg text-warn border border-warn-rule">
             Dữ liệu mô phỏng scenario_v1
           </span>
         </div>
@@ -66,30 +66,35 @@ export const MiningInsightsView: React.FC = () => {
           type="button"
           onClick={load}
           disabled={loading}
-          className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          className="min-h-[34px] text-xs font-medium px-3 py-1.5 rounded-input border border-field-border bg-surface text-ink hover:bg-paper-2 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin motion-reduce:animate-none' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-muted ${loading ? 'animate-spin motion-reduce:animate-none' : ''}`} />
           <span>{loading ? 'Đang tính…' : 'Tải lại'}</span>
         </button>
       </div>
 
       {loading && !result && (
         <div className={`${panelClass} flex items-center gap-3`} role="status">
-          <div className="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-700 border-t-indigo-600 animate-spin motion-reduce:animate-none" />
-          <span className="text-xs text-slate-500 dark:text-slate-400">Đang tính xu hướng, nhóm khách và luật mua kèm từ dữ liệu (lần đầu có thể mất khoảng 20 giây)…</span>
+          <div className="w-4 h-4 rounded-full border-2 border-rule border-t-accent animate-spin motion-reduce:animate-none" />
+          <span className="text-xs text-muted">Đang tính xu hướng, nhóm khách và luật mua kèm từ dữ liệu (lần đầu có thể mất khoảng 20 giây)…</span>
         </div>
       )}
 
       {result && !result.ok && (
-        <div className={`${panelClass} border-red-200 dark:border-red-900/60`} role="alert">
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+        <div className={`${panelClass} border-danger-rule`} role="alert">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-danger flex-shrink-0 mt-0.5" />
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <p className="text-sm font-semibold text-ink">
                 {result.reason === 'forbidden' ? 'Không có quyền xem mục này' : 'Chưa kết nối được dịch vụ AI'}
               </p>
-              <p className="text-xs text-slate-600 dark:text-slate-400">Lý do: {REASON_TEXT[result.reason]}. Mục này không hiện số khi chưa lấy được dữ liệu thật.</p>
-              <button type="button" onClick={load} disabled={loading} className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+              <p className="text-xs text-ink-2">Lý do: {REASON_TEXT[result.reason]}. Mục này không hiện số khi chưa lấy được dữ liệu thật.</p>
+              <button
+                type="button"
+                onClick={load}
+                disabled={loading}
+                className="min-h-[34px] text-xs font-semibold px-3 py-1.5 rounded-input bg-accent hover:bg-accent-hover text-accent-ink cursor-pointer disabled:opacity-50 transition-colors"
+              >
                 Thử lại
               </button>
             </div>
@@ -99,11 +104,15 @@ export const MiningInsightsView: React.FC = () => {
 
       {result && result.ok && result.data.status !== 'ok' && (
         <div className={panelClass} role="status">
-          <p className="text-sm text-slate-700 dark:text-slate-300">{result.data.message || 'Không có dữ liệu để phân tích.'}</p>
+          <p className="text-sm text-ink-2">
+            {result.data.message || 'Không có dữ liệu để phân tích.'}
+          </p>
         </div>
       )}
 
-      {result && result.ok && result.data.status === 'ok' && <InsightsBody data={result.data} />}
+      {result && result.ok && result.data.status === 'ok' && (
+        <InsightsBody data={result.data} />
+      )}
     </section>
   );
 };
@@ -114,7 +123,10 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
   const moneySpec: ChartSpec = {
     chart_id: 'mining-trend-money', type: 'line', title: 'Doanh thu và lãi gộp theo tháng',
     x: { field: 'label', label: 'Tháng' }, y: { label: 'VND', format: 'currency' }, data: chartRows,
-    series: [{ name: 'Doanh thu', field: 'revenue' }, { name: 'Lãi gộp', field: 'gross_profit', style: 'dashed' }],
+    series: [
+      { name: 'Doanh thu', field: 'revenue', style: 'solid' },
+      { name: 'Lãi gộp', field: 'gross_profit', style: 'dashed' },
+    ],
     pinnable: false,
   };
   const orderSpec: ChartSpec = {
@@ -129,15 +141,15 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
     <div className="space-y-4">
       <div className={panelClass}>
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-blue-600" />
-          <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Xu hướng theo tháng</h4>
+          <TrendingUp className="w-4 h-4 text-accent" />
+          <h4 className="text-xs font-semibold text-ink">Xu hướng theo tháng</h4>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="min-w-0"><ChartSpecView spec={moneySpec} height={220} /></div>
           <div className="min-w-0"><ChartSpecView spec={orderSpec} height={220} /></div>
         </div>
         {data.trend?.formulas && (
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-muted">
             Doanh thu: {data.trend.formulas.revenue}. Lãi gộp: {data.trend.formulas.gross_profit}.
           </p>
         )}
@@ -145,7 +157,7 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
 
       {seg && (seg.silhouette === null || seg.clusters.length === 0) && (
         <div className={panelClass} role="status">
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-ink-2">
             Chưa phân được nhóm khách cho kỳ này ({vnInt.format(seg.customers)} khách có đơn; trạng thái: {seg.status ?? 'không rõ'}).
           </p>
         </div>
@@ -154,19 +166,19 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
       {seg && seg.silhouette !== null && seg.clusters.length > 0 && (
         <div className={panelClass}>
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-emerald-600" />
-            <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Nhóm khách theo RFM (K-Means)</h4>
+            <Users className="w-4 h-4 text-accent" />
+            <h4 className="text-xs font-semibold text-ink">Nhóm khách theo RFM (K-Means)</h4>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
-            {vnInt.format(seg.customers)} khách có đơn · K = {seg.selected_k} · silhouette {vnDec(3).format(seg.silhouette)} · kiểm theo hai nửa năm:{' '}
-            <strong className={seg.temporal_check?.conclusion === 'ổn định' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}>
+          <p className="text-xs text-ink-2">
+            {vnInt.format(seg.customers)} khách có đơn; K = {seg.selected_k}; silhouette {vnDec(3).format(seg.silhouette)}; kiểm theo hai nửa năm:{' '}
+            <strong className={seg.temporal_check?.conclusion === 'ổn định' ? 'text-ok' : 'text-warn'}>
               {seg.temporal_check?.conclusion ?? 'chưa kiểm'}
             </strong>
             {seg.temporal_check?.adjusted_rand_index !== undefined && ` (ARI ${vnDec(3).format(seg.temporal_check.adjusted_rand_index)})`}
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-paper-2 border-y border-rule">
                 <tr>
                   <th className={th}>Cụm</th>
                   <th className={`${th} text-right`}>Số khách</th>
@@ -175,7 +187,7 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
                   <th className={`${th} text-right`}>Chi tiêu mỗi khách (trung vị, VND)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-rule">
                 {seg.clusters.map(c => (
                   <tr key={c.cluster}>
                     <td className={td}>Cụm {c.cluster}</td>
@@ -188,27 +200,27 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
               </tbody>
             </table>
           </div>
-          {seg.caveat && <p className="text-[11px] text-slate-500 dark:text-slate-400">{seg.caveat}</p>}
+          {seg.caveat && <p className="text-xs text-muted leading-relaxed">{seg.caveat}</p>}
         </div>
       )}
 
       {basket && (
         <div className={panelClass}>
           <div className="flex items-center gap-2">
-            <ShoppingBasket className="w-4 h-4 text-violet-600" />
-            <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Luật mua kèm theo nhóm hàng (Apriori)</h4>
+            <ShoppingBasket className="w-4 h-4 text-accent" />
+            <h4 className="text-xs font-semibold text-ink">Luật mua kèm theo nhóm hàng (Apriori)</h4>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-ink-2">
             {vnInt.format(basket.transactions)} đơn
             {basket.multi_item_transactions !== undefined && `, ${vnInt.format(basket.multi_item_transactions)} đơn có từ 2 nhóm hàng`}
-            {basket.thresholds && ` · ngưỡng: support ≥ ${pct(basket.thresholds.min_support)}, ít nhất ${vnInt.format(basket.thresholds.min_count)} đơn, confidence ≥ ${pct(basket.thresholds.min_confidence)}`}
+            {basket.thresholds && ` (ngưỡng: support ≥ ${pct(basket.thresholds.min_support)}, ít nhất ${vnInt.format(basket.thresholds.min_count)} đơn, confidence ≥ ${pct(basket.thresholds.min_confidence)})`}
           </p>
           {basket.rules.length === 0 ? (
-            <p className="text-xs text-slate-600 dark:text-slate-400">Không có luật nào đạt ngưỡng.</p>
+            <p className="text-xs text-ink-2">Không có luật nào đạt ngưỡng.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
-                <thead className="border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-paper-2 border-y border-rule">
                   <tr>
                     <th className={th}>A → B</th>
                     <th className={`${th} text-right`}>Số đơn cùng mua</th>
@@ -218,7 +230,7 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
                     <th className={th}>Kiểm theo quý</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-rule">
                   {basket.rules.map((r, i) => (
                     <tr key={i}>
                       <td className={td}>{categoryNames(r.antecedent)} → {categoryNames(r.consequent)}</td>
@@ -233,12 +245,12 @@ const InsightsBody: React.FC<{ data: MiningInsights }> = ({ data }) => {
               </table>
             </div>
           )}
-          {basket.caveat && <p className="text-[11px] text-slate-500 dark:text-slate-400">{basket.caveat}</p>}
+          {basket.caveat && <p className="text-xs text-muted leading-relaxed">{basket.caveat}</p>}
         </div>
       )}
 
-      <p className="text-[11px] text-slate-500 dark:text-slate-400">
-        {data.period && `Kỳ dữ liệu: ${formatDayVN(data.period.start_inclusive)} – ${formatDayVN(data.period.end_exclusive, 1)}. `}
+      <p className="text-xs text-muted leading-relaxed">
+        {data.period && `Kỳ dữ liệu: ${formatDayVN(data.period.start_inclusive)} đến ${formatDayVN(data.period.end_exclusive, 1)}. `}
         {data.source && `Nguồn: ${data.source}. `}
         {data.database && `DB ${data.database.file}, sha256 ${data.database.sha256.slice(0, 12)}. `}
         {data.note} Số ở mục này tính từ shop.sqlite, khác nguồn với các thẻ KPI phía trên (đơn hàng của web demo).

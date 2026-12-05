@@ -7,7 +7,8 @@ import {
   CheckCircle2,
   Search,
   PackagePlus,
-  RefreshCw
+  RefreshCw,
+  X
 } from 'lucide-react';
 import { fetchAdminInventory, createStockReceipt, formatProductImageUrl, DEFAULT_PRODUCT_FALLBACK_IMAGE } from '../../services/api';
 
@@ -59,33 +60,35 @@ export const InventoryManagement: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rule">
         <div>
-          <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center space-x-2">
-            <Boxes className="w-5 h-5 text-blue-600" />
-            <span>Quản Lý Tồn Kho & Phiếu Nhập Hàng</span>
+          <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+            <Boxes className="w-5 h-5 text-accent" />
+            <span>Quản lý tồn kho &amp; phiếu nhập</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Theo dõi tồn khả dụng theo thời gian thực (Tồn thực tế trừ đơn đang giữ hàng)
+          <p className="text-xs text-muted mt-0.5">
+            Theo dõi tồn khả dụng (tồn thực tế trừ lượng đang giữ cho đơn chờ)
           </p>
         </div>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-2">
           <div className="relative">
             <input
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Tìm theo tên máy, danh mục..."
-              className="pl-8 pr-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+              aria-label="Tìm sản phẩm trong kho"
+              placeholder="Tìm theo tên máy, danh mục…"
+              className="min-h-[36px] pl-8 pr-3 py-1.5 border border-field-border rounded-input text-xs bg-surface text-ink placeholder:text-muted focus:border-accent"
             />
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-muted absolute left-2.5 top-2.5 pointer-events-none" />
           </div>
           <button
+            type="button"
             onClick={loadData}
-            className="p-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition"
+            aria-label="Tải lại tồn kho"
+            className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center border border-field-border rounded-input bg-surface text-ink-2 hover:bg-paper-2 transition-colors cursor-pointer"
             title="Tải lại dữ liệu"
           >
             <RefreshCw className="w-4 h-4" />
@@ -94,30 +97,30 @@ export const InventoryManagement: React.FC = () => {
       </div>
 
       {/* Inventory Table */}
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-surface rounded-card border border-rule overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-400">Đang đồng bộ dữ liệu kho...</div>
+          <div className="p-12 text-center text-xs text-muted">Đang tải dữ liệu kho…</div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-700">
-              <thead className="bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+            <table className="w-full text-left text-xs text-ink">
+              <thead className="bg-paper-2 text-xs font-semibold text-ink-2 border-b border-rule">
                 <tr>
-                  <th className="p-3.5">Sản phẩm & Cấu hình</th>
-                  <th className="p-3.5">SKU</th>
-                  <th className="p-3.5 text-right">Giá vốn</th>
-                  <th className="p-3.5 text-right">Giá bán</th>
-                  <th className="p-3.5 text-center">Tồn thực tế</th>
-                  <th className="p-3.5 text-center">Đang giữ</th>
-                  <th className="p-3.5 text-center">Khả dụng</th>
-                  <th className="p-3.5">Trạng thái kho</th>
-                  <th className="p-3.5 text-right">Thao tác</th>
+                  <th className="p-3">Sản phẩm &amp; cấu hình</th>
+                  <th className="p-3">SKU</th>
+                  <th className="p-3 text-right">Giá vốn</th>
+                  <th className="p-3 text-right">Giá bán</th>
+                  <th className="p-3 text-right">Tồn thực tế</th>
+                  <th className="p-3 text-right">Đang giữ</th>
+                  <th className="p-3 text-right">Khả dụng</th>
+                  <th className="p-3">Trạng thái</th>
+                  <th className="p-3 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
-                {filtered.map(prod =>
-                  prod.variants.map((v: any) => (
-                    <tr key={v.id} className="hover:bg-slate-50/80 transition">
-                      <td className="p-3.5 flex items-center space-x-3">
+              <tbody className="divide-y divide-rule">
+                {filtered.map((prod, pIdx) =>
+                  prod.variants.map((v: any, vIdx: number) => (
+                    <tr key={v.id} className="hover:bg-paper transition-colors">
+                      <td className="p-3 flex items-center gap-3">
                         <img
                           src={formatProductImageUrl(prod.imageUrl)}
                           alt={prod.productName || ''}
@@ -125,48 +128,50 @@ export const InventoryManagement: React.FC = () => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = DEFAULT_PRODUCT_FALLBACK_IMAGE;
                           }}
-                          className="w-10 h-10 object-contain rounded bg-white p-0.5 border border-slate-200 dark:border-slate-700 flex-shrink-0"
-                          loading="lazy"
+                          className="w-10 h-10 object-contain rounded-input bg-surface p-0.5 border border-rule flex-shrink-0"
+                          loading={pIdx === 0 && vIdx === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={pIdx === 0 && vIdx === 0 ? 'high' : undefined}
                         />
                         <div>
-                          <span className="font-bold text-slate-900 block">{prod.productName}</span>
-                          <span className="text-[11px] text-slate-500">{v.name}</span>
+                          <span className="font-semibold text-ink block">{prod.productName}</span>
+                          <span className="text-[11px] text-muted">{v.name}</span>
                         </div>
                       </td>
-                      <td className="p-3.5 font-mono text-slate-600">{v.sku}</td>
-                      <td className="p-3.5 text-right font-medium text-slate-600">
+                      <td className="p-3 font-mono text-ink-2 whitespace-nowrap">{v.sku}</td>
+                      <td className="p-3 text-right num text-ink-2 whitespace-nowrap">
                         {new Intl.NumberFormat('vi-VN').format(v.costPrice)}₫
                       </td>
-                      <td className="p-3.5 text-right font-bold text-slate-900">
+                      <td className="p-3 text-right num font-semibold text-ink whitespace-nowrap">
                         {new Intl.NumberFormat('vi-VN').format(v.price)}₫
                       </td>
-                      <td className="p-3.5 text-center font-bold text-slate-900">{v.qtyOnHand}</td>
-                      <td className="p-3.5 text-center text-amber-600 font-semibold">{v.qtyReserved}</td>
-                      <td className="p-3.5 text-center font-black text-blue-700">{v.availableQty}</td>
-                      <td className="p-3.5">
+                      <td className="p-3 text-right num font-semibold text-ink">{v.qtyOnHand}</td>
+                      <td className="p-3 text-right num text-warn font-medium">{v.qtyReserved}</td>
+                      <td className="p-3 text-right num font-bold text-accent">{v.availableQty}</td>
+                      <td className="p-3 whitespace-nowrap">
                         {v.isOutOfStock ? (
-                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-input text-[11px] font-medium bg-danger-bg text-danger border border-danger-rule">
                             <XCircle className="w-3 h-3" />
                             <span>Hết hàng</span>
                           </span>
                         ) : v.isLowStock ? (
-                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-input text-[11px] font-medium bg-warn-bg text-warn border border-warn-rule">
                             <AlertTriangle className="w-3 h-3" />
                             <span>Sắp hết</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-input text-[11px] font-medium bg-ok-bg text-ok border border-ok-rule">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Còn hàng</span>
                           </span>
                         )}
                       </td>
-                      <td className="p-3.5 text-right">
+                      <td className="p-3 text-right whitespace-nowrap">
                         <button
+                          type="button"
                           onClick={() => setReceiptModal({ variantId: v.id, productName: prod.productName, variantName: v.name })}
-                          className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded font-semibold text-xs flex items-center space-x-1 ml-auto transition"
+                          className="min-h-[32px] px-2.5 py-1 bg-surface border border-field-border hover:bg-accent-wash hover:border-accent text-accent rounded-input font-medium text-xs inline-flex items-center gap-1 ml-auto transition-colors cursor-pointer"
                         >
-                          <Plus className="w-3 h-3" />
+                          <Plus className="w-3.5 h-3.5" />
                           <span>Nhập hàng</span>
                         </button>
                       </td>
@@ -181,59 +186,66 @@ export const InventoryManagement: React.FC = () => {
 
       {/* Stock Receipt Modal */}
       {receiptModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="text-sm font-bold text-slate-900 flex items-center space-x-2">
-                <PackagePlus className="w-4 h-4 text-blue-600" />
-                <span>Tạo Phiếu Nhập Hàng Vào Kho</span>
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 overflow-y-auto bg-ink/40 flex items-center justify-center p-4">
+          <div className="bg-surface rounded-card max-w-md w-full p-6 border border-rule space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-rule">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                <PackagePlus className="w-4 h-4 text-accent" />
+                <span>Tạo phiếu nhập hàng</span>
               </h3>
-              <button onClick={() => setReceiptModal(null)} className="text-slate-400 hover:text-slate-600">&times;</button>
+              <button
+                type="button"
+                onClick={() => setReceiptModal(null)}
+                aria-label="Đóng cửa sổ"
+                className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-input text-muted hover:text-ink hover:bg-paper-2 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <div>
-              <p className="text-xs font-bold text-slate-800">{receiptModal.productName}</p>
-              <p className="text-[11px] text-slate-500">{receiptModal.variantName}</p>
+              <p className="text-xs font-semibold text-ink">{receiptModal.productName}</p>
+              <p className="text-xs text-muted">{receiptModal.variantName}</p>
             </div>
 
             <form onSubmit={handleCreateReceipt} className="space-y-4 text-xs">
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Số lượng nhập thêm:</label>
+                <label className="block font-semibold text-ink-2 mb-1">Số lượng nhập thêm</label>
                 <input
                   type="number"
                   min="1"
                   value={receiptQty}
                   onChange={e => setReceiptQty(parseInt(e.target.value, 10) || 1)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold text-slate-900"
+                  className="w-full min-h-[38px] px-3 py-2 border border-field-border focus:border-accent rounded-input text-sm font-semibold text-ink num"
                   required
                 />
               </div>
 
               <div>
-                <label className="block font-medium text-slate-700 mb-1">Ghi chú phiếu nhập:</label>
+                <label className="block font-semibold text-ink-2 mb-1">Ghi chú phiếu nhập</label>
                 <input
                   type="text"
                   value={receiptNote}
                   onChange={e => setReceiptNote(e.target.value)}
                   placeholder="Ví dụ: Nhập lô hàng từ nhà phân phối Synnex FPT"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs"
+                  className="w-full min-h-[38px] px-3 py-2 border border-field-border focus:border-accent rounded-input text-xs text-ink"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-end space-x-2">
+              <div className="pt-2 flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setReceiptModal(null)}
-                  className="px-4 py-2 border border-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-50"
+                  className="min-h-[36px] px-4 py-1.5 border border-field-border text-ink-2 rounded-input font-medium hover:bg-paper-2 cursor-pointer"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold"
+                  className="min-h-[36px] px-4 py-1.5 bg-accent hover:bg-accent-hover text-accent-ink rounded-input font-semibold cursor-pointer"
                 >
-                  {submitting ? 'Đang cập nhật...' : 'Xác nhận nhập kho'}
+                  {submitting ? 'Đang cập nhật…' : 'Xác nhận nhập kho'}
                 </button>
               </div>
             </form>

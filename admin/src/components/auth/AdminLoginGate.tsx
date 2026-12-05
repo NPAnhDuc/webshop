@@ -6,12 +6,10 @@ import {
   KeyRound,
   QrCode,
   AlertCircle,
-  HelpCircle,
   Eye,
   EyeOff,
-  Sparkles,
   CheckCircle2,
-  Cpu
+  X
 } from 'lucide-react';
 import { adminLogin, fetchOtpSetup, fetchAdminSetupQr, fetchSetupQrStatus } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -27,7 +25,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  // 6-digit OTP code state
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
@@ -43,7 +40,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
     account: string;
   } | null>(null);
   const [copiedSecret, setCopiedSecret] = useState(false);
-  // The server shows the pairing QR only while ADMIN_TOTP_ENROLLMENT=true.
   const [qrEnrollmentOpen, setQrEnrollmentOpen] = useState(false);
 
   useEffect(() => {
@@ -52,7 +48,7 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
 
   const handleOpenQrModal = async () => {
     if (!username.trim() || !password.trim()) {
-      setErrorMessage('Vui lòng nhập Tên đăng nhập và Mật khẩu ở form trước để tạo mã QR liên kết an toàn.');
+      setErrorMessage('Vui lòng nhập Tên đăng nhập và Mật khẩu trước để tạo mã QR liên kết.');
       return;
     }
     setErrorMessage('');
@@ -85,7 +81,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
     }
   };
 
-
   useEffect(() => {
     fetchOtpSetup()
       .then(info => setOtpSetupInfo(info))
@@ -93,7 +88,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
   }, []);
 
   const handleOtpChange = (index: number, value: string) => {
-    // Only accept numeric characters
     const cleanVal = value.replace(/\D/g, '');
     if (!cleanVal) {
       const newDigits = [...otpDigits];
@@ -102,7 +96,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
       return;
     }
 
-    // If user pasted a string of numbers
     if (cleanVal.length > 1) {
       const pasted = cleanVal.slice(0, 6).split('');
       const newDigits = [...otpDigits];
@@ -119,7 +112,6 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
     newDigits[index] = cleanVal[0];
     setOtpDigits(newDigits);
 
-    // Jump to next input
     if (index < 5 && cleanVal) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -170,43 +162,39 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0b0f19] via-[#0f172a] to-[#1e1b4b] flex items-center justify-center p-4 selection:bg-blue-600 selection:text-white">
-      {/* Background glow effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative w-full max-w-md bg-[#131b2e]/90 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-in fade-in duration-300">
-        {/* Brand Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow-lg shadow-blue-500/25 mb-1">
-            <ShieldCheck className="w-8 h-8" />
+    <div className="min-h-screen bg-paper text-ink flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-surface border border-rule rounded-card p-6 sm:p-8 space-y-6">
+        {/* Header */}
+        <div className="space-y-2 text-center">
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-input bg-accent-wash text-accent border border-accent-rule">
+            <ShieldCheck className="w-5 h-5" />
           </div>
-          <div className="flex items-center justify-center space-x-1.5">
-            <Cpu className="w-4 h-4 text-blue-400" />
-            <h1 className="text-xl font-black uppercase tracking-tight text-white font-sans">
-              TechStore <span className="text-blue-500">Admin Portal</span>
-            </h1>
-          </div>
-          <p className="text-xs text-slate-400">
-            Hệ thống quản trị bán lẻ & vận hành shop (Xác thực 2 lớp OTP)
+          <h1 className="text-xl font-bold text-ink tracking-tight">
+            TechStore Admin
+          </h1>
+          <p className="text-xs text-muted">
+            Đăng nhập quản trị cửa hàng (Xác thực 2 lớp OTP)
           </p>
         </div>
 
         {/* Error Alert */}
         {errorMessage && (
-          <div className="p-3 bg-red-950/60 border border-red-500/50 rounded-2xl flex flex-col space-y-1.5 text-xs text-red-200 animate-in shake">
-            <div className="flex items-start space-x-2.5">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-              <div className="flex-1 leading-relaxed">{errorMessage}</div>
+          <div
+            role="alert"
+            className="p-3 bg-danger-bg border border-danger-rule rounded-input flex flex-col gap-2 text-xs text-danger"
+          >
+            <div className="flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <div className="flex-1 leading-relaxed font-medium">{errorMessage}</div>
             </div>
             {qrEnrollmentOpen && errorMessage.includes('OTP') && (
               <button
                 type="button"
                 onClick={handleOpenQrModal}
-                className="self-start text-[11px] text-amber-300 hover:text-amber-200 font-semibold underline underline-offset-2 flex items-center space-x-1 cursor-pointer pt-0.5"
+                className="self-start min-h-[32px] px-2 text-xs text-accent hover:underline font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <QrCode className="w-3.5 h-3.5" />
-                <span>👉 Chưa quét mã trên điện thoại? Bấm vào đây để quét mã QR ngay!</span>
+                <span>Mở mã QR liên kết</span>
               </button>
             )}
           </div>
@@ -214,95 +202,95 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
 
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          {/* Username */}
           <div className="space-y-1.5">
-            <label className="block font-bold text-slate-300">Tên đăng nhập</label>
+            <label htmlFor="admin-username" className="block font-semibold text-ink-2">
+              Tên đăng nhập
+            </label>
             <div className="relative flex items-center">
-              <User className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none" />
+              <User className="w-4 h-4 text-muted absolute left-3 pointer-events-none" />
               <input
+                id="admin-username"
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="admin hoặc kho"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 focus:border-blue-500 rounded-xl text-slate-100 placeholder:text-slate-500 text-xs outline-none transition"
+                className="w-full min-h-[40px] pl-9 pr-3 py-2 bg-surface border border-field-border focus:border-accent rounded-input text-ink placeholder:text-muted text-sm"
                 required
               />
             </div>
           </div>
 
-          {/* Password */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="block font-bold text-slate-300">Mật khẩu</label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="admin-password" className="block font-semibold text-ink-2">
+                Mật khẩu
+              </label>
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="text-[11px] text-slate-400 hover:text-slate-200 transition cursor-pointer flex items-center space-x-1"
+                className="min-h-[32px] px-2 rounded-input text-xs text-muted hover:text-ink hover:bg-paper-2 cursor-pointer inline-flex items-center gap-1 font-medium"
               >
-                {showPassword ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 <span>{showPassword ? 'Ẩn' : 'Hiện'}</span>
               </button>
             </div>
             <div className="relative flex items-center">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 pointer-events-none" />
+              <Lock className="w-4 h-4 text-muted absolute left-3 pointer-events-none" />
               <input
+                id="admin-password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu quản trị"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700 focus:border-blue-500 rounded-xl text-slate-100 placeholder:text-slate-500 text-xs outline-none transition"
+                className="w-full min-h-[40px] pl-9 pr-3 py-2 bg-surface border border-field-border focus:border-accent rounded-input text-ink placeholder:text-muted text-sm"
                 required
               />
             </div>
           </div>
 
-          {/* 2FA OTP 6-Digit Section */}
-          <div className="space-y-2 pt-2 border-t border-slate-800">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1.5">
-                <KeyRound className="w-3.5 h-3.5 text-amber-400" />
-                <label className="font-bold text-slate-200">
-                  Mã xác thực 2FA (OTP 6 số)
-                </label>
+          {/* 2FA OTP */}
+          <div className="space-y-2 pt-2 border-t border-rule">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <KeyRound className="w-3.5 h-3.5 text-muted" />
+                <span className="font-semibold text-ink-2">Mã xác thực 2FA (OTP 6 số)</span>
               </div>
               {qrEnrollmentOpen && (
                 <button
                   type="button"
                   onClick={handleOpenQrModal}
-                  className="text-[11px] text-blue-400 hover:text-blue-300 flex items-center space-x-1 cursor-pointer transition font-medium"
+                  className="min-h-[32px] px-2 text-xs text-accent hover:underline inline-flex items-center gap-1 cursor-pointer font-medium"
                 >
-                  <QrCode className="w-3 h-3" />
+                  <QrCode className="w-3.5 h-3.5" />
                   <span>Quét mã QR liên kết</span>
                 </button>
               )}
             </div>
 
-            {/* 6 Digit Input Boxes */}
-            <div className="grid grid-cols-6 gap-2 pt-1">
+            <div className="grid grid-cols-6 gap-1.5 sm:gap-2 pt-1">
               {otpDigits.map((digit, idx) => (
                 <input
                   key={idx}
                   ref={el => { inputRefs.current[idx] = el; }}
                   type="text"
                   inputMode="numeric"
+                  aria-label={`Chữ số OTP thứ ${idx + 1}`}
                   maxLength={1}
                   value={digit}
                   onChange={e => handleOtpChange(idx, e.target.value)}
                   onKeyDown={e => handleKeyDown(idx, e)}
-                  className="w-full h-12 text-center text-lg font-mono font-black rounded-xl bg-slate-900/90 border border-slate-700 text-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition"
+                  className="w-full min-w-0 h-11 text-center text-base font-semibold num rounded-input bg-surface border border-field-border text-ink focus:border-accent"
                 />
               ))}
             </div>
 
-            {/* Helper quick fills for testing */}
-            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+            <div className="flex items-center justify-between text-xs text-muted pt-1">
               <span>Đổi mới mỗi 30 giây</span>
-              {/* Only present when the backend runs with ADMIN_OTP_DEV_HELPER=true (local development) */}
               {otpSetupInfo?.currentDevOtp && (
                 <button
                   type="button"
                   onClick={handleQuickFillCurrentDevOtp}
-                  className="text-emerald-400 hover:underline cursor-pointer"
+                  className="min-h-[32px] px-2 text-accent hover:underline cursor-pointer font-medium"
                   title="Lấy mã TOTP hiện tại (chỉ môi trường dev)"
                 >
                   Điền mã Live (dev)
@@ -311,118 +299,119 @@ export const AdminLoginGate: React.FC<AdminLoginGateProps> = ({ onSuccess }) => 
             </div>
           </div>
 
-          {/* Submit Button */}
           <div className="pt-2">
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl text-sm transition shadow-lg shadow-blue-600/25 active:scale-98 cursor-pointer flex items-center justify-center space-x-2 disabled:opacity-60"
+              className="w-full min-h-[42px] py-2.5 px-4 bg-accent hover:bg-accent-hover text-accent-ink font-semibold rounded-input text-sm cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 transition-colors"
             >
               {loading ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Đang xác thực...</span>
-                </>
+                <span>Đang xác thực…</span>
               ) : (
-                <>
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
                   <Lock className="w-4 h-4" />
-                  <span>Xác thực & Vào Trung Tâm Quản Trị</span>
-                </>
+                  <span>Đăng nhập</span>
+                </span>
               )}
             </button>
           </div>
         </form>
 
-        <div className="p-3 bg-slate-900/80 border border-slate-800 rounded-2xl text-[11px] text-slate-400 space-y-1">
-          <div className="font-bold text-slate-300 flex items-center space-x-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Lưu ý bảo mật:</span>
+        <div className="p-3 bg-paper border border-rule rounded-input text-xs text-muted space-y-1">
+          <div className="font-semibold text-ink-2 flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-muted" />
+            <span>Lưu ý bảo mật</span>
           </div>
-          <p className="text-[10.5px]">
-            Tài khoản, mật khẩu và khóa OTP được cấu hình trên máy chủ. Phiên đăng nhập tự hết hạn; khi đó bạn sẽ được đưa về màn hình này.
+          <p className="text-xs leading-relaxed">
+            Tài khoản, mật khẩu và khóa OTP được cấu hình trên máy chủ. Phiên đăng nhập tự hết hạn khi quá thời gian quy định.
           </p>
         </div>
       </div>
 
-      {/* Google Authenticator Setup Modal with QR Code */}
+      {/* QR Code Modal */}
       {showOtpModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-[#151c2c] border border-slate-700 max-w-md w-full rounded-3xl p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <div className="flex items-center space-x-2 text-white font-bold text-sm">
-                <QrCode className="w-5 h-5 text-blue-400" />
-                <span>Liên Kết Google Authenticator</span>
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4"
+        >
+          <div className="bg-surface border border-rule max-w-md w-full rounded-card p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-rule">
+              <div className="flex items-center gap-2 text-ink font-semibold text-sm">
+                <QrCode className="w-4 h-4 text-accent" />
+                <span>Liên kết Google Authenticator</span>
               </div>
               <button
+                type="button"
                 onClick={() => setShowOtpModal(false)}
-                className="text-slate-400 hover:text-white cursor-pointer font-bold px-2 py-1"
+                aria-label="Đóng cửa sổ"
+                className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-muted hover:text-ink hover:bg-paper-2 rounded-input cursor-pointer"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {qrLoading ? (
-              <div className="py-12 flex flex-col items-center justify-center space-y-3">
-                <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-xs text-slate-400">Đang tạo mã QR bảo mật...</p>
+              <div className="py-10 flex flex-col items-center justify-center gap-3">
+                <div className="w-7 h-7 border-2 border-rule border-t-accent rounded-full animate-spin" />
+                <p className="text-xs text-muted">Đang tạo mã QR bảo mật…</p>
               </div>
             ) : qrData ? (
-              <div className="space-y-4 text-xs text-slate-300">
-                <div className="flex flex-col items-center justify-center space-y-2">
-                  <div className="p-3 bg-white rounded-2xl shadow-2xl border border-slate-200">
+              <div className="space-y-4 text-xs text-ink-2">
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <div className="p-2 bg-surface border border-rule rounded-input">
                     <img
                       src={qrData.qrCodeDataUrl}
-                      alt="Google Authenticator QR Code"
-                      className="w-52 h-52 block"
+                      alt="Mã QR Google Authenticator"
+                      className="w-48 h-48 block"
                     />
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
-                    Tài khoản: <strong className="text-slate-200">{qrData.account}</strong>
+                  <span className="text-xs text-muted">
+                    Tài khoản: <strong className="text-ink">{qrData.account}</strong>
                   </span>
                 </div>
 
-                <div className="p-3 bg-slate-900/90 rounded-2xl border border-slate-800 space-y-2">
-                  <div className="font-semibold text-slate-200 flex items-center space-x-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Hướng dẫn quét mã (chỉ làm 1 lần duy nhất):</span>
+                <div className="p-3 bg-paper rounded-input border border-rule space-y-1.5">
+                  <div className="font-semibold text-ink flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-ok" />
+                    <span>Hướng dẫn quét mã (thực hiện 1 lần)</span>
                   </div>
-                  <ol className="list-decimal list-inside space-y-1 text-[11px] text-slate-300 pl-1 leading-relaxed">
-                    <li>Mở app <strong>Google Authenticator</strong> trên điện thoại.</li>
-                    <li>Bấm dấu <strong>+</strong> ở góc dưới ➔ Chọn <strong>Quét mã QR</strong>.</li>
-                    <li>Đưa camera điện thoại vào mã QR phía trên để quét tự động!</li>
+                  <ol className="list-decimal list-inside space-y-1 text-xs text-ink-2 pl-1 leading-relaxed">
+                    <li>Mở ứng dụng <strong>Google Authenticator</strong> trên điện thoại.</li>
+                    <li>Chọn dấu <strong>+</strong> và chọn <strong>Quét mã QR</strong>.</li>
+                    <li>Đưa camera vào mã QR phía trên để ghép nối.</li>
                   </ol>
                 </div>
 
-                {/* Secret key fallback */}
-                <div className="p-2.5 bg-slate-950/70 rounded-xl border border-slate-800/80 flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <div className="text-[10px] text-slate-400">Khóa văn bản (nếu không quét được camera):</div>
-                    <div className="font-mono text-amber-400 text-xs font-bold tracking-wider select-all">
+                <div className="p-2.5 bg-paper rounded-input border border-rule flex items-center justify-between gap-2">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-[11px] text-muted">Khóa dự phòng khi không quét được camera</div>
+                    <div className="font-mono text-ink text-xs font-semibold select-all break-all">
                       {qrData.secret}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopySecret}
-                    className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] rounded-lg transition cursor-pointer font-medium"
+                    className="min-h-[34px] px-3 bg-surface border border-field-border hover:bg-paper-2 text-ink text-xs rounded-input cursor-pointer font-medium shrink-0"
                   >
-                    {copiedSecret ? 'Đã chép ✓' : 'Sao chép'}
+                    {copiedSecret ? 'Đã chép' : 'Sao chép'}
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="p-4 text-center text-xs text-red-400">
+              <div className="p-4 text-center text-xs text-danger">
                 Không thể tải mã QR. Vui lòng kiểm tra lại mật khẩu đăng nhập.
               </div>
             )}
 
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={() => setShowOtpModal(false)}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition cursor-pointer"
+                className="w-full min-h-[38px] py-2 px-3 bg-accent hover:bg-accent-hover text-accent-ink font-semibold rounded-input text-xs whitespace-nowrap cursor-pointer transition-colors"
               >
-                Đã quét xong, đóng cửa sổ & nhập mã OTP
+                Đóng và nhập OTP
               </button>
             </div>
           </div>

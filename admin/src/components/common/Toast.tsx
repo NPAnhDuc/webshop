@@ -17,24 +17,29 @@ export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismis
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed top-5 right-5 z-50 flex flex-col space-y-2.5 max-w-sm w-full pointer-events-none">
+    <div
+      aria-live="polite"
+      className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"
+    >
       {toasts.map(t => (
         <div
           key={t.id}
-          className="pointer-events-auto bg-white rounded-xl shadow-xl border border-slate-200 p-3.5 flex items-start space-x-3 animate-in slide-in-from-top-3 fade-in duration-200"
+          className="pointer-events-auto bg-surface rounded-card border border-rule p-3 flex items-start gap-2.5 shadow-sm"
         >
           <div className="flex-shrink-0 mt-0.5">
-            {t.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600" />}
-            {t.type === 'warning' && <AlertCircle className="w-5 h-5 text-amber-500" />}
-            {t.type === 'info' && <Info className="w-5 h-5 text-blue-600" />}
+            {t.type === 'success' && <CheckCircle2 className="w-4 h-4 text-ok" />}
+            {t.type === 'warning' && <AlertCircle className="w-4 h-4 text-warn" />}
+            {t.type === 'info' && <Info className="w-4 h-4 text-accent" />}
           </div>
           <div className="flex-1 min-w-0">
-            <h4 className="text-xs font-bold text-slate-900">{t.title}</h4>
-            {t.message && <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">{t.message}</p>}
+            <h4 className="text-xs font-semibold text-ink">{t.title}</h4>
+            {t.message && <p className="text-[11px] text-muted mt-0.5 leading-snug">{t.message}</p>}
           </div>
           <button
+            type="button"
             onClick={() => onDismiss(t.id)}
-            className="text-slate-400 hover:text-slate-600 p-1 -mr-1"
+            aria-label="Đóng thông báo"
+            className="text-muted hover:text-ink min-w-[32px] min-h-[32px] -my-1 -mr-1 inline-flex items-center justify-center rounded-input hover:bg-paper-2 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

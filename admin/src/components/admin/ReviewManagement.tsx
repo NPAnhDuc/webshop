@@ -2,14 +2,10 @@ import React, { useState, useEffect } from 'react';
 import {
   Star,
   MessageSquare,
-  CheckCircle2,
-  XCircle,
   Eye,
   EyeOff,
-  User,
   Package,
   Calendar,
-  ThumbsUp,
   RefreshCw
 } from 'lucide-react';
 import { fetchAdminReviews, toggleAdminReviewStatus, replyAdminReview } from '../../services/api';
@@ -42,14 +38,14 @@ export const ReviewManagement: React.FC = () => {
   };
 
   const handleReply = async (id: string, customerName: string) => {
-    const replyText = window.prompt(`Nhập nội dung phản hồi từ TechStore đến khách hàng ${customerName}:`);
+    const replyText = window.prompt(`Nhập nội dung phản hồi tới khách hàng ${customerName}:`);
     if (!replyText || !replyText.trim()) return;
 
     try {
       const res = await replyAdminReview(id, replyText.trim());
       if (res.success && res.data) {
         setReviews(prev => prev.map(r => r.id === id ? res.data : r));
-        alert(`Đã gửi phản hồi thành công đến ${customerName}!`);
+        alert(`Đã gửi phản hồi tới ${customerName}.`);
       }
     } catch (err) {
       console.error(err);
@@ -57,22 +53,23 @@ export const ReviewManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 select-none">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rule">
         <div>
-          <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center space-x-2">
-            <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
-            <span>Kiểm Duyệt & Quản Lý Đánh Giá Khách Hàng</span>
+          <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+            <Star className="w-5 h-5 text-accent" />
+            <span>Quản lý đánh giá</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Duyệt nhận xét 5 sao và phản hồi thắc mắc kỹ thuật từ người mua hàng thực tế
+          <p className="text-xs text-muted mt-0.5">
+            Kiểm duyệt nhận xét và phản hồi thắc mắc kỹ thuật từ người mua hàng
           </p>
         </div>
 
         <button
+          type="button"
           onClick={loadData}
-          className="p-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition self-start sm:self-auto cursor-pointer"
+          aria-label="Tải lại đánh giá"
+          className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center border border-field-border bg-surface rounded-input text-ink-2 hover:bg-paper-2 transition-colors self-start sm:self-auto cursor-pointer"
           title="Tải lại dữ liệu"
         >
           <RefreshCw className="w-4 h-4" />
@@ -80,7 +77,7 @@ export const ReviewManagement: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="p-12 text-center text-xs text-slate-400">Đang tải danh sách đánh giá...</div>
+        <div className="p-12 text-center text-xs text-muted">Đang tải danh sách đánh giá…</div>
       ) : (
         <div className="space-y-3">
           {reviews.map(review => {
@@ -88,80 +85,81 @@ export const ReviewManagement: React.FC = () => {
             return (
               <div
                 key={review.id}
-                className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-2xs space-y-3"
+                className="bg-surface border border-rule rounded-card p-4 space-y-3"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-input bg-paper-2 border border-rule text-ink-2 flex items-center justify-center font-semibold text-xs">
                       {review.customerName.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
-                      <div className="flex items-center space-x-2">
-                        <strong className="text-slate-900 dark:text-slate-100 text-xs">{review.customerName}</strong>
-                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded font-semibold">
+                      <div className="flex items-center gap-2">
+                        <strong className="text-ink text-xs font-semibold">{review.customerName}</strong>
+                        <span className="text-[11px] text-ok bg-ok-bg border border-ok-rule px-1.5 py-0.5 rounded font-medium">
                           Đã mua hàng
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-400 flex items-center space-x-1 mt-0.5">
+                      <span className="text-[11px] text-muted flex items-center gap-1 mt-0.5">
                         <Package className="w-3 h-3" />
-                        <span>Sản phẩm: <strong>{review.productName}</strong></span>
+                        <span>Sản phẩm: <strong className="text-ink-2 font-medium">{review.productName}</strong></span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center space-x-3">
-                    {/* Star Rating */}
-                    <div className="flex items-center space-x-0.5 text-amber-500">
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-0.5" aria-label={`${review.rating} trên 5 sao`}>
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-slate-700'}`}
+                          className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-warn text-warn' : 'text-rule'}`}
                         />
                       ))}
                     </div>
 
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    <span className={`px-2 py-0.5 rounded-input text-[11px] font-medium border ${
                       isApproved
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                        ? 'bg-ok-bg text-ok border-ok-rule'
+                        : 'bg-paper-2 text-muted border-rule'
                     }`}>
-                      {isApproved ? 'Hiển thị công khai' : 'Đang ẩn'}
+                      {isApproved ? 'Đang hiển thị' : 'Đang ẩn'}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-850 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-150 dark:border-slate-800/80 leading-relaxed">
-                  "{review.comment}"
+                <p className="text-xs text-ink bg-paper p-3 rounded-input border border-rule leading-relaxed">
+                  {review.comment}
                 </p>
 
                 {review.reply && (
-                  <div className="text-xs bg-emerald-50 dark:bg-emerald-950/40 p-2.5 rounded-xl border-l-2 border-[#059669] text-emerald-800 dark:text-emerald-300">
-                    <strong className="block text-[11px] font-bold">Phản hồi của Cửa hàng:</strong>
+                  <div className="text-xs bg-accent-wash p-2.5 rounded-input border-l-2 border-accent text-ink">
+                    <strong className="block text-[11px] font-semibold text-accent mb-0.5">Phản hồi từ cửa hàng:</strong>
                     <span>{review.reply}</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800">
-                  <span className="flex items-center space-x-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted pt-2 border-t border-rule">
+                  <span className="flex items-center gap-1 num">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>Ngày gửi: {new Date(review.createdAt).toLocaleDateString('vi-VN')}</span>
                   </span>
 
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center gap-2">
                     <button
+                      type="button"
                       onClick={() => handleToggleStatus(review.id)}
-                      className="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center space-x-1 cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300"
+                      className="min-h-[32px] px-3 py-1 rounded-input text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer bg-surface border border-field-border hover:bg-paper-2 text-ink"
                     >
                       {isApproved ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       <span>{isApproved ? 'Ẩn đánh giá' : 'Duyệt hiển thị'}</span>
                     </button>
 
                     <button
+                      type="button"
                       onClick={() => handleReply(review.id, review.customerName)}
-                      className="px-3 py-1 rounded-lg text-xs font-bold transition flex items-center space-x-1 cursor-pointer bg-[#059669] hover:bg-[#047857] text-white"
+                      className="min-h-[32px] px-3 py-1 rounded-input text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer bg-accent hover:bg-accent-hover text-accent-ink"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span>Trả lời khách</span>
+                      <span>Trả lời</span>
                     </button>
                   </div>
                 </div>

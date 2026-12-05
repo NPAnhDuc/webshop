@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   Package,
@@ -9,17 +9,17 @@ import {
   Users,
   Star,
   FileText,
-  Bot,
+  MessageSquare,
   Settings,
   LogOut,
   Store,
   User,
   Shield,
   ChevronRight,
-  Sparkles
+  Menu,
+  X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { CuteRobotAvatar } from '../common/CuteRobotAvatar';
 
 export type AdminTabType =
   | 'dashboard'
@@ -41,42 +41,34 @@ interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-
-// Sleek localized skeleton loader to prevent any layout shifts or screen flickering
 const AdminContentSkeleton: React.FC = () => (
-  <div className="space-y-6 animate-pulse">
-    {/* Header Skeleton */}
-    <div className="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800">
+  <div className="space-y-6" aria-busy="true">
+    <div className="flex justify-between items-center pb-4 border-b border-rule">
       <div className="space-y-2">
-        <div className="h-6 w-64 bg-slate-200 dark:bg-slate-800 rounded-lg" />
-        <div className="h-3 w-96 bg-slate-100 dark:bg-slate-850 rounded" />
+        <div className="h-6 w-56 bg-paper-2 rounded-input" />
+        <div className="h-3.5 w-80 max-w-full bg-paper-2 rounded" />
       </div>
-      <div className="h-8 w-32 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+      <div className="h-9 w-32 bg-paper-2 rounded-input" />
     </div>
 
-    {/* Metric Cards Skeleton */}
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       {[1, 2, 3, 4].map(i => (
-        <div key={i} className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="flex justify-between items-center">
-            <div className="h-3 w-20 bg-slate-200 dark:bg-slate-800 rounded" />
-            <div className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-850" />
-          </div>
-          <div className="h-7 w-28 bg-slate-200 dark:bg-slate-800 rounded-lg" />
-          <div className="h-2.5 w-36 bg-slate-100 dark:bg-slate-850 rounded" />
+        <div key={i} className="bg-surface p-4 rounded-card border border-rule space-y-3">
+          <div className="h-3.5 w-24 bg-paper-2 rounded" />
+          <div className="h-7 w-28 bg-paper-2 rounded" />
+          <div className="h-3 w-32 bg-paper-2 rounded" />
         </div>
       ))}
     </div>
 
-    {/* Table / Chart Skeleton */}
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 h-64 space-y-4">
-        <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
-        <div className="h-40 bg-slate-100 dark:bg-slate-850 rounded-lg" />
+      <div className="bg-surface p-5 rounded-card border border-rule h-60 space-y-4">
+        <div className="h-4 w-44 bg-paper-2 rounded" />
+        <div className="h-40 bg-paper-2 rounded-input" />
       </div>
-      <div className="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 h-64 space-y-4">
-        <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
-        <div className="h-40 bg-slate-100 dark:bg-slate-850 rounded-lg" />
+      <div className="bg-surface p-5 rounded-card border border-rule h-60 space-y-4">
+        <div className="h-4 w-44 bg-paper-2 rounded" />
+        <div className="h-40 bg-paper-2 rounded-input" />
       </div>
     </div>
   </div>
@@ -89,143 +81,170 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   children
 }) => {
   const { user, logout } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems: { key: AdminTabType; label: string; icon: any; isSpecial?: boolean; badge?: string }[] = [
-    { key: 'dashboard', label: 'Tổng quan & Doanh thu', icon: LayoutDashboard },
-    { key: 'products', label: 'Quản lý Sản phẩm', icon: Package, badge: '67 SP' },
-    { key: 'inventory', label: 'Quản lý Kho & Tồn', icon: Boxes },
-    { key: 'orders', label: 'Quản lý Đơn hàng', icon: ClipboardList },
-    { key: 'promotions', label: 'Mã Giảm & Flash Sale', icon: Tag },
-    { key: 'quotations', label: 'Báo Giá Ráp PC (Rigs)', icon: SlidersHorizontal },
-    { key: 'customers', label: 'Khách Hàng & T-Member', icon: Users },
-    { key: 'reviews', label: 'Kiểm Duyệt Đánh Giá', icon: Star },
-    { key: 'documents', label: 'Tài liệu Chiến lược (RAG)', icon: FileText },
-    { key: 'chatbot', label: 'Bộ phận Dữ liệu AI (Bot)', icon: Bot, isSpecial: true },
-    { key: 'settings', label: 'Cấu hình Cửa Hàng', icon: Settings }
+  const navItems: { key: AdminTabType; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { key: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard },
+    { key: 'products', label: 'Sản phẩm', icon: Package },
+    { key: 'inventory', label: 'Kho', icon: Boxes },
+    { key: 'orders', label: 'Đơn hàng', icon: ClipboardList },
+    { key: 'promotions', label: 'Khuyến mãi', icon: Tag },
+    { key: 'quotations', label: 'Báo giá PC', icon: SlidersHorizontal },
+    { key: 'customers', label: 'Khách hàng', icon: Users },
+    { key: 'reviews', label: 'Đánh giá', icon: Star },
+    { key: 'documents', label: 'Tài liệu', icon: FileText },
+    { key: 'chatbot', label: 'Trợ lý phân tích', icon: MessageSquare },
+    { key: 'settings', label: 'Cài đặt', icon: Settings }
   ];
 
+  const activeItem = navItems.find(i => i.key === currentTab);
+  const roleLabel = user?.role === 'warehouse' ? 'Nhân viên kho' : 'Quản trị viên';
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [currentTab]);
+
+  const renderNavButtons = () => (
+    <nav aria-label="Điều hướng quản trị" className="px-2.5 space-y-0.5 py-2">
+      {navItems.map(item => {
+        const Icon = item.icon;
+        const isActive = currentTab === item.key;
+        return (
+          <button
+            key={item.key}
+            type="button"
+            onClick={() => React.startTransition(() => onSelectTab(item.key))}
+            aria-current={isActive ? 'page' : undefined}
+            className={`w-full min-h-[36px] flex items-center gap-2.5 px-3 py-1.5 rounded-input text-xs transition-colors cursor-pointer ${
+              isActive
+                ? 'bg-accent-wash text-accent font-semibold border border-accent-rule'
+                : 'text-ink-2 hover:bg-paper-2 hover:text-ink font-medium border border-transparent'
+            }`}
+          >
+            <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-accent' : 'text-muted'}`} />
+            <span className="truncate">{item.label}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-[#0b0f19] flex flex-col md:flex-row select-none transition-colors">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 dark:bg-[#070c14] text-slate-300 flex flex-col justify-between border-r border-slate-800 flex-shrink-0">
+    <div className="min-h-screen bg-paper text-ink flex flex-col md:flex-row">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex md:w-60 bg-surface text-ink flex-col justify-between border-r border-rule flex-shrink-0">
         <div>
-          {/* Brand */}
-          <div className="p-4 border-b border-slate-800 flex items-center justify-between">
-            <div className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white font-black text-sm shadow-md">
-                TS
-              </div>
-              <div>
-                <span className="text-sm font-black text-white tracking-wide block">TechStore Admin</span>
-                <span className="text-[10px] text-emerald-400 font-semibold block">Hệ điều hành bán lẻ & AI</span>
-              </div>
+          <div className="p-4 border-b border-rule flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-input bg-accent text-accent-ink flex items-center justify-center font-bold text-xs flex-shrink-0">
+              TS
+            </div>
+            <div className="min-w-0">
+              <span className="text-sm font-bold text-ink block leading-tight">TechStore Admin</span>
+              <span className="text-[11px] text-muted block">Quản trị cửa hàng</span>
             </div>
           </div>
 
-          {/* User badge */}
-          <div className="p-3 mx-3 my-3 bg-slate-800/80 dark:bg-slate-850/60 rounded-xl border border-slate-700/60 flex items-center space-x-3">
-            <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs flex-shrink-0">
+          <div className="p-2.5 mx-2.5 mt-2.5 bg-paper rounded-input border border-rule flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-input bg-surface border border-rule text-ink-2 flex items-center justify-center flex-shrink-0">
               <User className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold text-white truncate">{user?.name || 'Chị Lan (Chủ Shop)'}</p>
-              <p className="text-[10px] text-emerald-400 flex items-center space-x-1">
-                <Shield className="w-2.5 h-2.5" />
-                <span>Toàn quyền quản trị</span>
+              <p className="text-xs font-semibold text-ink truncate">{user?.name || 'Chủ cửa hàng'}</p>
+              <p className="text-[11px] text-muted flex items-center gap-1">
+                <Shield className="w-3 h-3" />
+                <span>{roleLabel}</span>
               </p>
             </div>
           </div>
 
-          {/* Navigation Items */}
-          <nav className="px-3 space-y-0.5 mt-2 max-h-[calc(100vh-250px)] overflow-y-auto scrollbar-none">
-            {navItems.map(item => {
-              const Icon = item.icon;
-              const isActive = currentTab === item.key;
-              return (
-                <button
-                  key={item.key}
-                  onClick={() => React.startTransition(() => onSelectTab(item.key))}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                    isActive
-                      ? 'bg-[#059669] text-white shadow-xs'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-                  }`}
-                >
-                  <div className="flex items-center space-x-2.5 min-w-0">
-                    {item.key === 'chatbot' ? (
-                      <div className="w-5 h-5 flex items-center justify-center flex-shrink-0">
-                        <CuteRobotAvatar mode="admin" size="sm" isWaving={true} className="scale-75" />
-                      </div>
-                    ) : (
-                      <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-white' : item.isSpecial ? 'text-amber-400' : 'text-slate-400'}`} />
-                    )}
-                    <span className="truncate">{item.label}</span>
-                  </div>
-
-                  {item.badge && (
-                    <span className="text-[9px] bg-slate-800 text-slate-300 font-bold px-1.5 py-0.2 rounded border border-slate-700">
-                      {item.badge}
-                    </span>
-                  )}
-
-                  {item.isSpecial && (
-                    <span className="text-[9px] bg-amber-400/20 text-amber-300 font-bold px-1.5 py-0.2 rounded animate-pulse">
-                      DE/DA/DS
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+          <div className="mt-1 max-h-[calc(100vh-220px)] overflow-y-auto scrollbar-none">
+            {renderNavButtons()}
+          </div>
         </div>
 
-        {/* Sidebar Footer */}
-        <div className="p-3 border-t border-slate-800 space-y-1">
+        <div className="p-2.5 border-t border-rule space-y-1">
           <button
+            type="button"
             onClick={onBackToStorefront}
-            className="w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer"
+            className="w-full min-h-[36px] flex items-center gap-2 px-3 py-1.5 rounded-input text-xs font-medium text-ink-2 hover:bg-paper-2 hover:text-ink transition-colors cursor-pointer"
           >
-            <Store className="w-4 h-4 text-emerald-400" />
-            <span>Về trang bán lẻ Storefront</span>
+            <Store className="w-4 h-4 text-muted" />
+            <span>Trang bán hàng</span>
           </button>
           <button
+            type="button"
             onClick={() => {
               logout();
               onBackToStorefront();
             }}
-            className="w-full flex items-center space-x-2 px-3 py-2 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-500/10 transition cursor-pointer"
+            className="w-full min-h-[36px] flex items-center gap-2 px-3 py-1.5 rounded-input text-xs font-medium text-danger hover:bg-danger-bg transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
-            <span>Đăng xuất hệ thống</span>
+            <span>Đăng xuất</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        {/* Top Header bar */}
-        <header className="bg-white dark:bg-[#151c2c] border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
-            <span>Admin</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="font-bold text-slate-800 dark:text-slate-100">
-              {navItems.find(i => i.key === currentTab)?.label}
+        <header className="bg-surface border-b border-rule px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-20">
+          <div className="flex items-center gap-2 min-w-0 text-xs text-muted">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(prev => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+              className="md:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-input border border-rule bg-surface text-ink hover:bg-paper-2 cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+            <span className="hidden sm:inline">Quản trị</span>
+            <ChevronRight className="hidden sm:inline w-3.5 h-3.5 flex-shrink-0" />
+            <span className="font-semibold text-ink truncate">
+              {activeItem?.label}
             </span>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <button
+              type="button"
               onClick={onBackToStorefront}
-              className="text-xs font-bold px-3.5 py-1.5 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 flex items-center space-x-1.5 transition cursor-pointer shadow-2xs"
+              className="min-h-[34px] text-xs font-medium px-3 py-1.5 border border-field-border hover:border-accent rounded-input text-ink bg-surface hover:bg-paper-2 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Store className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>Xem Web Bán Hàng</span>
+              <Store className="w-3.5 h-3.5 text-accent" />
+              <span>Xem cửa hàng</span>
             </button>
           </div>
         </header>
 
-        {/* Content Body with Localized Suspense Boundary to prevent screen flicker */}
-        <div className="p-6 flex-1 bg-slate-50/70 dark:bg-[#0b0f19]">
+        {/* Mobile Drawer Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-surface border-b border-rule px-2 pb-3 space-y-2">
+            <div className="mx-2.5 mt-2 p-2.5 bg-paper rounded-input border border-rule flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <User className="w-4 h-4 text-muted flex-shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-ink truncate">{user?.name || 'Chủ cửa hàng'}</p>
+                  <p className="text-[11px] text-muted">{roleLabel}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  logout();
+                  onBackToStorefront();
+                }}
+                className="min-h-[32px] px-2.5 rounded-input text-xs font-medium text-danger border border-danger-rule bg-danger-bg cursor-pointer"
+              >
+                Đăng xuất
+              </button>
+            </div>
+            {renderNavButtons()}
+          </div>
+        )}
+
+        <div className="p-4 sm:p-6 flex-1 bg-paper">
           <React.Suspense fallback={<AdminContentSkeleton />}>
             {children}
           </React.Suspense>

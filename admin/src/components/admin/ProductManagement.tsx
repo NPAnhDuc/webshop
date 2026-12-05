@@ -5,21 +5,12 @@ import {
   Search,
   Edit2,
   Trash2,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  SlidersHorizontal,
-  Flame,
-  Award,
   Download,
   Filter,
-  DollarSign,
-  Zap,
-  Tag,
-  RefreshCw
+  RefreshCw,
+  X
 } from 'lucide-react';
 import { fetchAdminProducts, createAdminProduct, updateAdminProduct, deleteAdminProduct, formatProductImageUrl, DEFAULT_PRODUCT_FALLBACK_IMAGE } from '../../services/api';
-import { Product } from '../../types';
 
 export const ProductManagement: React.FC = () => {
   const [products, setProducts] = useState<any[]>([]);
@@ -29,7 +20,6 @@ export const ProductManagement: React.FC = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any | null>(null);
 
-  // New Product Form State
   const [formData, setFormData] = useState({
     name: '',
     categorySlug: 'laptop',
@@ -134,55 +124,57 @@ export const ProductManagement: React.FC = () => {
   });
 
   return (
-    <div className="space-y-6 select-none">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rule">
         <div>
-          <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center space-x-2">
-            <Package className="w-5 h-5 text-emerald-600" />
-            <span>Quản Lý Toàn Bộ Danh Mục Sản Phẩm</span>
+          <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+            <Package className="w-5 h-5 text-accent" />
+            <span>Quản lý sản phẩm</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Tổng cộng: <strong>{products.length}</strong> sản phẩm phần cứng & laptop trong cơ sở dữ liệu
+          <p className="text-xs text-muted mt-0.5 num">
+            Tổng số: <strong className="text-ink">{products.length}</strong> mặt hàng trong danh mục
           </p>
         </div>
 
-        <div className="flex items-center space-x-2.5">
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={exportToCSV}
-            className="px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center space-x-1.5 shadow-2xs transition cursor-pointer"
+            className="min-h-[36px] px-3.5 py-1.5 bg-surface border border-field-border hover:bg-paper-2 rounded-input text-xs font-medium text-ink inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-muted" />
             <span>Xuất CSV</span>
           </button>
 
           <button
+            type="button"
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 bg-[#059669] hover:bg-[#047857] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition active:scale-95 cursor-pointer"
+            className="min-h-[36px] px-4 py-1.5 bg-accent hover:bg-accent-hover text-accent-ink rounded-input text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Thêm Sản Phẩm Mới</span>
+            <span>Thêm sản phẩm</span>
           </button>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-surface border border-rule rounded-card p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-muted absolute left-3 top-2.5 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Tìm theo tên máy, hãng, mã sản phẩm..."
-            className="w-full pl-9 pr-3 py-1.5 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 outline-none focus:border-emerald-500"
+            aria-label="Tìm sản phẩm theo tên hoặc hãng"
+            placeholder="Tìm theo tên máy, hãng, mã sản phẩm…"
+            className="w-full min-h-[36px] pl-9 pr-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-xs text-ink placeholder:text-muted"
           />
         </div>
 
-        <div className="flex items-center space-x-2 overflow-x-auto scrollbar-none">
-          <Filter className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <Filter className="w-3.5 h-3.5 text-muted flex-shrink-0" />
           {[
-            { id: 'all', label: 'Tất cả ngành' },
+            { id: 'all', label: 'Tất cả' },
             { id: 'laptop', label: 'Laptop' },
             { id: 'pc', label: 'PC Gaming' },
             { id: 'cpu', label: 'CPU' },
@@ -194,20 +186,23 @@ export const ProductManagement: React.FC = () => {
           ].map(c => (
             <button
               key={c.id}
+              type="button"
               onClick={() => setCategoryFilter(c.id)}
-              className={`px-3 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
+              className={`min-h-[32px] px-3 py-1 rounded-input text-xs font-medium whitespace-nowrap transition-colors cursor-pointer border ${
                 categoryFilter === c.id
-                  ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
-                  : 'bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-500'
+                  ? 'bg-accent text-accent-ink border-accent'
+                  : 'bg-surface text-ink-2 border-rule hover:border-field-border hover:bg-paper'
               }`}
             >
               {c.label}
             </button>
           ))}
           <button
+            type="button"
             onClick={loadData}
             title="Tải lại"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition"
+            aria-label="Tải lại danh mục sản phẩm"
+            className="min-w-[34px] min-h-[34px] inline-flex items-center justify-center rounded-input border border-field-border hover:bg-paper-2 text-ink-2 transition-colors cursor-pointer flex-shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
@@ -215,28 +210,28 @@ export const ProductManagement: React.FC = () => {
       </div>
 
       {/* Product Table */}
-      <div className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xs">
+      <div className="bg-surface border border-rule rounded-card overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-400">Đang đồng bộ danh mục sản phẩm...</div>
+          <div className="p-12 text-center text-xs text-muted">Đang tải danh mục sản phẩm…</div>
         ) : filteredProducts.length === 0 ? (
-          <div className="p-12 text-center text-xs text-slate-400">Không tìm thấy sản phẩm phù hợp.</div>
+          <div className="p-12 text-center text-xs text-muted">Không tìm thấy sản phẩm phù hợp.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-50/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <thead className="bg-paper-2 border-b border-rule text-xs font-semibold text-ink-2">
                 <tr>
-                  <th className="py-3 px-4">Sản Phẩm</th>
-                  <th className="py-3 px-3">Ngành & Hãng</th>
-                  <th className="py-3 px-3">Giá Bán</th>
-                  <th className="py-3 px-3">Tồn Kho</th>
-                  <th className="py-3 px-3">Đặc Quyền</th>
-                  <th className="py-3 px-4 text-right">Thao Tác</th>
+                  <th className="py-2.5 px-4">Sản phẩm</th>
+                  <th className="py-2.5 px-3">Danh mục &amp; hãng</th>
+                  <th className="py-2.5 px-3 text-right">Giá bán</th>
+                  <th className="py-2.5 px-3 text-right">Tồn khả dụng</th>
+                  <th className="py-2.5 px-3">Ghi chú</th>
+                  <th className="py-2.5 px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200">
-                {filteredProducts.map(p => (
-                  <tr key={p.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition">
-                    <td className="py-3 px-4 flex items-center space-x-3">
+              <tbody className="divide-y divide-rule text-ink">
+                {filteredProducts.map((p, idx) => (
+                  <tr key={p.id} className="hover:bg-paper transition-colors">
+                    <td className="py-2.5 px-4 flex items-center gap-3">
                       <img
                         src={formatProductImageUrl(p.imageUrl)}
                         alt={p.name}
@@ -244,74 +239,83 @@ export const ProductManagement: React.FC = () => {
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = DEFAULT_PRODUCT_FALLBACK_IMAGE;
                         }}
-                        className="w-11 h-11 object-contain rounded-lg border border-slate-200 dark:border-slate-700 bg-white p-1 flex-shrink-0"
-                        loading="lazy"
+                        className="w-10 h-10 object-contain rounded-input border border-rule bg-surface p-0.5 flex-shrink-0"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={idx === 0 ? 'high' : undefined}
                       />
                       <div className="min-w-0 max-w-sm">
-                        <p className="font-bold text-slate-900 dark:text-slate-100 truncate" title={p.name}>
+                        <p className="font-semibold text-ink truncate" title={p.name}>
                           {p.name}
                         </p>
-                        <div className="flex items-center space-x-1 mt-0.5 text-[10px] text-slate-400">
+                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] text-muted">
                           {p.specs.cpu_model && <span>{p.specs.cpu_model}</span>}
-                          {p.specs.socket && <span>• {p.specs.socket}</span>}
-                          {p.specs.vram_gb && <span>• {p.specs.vram_gb}GB VRAM</span>}
-                          {p.specs.panel && <span>• {p.specs.panel}</span>}
+                          {p.specs.socket && <span>{p.specs.socket}</span>}
+                          {p.specs.vram_gb && <span>{p.specs.vram_gb}GB VRAM</span>}
+                          {p.specs.panel && <span>{p.specs.panel}</span>}
                         </div>
                       </div>
                     </td>
 
-                    <td className="py-3 px-3">
-                      <span className="inline-block px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 rounded-md font-bold uppercase text-[10px] border border-emerald-200 dark:border-emerald-800/60">
+                    <td className="py-2.5 px-3">
+                      <span className="inline-block px-2 py-0.5 bg-paper-2 text-ink-2 rounded-input font-medium text-[11px] border border-rule">
                         {p.categorySlug}
                       </span>
-                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">{p.brandName}</p>
+                      <p className="text-[11px] text-muted mt-0.5">{p.brandName}</p>
                     </td>
 
-                    <td className="py-3 px-3">
-                      <p className="font-mono font-black text-red-600 dark:text-rose-400 text-xs">
+                    <td className="py-2.5 px-3 text-right num whitespace-nowrap">
+                      <p className="font-semibold text-ink">
                         {new Intl.NumberFormat('vi-VN').format(p.price)}₫
                       </p>
                       {p.originalPrice && p.originalPrice > p.price && (
-                        <p className="font-mono text-[10px] text-slate-400 line-through">
+                        <p className="text-[11px] text-muted line-through">
                           {new Intl.NumberFormat('vi-VN').format(p.originalPrice)}₫
                         </p>
                       )}
                     </td>
 
-                    <td className="py-3 px-3">
-                      <span className={`inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                    <td className="py-2.5 px-3 text-right num whitespace-nowrap">
+                      <span className={`inline-block px-2 py-0.5 rounded-input text-[11px] font-medium border ${
                         (p.availableQty || 0) <= 2
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          ? 'bg-warn-bg text-warn border-warn-rule'
+                          : 'bg-ok-bg text-ok border-ok-rule'
                       }`}>
-                        <span>{p.availableQty || 15} máy</span>
+                        {p.availableQty || 15} chiếc
                       </span>
                     </td>
 
-                    <td className="py-3 px-3 space-x-1">
-                      {p.isHot && (
-                        <span className="px-1.5 py-0.5 bg-yellow-400 text-slate-950 font-black text-[9px] rounded">HOT</span>
-                      )}
-                      {p.hasInstallment0 && (
-                        <span className="px-1.5 py-0.5 bg-blue-600 text-white font-bold text-[9px] rounded">0%</span>
-                      )}
+                    <td className="py-2.5 px-3">
+                      <div className="flex flex-wrap gap-1">
+                        {p.isHot && (
+                          <span className="px-1.5 py-0.5 bg-paper-2 text-ink-2 border border-rule font-medium text-[11px] rounded">Nổi bật</span>
+                        )}
+                        {p.hasInstallment0 && (
+                          <span className="px-1.5 py-0.5 bg-accent-wash text-accent border border-accent-rule font-medium text-[11px] rounded">Trả góp 0%</span>
+                        )}
+                      </div>
                     </td>
 
-                    <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                      <button
-                        onClick={() => setEditingProduct({ ...p })}
-                        className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-300 transition"
-                        title="Chỉnh sửa sản phẩm"
-                      >
-                        <Edit2 className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteProduct(p.id, p.name)}
-                        className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/60 rounded-lg text-rose-600 dark:text-rose-400 transition"
-                        title="Xóa sản phẩm"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                    <td className="py-2.5 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setEditingProduct({ ...p })}
+                          aria-label={`Sửa ${p.name}`}
+                          className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center hover:bg-paper-2 rounded-input text-ink-2 transition-colors cursor-pointer"
+                          title="Chỉnh sửa sản phẩm"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteProduct(p.id, p.name)}
+                          aria-label={`Xóa ${p.name}`}
+                          className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center hover:bg-danger-bg rounded-input text-danger transition-colors cursor-pointer"
+                          title="Xóa sản phẩm"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -323,41 +327,43 @@ export const ProductManagement: React.FC = () => {
 
       {/* Add Product Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-[#151c2c] rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 my-8">
-            <div className="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-3">
-              <h3 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center space-x-2">
-                <Plus className="w-4 h-4 text-emerald-600" />
-                <span>Thêm Sản Phẩm Mới Vào Hệ Thống</span>
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-surface rounded-card max-w-2xl w-full p-6 border border-rule space-y-4 my-8">
+            <div className="flex items-center justify-between border-b border-rule pb-3">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                <Plus className="w-4 h-4 text-accent" />
+                <span>Thêm sản phẩm mới</span>
               </h3>
               <button
+                type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600 text-lg font-bold"
+                aria-label="Đóng cửa sổ"
+                className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-input text-muted hover:text-ink hover:bg-paper-2 cursor-pointer"
               >
-                ×
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleCreateProduct} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="col-span-2">
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Sản Phẩm *</label>
+                <div className="sm:col-span-2">
+                  <label className="block font-semibold text-ink-2 mb-1">Tên sản phẩm *</label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="VD: Laptop Asus TUF Gaming A15 FA506NF..."
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                    placeholder="VD: Laptop Asus TUF Gaming A15 FA506NF…"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Ngành Hàng</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Ngành hàng</label>
                   <select
                     value={formData.categorySlug}
                     onChange={e => setFormData({ ...formData, categorySlug: e.target.value })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink"
                   >
                     <option value="laptop">Laptop</option>
                     <option value="pc">PC Gaming</option>
@@ -373,107 +379,107 @@ export const ProductManagement: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Thương Hiệu</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Thương hiệu</label>
                   <input
                     type="text"
                     value={formData.brandName}
                     onChange={e => setFormData({ ...formData, brandName: e.target.value })}
-                    placeholder="VD: ASUS, MSI, Intel, Lenovo..."
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                    placeholder="VD: ASUS, MSI, Intel, Lenovo…"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Giá Bán (VNĐ) *</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Giá bán (VND) *</label>
                   <input
                     type="number"
                     required
                     value={formData.price}
                     onChange={e => setFormData({ ...formData, price: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Giá Gốc Niêm Yết (VNĐ)</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Giá gốc niêm yết (VND)</label>
                   <input
                     type="number"
                     value={formData.originalPrice}
                     onChange={e => setFormData({ ...formData, originalPrice: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                   />
                 </div>
 
-                <div className="col-span-2">
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Link Ảnh Sản Phẩm</label>
+                <div className="sm:col-span-2">
+                  <label className="block font-semibold text-ink-2 mb-1">Đường dẫn ảnh sản phẩm</label>
                   <input
                     type="text"
                     value={formData.imageUrl}
                     onChange={e => setFormData({ ...formData, imageUrl: e.target.value })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink"
                   />
                   {formData.imageUrl && (
-                    <div className="mt-2 flex items-center space-x-3 p-2 bg-slate-900/50 rounded-xl border border-slate-700">
+                    <div className="mt-2 flex items-center gap-3 p-2 bg-paper rounded-input border border-rule">
                       <img
                         src={formatProductImageUrl(formData.imageUrl)}
-                        alt="Preview"
+                        alt="Xem trước ảnh"
                         onError={(e) => {
                           e.currentTarget.onerror = null;
                           e.currentTarget.src = DEFAULT_PRODUCT_FALLBACK_IMAGE;
                         }}
-                        className="w-12 h-12 object-contain rounded-lg bg-white p-1 border border-slate-700 shrink-0"
+                        className="w-12 h-12 object-contain rounded-input bg-surface p-1 border border-rule shrink-0"
                       />
-                      <span className="text-[11px] text-slate-400">Xem trước ảnh đại diện sản phẩm</span>
+                      <span className="text-[11px] text-muted">Xem trước ảnh đại diện sản phẩm</span>
                     </div>
                   )}
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Số Lượng Nhập Đầu (Qty)</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Số lượng nhập đầu</label>
                   <input
                     type="number"
                     value={formData.initialQty}
                     onChange={e => setFormData({ ...formData, initialQty: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                   />
                 </div>
 
-                <div className="flex items-center space-x-4 pt-4">
-                  <label className="flex items-center space-x-1.5 cursor-pointer font-bold text-slate-800 dark:text-slate-200">
+                <div className="flex items-center gap-4 pt-4">
+                  <label className="flex items-center gap-1.5 cursor-pointer font-medium text-ink">
                     <input
                       type="checkbox"
                       checked={formData.isHot}
                       onChange={e => setFormData({ ...formData, isHot: e.target.checked })}
-                      className="rounded text-emerald-600 focus:ring-emerald-500"
+                      className="rounded border-field-border text-accent"
                     />
-                    <span>Gắn nhãn HOT</span>
+                    <span>Nổi bật</span>
                   </label>
 
-                  <label className="flex items-center space-x-1.5 cursor-pointer font-bold text-slate-800 dark:text-slate-200">
+                  <label className="flex items-center gap-1.5 cursor-pointer font-medium text-ink">
                     <input
                       type="checkbox"
                       checked={formData.hasInstallment0}
                       onChange={e => setFormData({ ...formData, hasInstallment0: e.target.checked })}
-                      className="rounded text-blue-600 focus:ring-blue-500"
+                      className="rounded border-field-border text-accent"
                     />
-                    <span>Hỗ trợ Trả Góp 0%</span>
+                    <span>Hỗ trợ trả góp 0%</span>
                   </label>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-150 dark:border-slate-800 flex justify-end space-x-2">
+              <div className="pt-3 border-t border-rule flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 rounded-xl font-bold text-slate-700 dark:text-slate-300 transition"
+                  className="min-h-[36px] px-4 py-1.5 bg-surface border border-field-border hover:bg-paper-2 rounded-input font-medium text-ink-2 cursor-pointer"
                 >
-                  Hủy Bỏ
+                  Hủy
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#059669] hover:bg-[#047857] text-white rounded-xl font-bold transition shadow-sm"
+                  className="min-h-[36px] px-4 py-1.5 bg-accent hover:bg-accent-hover text-accent-ink rounded-input font-semibold cursor-pointer"
                 >
-                  Lưu Sản Phẩm
+                  Lưu sản phẩm
                 </button>
               </div>
             </form>
@@ -483,101 +489,103 @@ export const ProductManagement: React.FC = () => {
 
       {/* Edit Product Modal */}
       {editingProduct && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-[#151c2c] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 my-8">
-            <div className="flex items-center justify-between border-b border-slate-150 dark:border-slate-800 pb-3">
-              <h3 className="text-base font-black text-slate-900 dark:text-slate-100 flex items-center space-x-2">
-                <Edit2 className="w-4 h-4 text-emerald-600" />
-                <span>Chỉnh Sửa Thông Tin Sản Phẩm</span>
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 bg-ink/40 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-surface rounded-card max-w-xl w-full p-6 border border-rule space-y-4 my-8">
+            <div className="flex items-center justify-between border-b border-rule pb-3">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-2">
+                <Edit2 className="w-4 h-4 text-accent" />
+                <span>Chỉnh sửa thông tin sản phẩm</span>
               </h3>
               <button
+                type="button"
                 onClick={() => setEditingProduct(null)}
-                className="text-slate-400 hover:text-slate-600 text-lg font-bold"
+                aria-label="Đóng cửa sổ"
+                className="min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-input text-muted hover:text-ink hover:bg-paper-2 cursor-pointer"
               >
-                ×
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleUpdateProduct} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Sản Phẩm</label>
+                <label className="block font-semibold text-ink-2 mb-1">Tên sản phẩm</label>
                 <input
                   type="text"
                   required
                   value={editingProduct.name}
                   onChange={e => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                  className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Giá Bán (VNĐ)</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Giá bán (VND)</label>
                   <input
                     type="number"
                     required
                     value={editingProduct.price}
                     onChange={e => setEditingProduct({ ...editingProduct, price: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Giá Gốc (VNĐ)</label>
+                  <label className="block font-semibold text-ink-2 mb-1">Giá gốc (VND)</label>
                   <input
                     type="number"
                     value={editingProduct.originalPrice || ''}
                     onChange={e => setEditingProduct({ ...editingProduct, originalPrice: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                    className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Số Lượng Tồn Kho Thực Tế</label>
+                <label className="block font-semibold text-ink-2 mb-1">Số lượng tồn kho thực tế</label>
                 <input
                   type="number"
                   value={editingProduct.stockQty !== undefined ? editingProduct.stockQty : (editingProduct.variants?.[0]?.inventory?.qtyOnHand ?? 15)}
                   onChange={e => setEditingProduct({ ...editingProduct, stockQty: Number(e.target.value) })}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                  className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                 />
               </div>
 
-              <div className="flex items-center space-x-4 pt-2">
-                <label className="flex items-center space-x-1.5 cursor-pointer font-bold text-slate-800 dark:text-slate-200">
+              <div className="flex items-center gap-4 pt-1">
+                <label className="flex items-center gap-1.5 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={editingProduct.isHot || false}
                     onChange={e => setEditingProduct({ ...editingProduct, isHot: e.target.checked })}
-                    className="rounded text-emerald-600 focus:ring-emerald-500"
+                    className="rounded border-field-border text-accent"
                   />
-                  <span>Gắn nhãn HOT</span>
+                  <span>Nổi bật</span>
                 </label>
 
-                <label className="flex items-center space-x-1.5 cursor-pointer font-bold text-slate-800 dark:text-slate-200">
+                <label className="flex items-center gap-1.5 cursor-pointer font-medium text-ink">
                   <input
                     type="checkbox"
                     checked={editingProduct.hasInstallment0 || false}
                     onChange={e => setEditingProduct({ ...editingProduct, hasInstallment0: e.target.checked })}
-                    className="rounded text-blue-600 focus:ring-blue-500"
+                    className="rounded border-field-border text-accent"
                   />
-                  <span>Hỗ trợ Trả Góp 0%</span>
+                  <span>Hỗ trợ trả góp 0%</span>
                 </label>
               </div>
 
-              <div className="pt-3 border-t border-slate-150 dark:border-slate-800 flex justify-end space-x-2">
+              <div className="pt-3 border-t border-rule flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEditingProduct(null)}
-                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 rounded-xl font-bold text-slate-700 dark:text-slate-300 transition"
+                  className="min-h-[36px] px-4 py-1.5 bg-surface border border-field-border hover:bg-paper-2 rounded-input font-medium text-ink-2 cursor-pointer"
                 >
-                  Hủy Bỏ
+                  Hủy
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#059669] hover:bg-[#047857] text-white rounded-xl font-bold transition shadow-sm"
+                  className="min-h-[36px] px-4 py-1.5 bg-accent hover:bg-accent-hover text-accent-ink rounded-input font-semibold cursor-pointer"
                 >
-                  Cập Nhật Thay Đổi
+                  Lưu thay đổi
                 </button>
               </div>
             </form>

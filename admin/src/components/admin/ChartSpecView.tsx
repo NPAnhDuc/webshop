@@ -22,8 +22,14 @@ interface NormalizedChartData {
   yFormat: 'currency' | 'number' | 'percent';
 }
 
-const DEFAULT_PALETTE = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2'];
-const NEGATIVE_BAR_COLOR = '#dc2626';
+const DEFAULT_PALETTE = [
+  'var(--color-chart-1)',
+  'var(--color-chart-2)',
+  'var(--color-chart-3)',
+  'var(--color-chart-4)',
+  'var(--color-accent)'
+];
+const NEGATIVE_BAR_COLOR = 'var(--color-danger)';
 const MAX_GROUPS = 24;
 
 function isFiniteNumber(value: unknown): value is number {
@@ -39,9 +45,6 @@ function toFiniteNumber(value: unknown): number | null {
   return null;
 }
 
-/**
- * Định dạng giá trị tiền, số hoặc phần trăm theo chuẩn Việt Nam trên trục và nhãn.
- */
 export function formatAxisValue(
   value: number,
   format: 'currency' | 'number' | 'percent' = 'number'
@@ -81,9 +84,6 @@ export function formatAxisValue(
   return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(cleanZero);
 }
 
-/**
- * Định dạng giá trị đầy đủ hiển thị trong tooltip khi di chuột hoặc chạm.
- */
 export function formatTooltipValue(
   value: number,
   format: 'currency' | 'number' | 'percent' = 'number'
@@ -306,15 +306,14 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
 
   if (!normalized) {
     return (
-      <div className="bg-white dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800 p-4 text-center space-y-2">
+      <div className="bg-surface rounded-card border border-rule p-4 text-center space-y-2">
         {showTitle && spec?.title && (
-          <h4 className="font-bold text-slate-900 dark:text-slate-100 text-xs text-left">{spec.title}</h4>
+          <h4 className="font-semibold text-ink text-xs text-left">{spec.title}</h4>
         )}
-        <p className="text-xs text-slate-500 dark:text-slate-400 py-6">Không có dữ liệu để vẽ</p>
+        <p className="text-xs text-muted py-6">Không có dữ liệu để vẽ</p>
         {(sourcesText || periodText) && (
-          <div className="text-[11px] text-slate-400 dark:text-slate-500 text-left border-t border-slate-100 dark:border-slate-800 pt-2">
+          <div className="text-[11px] text-muted text-left border-t border-rule pt-2 flex flex-wrap gap-3">
             {sourcesText && <span>Nguồn: {sourcesText}</span>}
-            {sourcesText && periodText && <span className="mx-1.5">•</span>}
             {periodText && <span>Kỳ: {periodText}</span>}
           </div>
         )}
@@ -335,8 +334,8 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
 
   if (allValues.length === 0) {
     return (
-      <div className="bg-white dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800 p-4 text-center">
-        <p className="text-xs text-slate-500 dark:text-slate-400 py-6">Không có dữ liệu để vẽ</p>
+      <div className="bg-surface rounded-card border border-rule p-4 text-center">
+        <p className="text-xs text-muted py-6">Không có dữ liệu để vẽ</p>
       </div>
     );
   }
@@ -397,15 +396,15 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full bg-white dark:bg-slate-900/70 rounded-lg border border-slate-200 dark:border-slate-800 p-2.5 sm:p-3 space-y-2 select-none"
+      className="relative w-full bg-surface rounded-card border border-rule p-3 space-y-2 select-none"
       onMouseLeave={() => setActiveIndex(null)}
     >
       {showTitle && spec.title && (
-        <h4 className="font-bold text-slate-900 dark:text-slate-100 text-xs">{spec.title}</h4>
+        <h4 className="font-semibold text-ink text-xs">{spec.title}</h4>
       )}
 
       {(series.length > 1 || spec.y?.label) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-2 px-1">
           <div className="flex flex-wrap items-center gap-3">
             {series.length > 1 &&
               series.map(s => (
@@ -424,7 +423,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                     </svg>
                   ) : (
                     <span
-                      className="inline-block w-2.5 h-2.5 rounded-xs"
+                      className="inline-block w-2.5 h-2.5 rounded-sm"
                       style={{ backgroundColor: s.color }}
                     />
                   )}
@@ -433,7 +432,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
               ))}
           </div>
           {spec.y?.label && (
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 ml-auto">
+            <span className="text-[11px] text-muted ml-auto">
               {spec.y.label}
             </span>
           )}
@@ -443,7 +442,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
       <div className="relative w-full overflow-hidden">
         {activeRow && activeIndex !== null && (
           <div
-            className="pointer-events-none absolute top-1 z-20 bg-slate-900/95 dark:bg-slate-950 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg border border-slate-700/80 max-w-[240px]"
+            className="pointer-events-none absolute top-1 z-20 bg-ink text-surface text-[11px] px-2.5 py-1.5 rounded-input max-w-[240px]"
             style={{
               left: `${Math.min(
                 Math.max(activeAnchorX, 70),
@@ -452,7 +451,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
               transform: 'translateX(-50%)'
             }}
           >
-            <div className="font-bold text-slate-100 truncate">
+            <div className="font-semibold text-surface truncate">
               {String(activeRow[xField] ?? '')}
             </div>
             <div className="mt-0.5 space-y-0.5">
@@ -462,14 +461,14 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                 const dotColor = chartType === 'bar' && v < 0 ? NEGATIVE_BAR_COLOR : s.color;
                 return (
                   <div key={s.field} className="flex items-center justify-between gap-2.5">
-                    <span className="inline-flex items-center gap-1 text-slate-300">
+                    <span className="inline-flex items-center gap-1 text-paper-2">
                       <span
                         className="w-2 h-2 rounded-full flex-shrink-0"
                         style={{ backgroundColor: dotColor }}
                       />
                       <span>{s.name}:</span>
                     </span>
-                    <span className="font-mono font-bold text-white whitespace-nowrap">
+                    <span className="num font-semibold text-surface whitespace-nowrap">
                       {formatTooltipValue(v, yFormat)}
                     </span>
                   </div>
@@ -487,7 +486,6 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
           role="img"
           aria-label={spec.title || 'Biểu đồ dữ liệu'}
         >
-          {/* Horizontal grid lines & Y axis labels */}
           {ticks.map((tick, idx) => {
             const y = yPos(tick);
             const isZero = tick === 0;
@@ -498,11 +496,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                   y1={y}
                   x2={marginLeft + plotWidth}
                   y2={y}
-                  className={
-                    isZero
-                      ? 'stroke-slate-400 dark:stroke-slate-500'
-                      : 'stroke-slate-200 dark:stroke-slate-800'
-                  }
+                  stroke={isZero ? 'var(--color-field-border)' : 'var(--color-rule)'}
                   strokeWidth={isZero ? 1.25 : 1}
                   strokeDasharray={isZero ? undefined : '3 3'}
                 />
@@ -510,7 +504,8 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                   x={marginLeft - 7}
                   y={y + 3.5}
                   textAnchor="end"
-                  className="fill-slate-500 dark:fill-slate-400 text-[10px] font-medium"
+                  fill="var(--color-muted)"
+                  className="text-[11px] font-medium"
                 >
                   {formatAxisValue(tick, yFormat)}
                 </text>
@@ -518,20 +513,19 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
             );
           })}
 
-          {/* Hover vertical guideline */}
           {activeIndex !== null && (
             <line
               x1={marginLeft + (activeIndex + 0.5) * slotWidth}
               y1={marginTop}
               x2={marginLeft + (activeIndex + 0.5) * slotWidth}
               y2={marginTop + plotHeight}
-              className="stroke-blue-300 dark:stroke-blue-700"
+              stroke="var(--color-accent)"
+              strokeOpacity={0.45}
               strokeWidth={1}
               strokeDasharray="3 3"
             />
           )}
 
-          {/* Bar chart (also temporary fallback for pie) */}
           {chartType === 'bar' &&
             rows.map((row, rowIdx) => {
               const groupCenter = marginLeft + (rowIdx + 0.5) * slotWidth;
@@ -566,7 +560,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                           y={rectY}
                           width={barWidth}
                           height={visualHeight}
-                          rx={isNeg ? 2 : 3}
+                          rx={2}
                           fill={fill}
                           opacity={activeIndex === null || isActive ? 0.92 : 0.6}
                           className="transition-opacity duration-150 cursor-pointer"
@@ -579,13 +573,10 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                         {showPointValueLabels && (
                           <text
                             x={rectX + barWidth / 2}
-                            y={isNeg ? rectY + visualHeight + 11 : rectY - 5}
+                            y={isNeg ? rectY + visualHeight + 12 : rectY - 5}
                             textAnchor="middle"
-                            className={`text-[9.5px] font-bold pointer-events-none ${
-                              isNeg
-                                ? 'fill-red-600 dark:fill-red-400'
-                                : 'fill-slate-700 dark:fill-slate-200'
-                            }`}
+                            fill={isNeg ? 'var(--color-danger)' : 'var(--color-ink-2)'}
+                            className="text-[11px] font-semibold pointer-events-none"
                           >
                             {formatAxisValue(val, yFormat)}
                           </text>
@@ -597,7 +588,6 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
               );
             })}
 
-          {/* Line chart */}
           {chartType === 'line' &&
             series.map(s => {
               const points = rows
@@ -622,7 +612,7 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                     <polyline
                       fill="none"
                       stroke={s.color}
-                      strokeWidth={2.5}
+                      strokeWidth={2.25}
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeDasharray={s.style === 'dashed' ? '6 4' : undefined}
@@ -643,11 +633,11 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                         <circle
                           cx={p.x}
                           cy={p.y}
-                          r={isActive ? 5.5 : 4}
+                          r={isActive ? 5 : 3.5}
                           fill={p.val < 0 ? NEGATIVE_BAR_COLOR : s.color}
-                          stroke="#ffffff"
-                          strokeWidth={1.75}
-                          className="cursor-pointer transition-all duration-150"
+                          stroke="var(--color-surface)"
+                          strokeWidth={1.5}
+                          className="cursor-pointer transition-opacity duration-150"
                         >
                           <title>
                             {`${rawLabels[p.rowIdx]} - ${s.name}: ${formatTooltipValue(p.val, yFormat)}`}
@@ -659,7 +649,8 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                             x={p.x}
                             y={labelY}
                             textAnchor="middle"
-                            className="fill-slate-700 dark:fill-slate-200 text-[10px] font-bold pointer-events-none"
+                            fill="var(--color-ink-2)"
+                            className="text-[11px] font-semibold pointer-events-none"
                           >
                             {formatAxisValue(p.val, yFormat)}
                           </text>
@@ -671,7 +662,6 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
               );
             })}
 
-          {/* X axis labels */}
           {rows.map((_, idx) => {
             const xCenter = marginLeft + (idx + 0.5) * slotWidth;
             const yLabelBase = marginTop + plotHeight + 14;
@@ -683,7 +673,8 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                     y={yLabelBase}
                     textAnchor="end"
                     transform={`rotate(-35 ${xCenter} ${yLabelBase})`}
-                    className="fill-slate-600 dark:fill-slate-400 text-[10px] font-medium cursor-default"
+                    fill="var(--color-muted)"
+                    className="text-[11px] font-medium cursor-default"
                   >
                     {displayLabels[idx]}
                     <title>{rawLabels[idx]}</title>
@@ -693,7 +684,8 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
                     x={xCenter}
                     y={yLabelBase}
                     textAnchor="middle"
-                    className="fill-slate-600 dark:fill-slate-400 text-[10px] font-medium cursor-default"
+                    fill="var(--color-muted)"
+                    className="text-[11px] font-medium cursor-default"
                   >
                     {displayLabels[idx]}
                     <title>{rawLabels[idx]}</title>
@@ -703,7 +695,6 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
             );
           })}
 
-          {/* Invisible interactive hit columns for smooth hover/tap */}
           {rows.map((_, idx) => (
             <rect
               key={`hit-${idx}`}
@@ -731,26 +722,22 @@ export const ChartSpecView: React.FC<ChartSpecViewProps> = ({
         </svg>
       </div>
 
-      {/* Sources & Period Footer */}
       {(sourcesText || periodText || totalRows > MAX_GROUPS) && (
-        <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+        <div className="pt-1.5 border-t border-rule flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
             {sourcesText && (
               <span>
-                Nguồn: <strong className="font-semibold text-slate-600 dark:text-slate-300">{sourcesText}</strong>
+                Nguồn: <strong className="font-semibold text-ink-2">{sourcesText}</strong>
               </span>
-            )}
-            {sourcesText && periodText && (
-              <span className="hidden sm:inline" aria-hidden="true">•</span>
             )}
             {periodText && (
               <span>
-                Kỳ: <strong className="font-semibold text-slate-600 dark:text-slate-300">{periodText}</strong>
+                Kỳ: <strong className="font-semibold text-ink-2">{periodText}</strong>
               </span>
             )}
           </div>
           {totalRows > MAX_GROUPS && (
-            <span className="text-amber-600 dark:text-amber-400">
+            <span className="text-warn">
               Hiển thị {MAX_GROUPS}/{totalRows} nhóm đầu
             </span>
           )}

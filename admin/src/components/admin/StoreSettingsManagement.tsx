@@ -2,15 +2,10 @@ import React, { useState, useEffect } from 'react';
 import {
   Settings,
   Store,
-  Phone,
-  Truck,
   MapPin,
   Save,
   CheckCircle2,
-  Bell,
-  DollarSign,
-  ShieldCheck,
-  RefreshCw
+  Bell
 } from 'lucide-react';
 import { fetchAdminSettings, updateAdminSettings } from '../../services/api';
 
@@ -42,134 +37,130 @@ export const StoreSettingsManagement: React.FC = () => {
   };
 
   if (loading || !settings) {
-    return <div className="p-12 text-center text-xs text-slate-400">Đang tải cấu hình hệ thống...</div>;
+    return <div className="p-12 text-center text-xs text-muted">Đang tải cấu hình hệ thống…</div>;
   }
 
   return (
-    <div className="space-y-6 select-none">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rule">
         <div>
-          <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight flex items-center space-x-2">
-            <Settings className="w-5 h-5 text-emerald-600" />
-            <span>Cấu Hình Cửa Hàng & Mạng Lưới Showroom</span>
+          <h2 className="text-xl font-bold text-ink tracking-tight flex items-center gap-2">
+            <Settings className="w-5 h-5 text-accent" />
+            <span>Cài đặt cửa hàng</span>
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Cập nhật Hotline, biểu ngữ thông báo chạy chữ Marquee, địa chỉ các Showroom và chính sách vận chuyển
+          <p className="text-xs text-muted mt-0.5">
+            Cập nhật thông tin thương hiệu, hotline, thông báo đầu trang và danh sách chi nhánh
           </p>
         </div>
 
         {savedSuccess && (
-          <div className="px-3.5 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold flex items-center space-x-1.5 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>Đã lưu cấu hình thành công!</span>
+          <div className="px-3.5 py-1.5 bg-ok-bg text-ok border border-ok-rule rounded-input text-xs font-medium inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Đã lưu cấu hình</span>
           </div>
         )}
       </div>
 
-      <form onSubmit={handleSave} className="space-y-6">
-        {/* Brand & Hotline Settings Card */}
-        <div className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-4">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-2">
-            <Store className="w-4 h-4 text-emerald-600" />
-            <span>Thông Tin Thương Hiệu & Tổng Đài Hỗ Trợ</span>
+      <form onSubmit={handleSave} className="space-y-5">
+        <div className="bg-surface border border-rule rounded-card p-5 space-y-4">
+          <h3 className="text-xs font-semibold text-ink-2 flex items-center gap-2">
+            <Store className="w-4 h-4 text-accent" />
+            <span>Thông tin thương hiệu &amp; tổng đài</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Tên Chuỗi Cửa Hàng</label>
+              <label className="block font-semibold text-ink-2 mb-1">Tên chuỗi cửa hàng</label>
               <input
                 type="text"
                 value={settings.storeName}
                 onChange={e => setSettings({ ...settings, storeName: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-bold"
+                className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink font-semibold"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Khẩu Hiệu / Slogan Định Vị</label>
+              <label className="block font-semibold text-ink-2 mb-1">Khẩu hiệu</label>
               <input
                 type="text"
                 value={settings.slogan}
                 onChange={e => setSettings({ ...settings, slogan: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Hotline Bán Hàng & Tư Vấn Build PC</label>
+              <label className="block font-semibold text-ink-2 mb-1">Hotline bán hàng &amp; tư vấn PC</label>
               <input
                 type="text"
                 value={settings.hotlineSales}
                 onChange={e => setSettings({ ...settings, hotlineSales: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink num"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Hotline Bảo Hành & Khiếu Nại</label>
+              <label className="block font-semibold text-ink-2 mb-1">Hotline bảo hành &amp; khiếu nại</label>
               <input
                 type="text"
                 value={settings.hotlineWarranty}
                 onChange={e => setSettings({ ...settings, hotlineWarranty: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink num"
               />
             </div>
           </div>
         </div>
 
-        {/* Marquee & Shipping Card */}
-        <div className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-4">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-2">
-            <Bell className="w-4 h-4 text-amber-500" />
-            <span>Thông Báo Đầu Trang & Chính Sách Miễn Phí Vận Chuyển</span>
+        <div className="bg-surface border border-rule rounded-card p-5 space-y-4">
+          <h3 className="text-xs font-semibold text-ink-2 flex items-center gap-2">
+            <Bell className="w-4 h-4 text-accent" />
+            <span>Thông báo đầu trang &amp; chính sách vận chuyển</span>
           </h3>
 
           <div className="space-y-3 text-xs">
             <div>
-              <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Nội Dung Thông Báo Marquee (Chạy trên thanh Header)</label>
+              <label className="block font-semibold text-ink-2 mb-1">Nội dung thông báo đầu trang</label>
               <input
                 type="text"
                 value={settings.marqueeText}
                 onChange={e => setSettings({ ...settings, marqueeText: e.target.value })}
-                className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100"
+                className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Hạn Mức Miễn Phí Vận Chuyển (VNĐ)</label>
+                <label className="block font-semibold text-ink-2 mb-1">Hạn mức miễn phí vận chuyển (VND)</label>
                 <input
                   type="number"
                   value={settings.freeShippingThreshold}
                   onChange={e => setSettings({ ...settings, freeShippingThreshold: Number(e.target.value) })}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                  className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink num"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Thuế VAT Tự Động (%)</label>
+                <label className="block font-semibold text-ink-2 mb-1">Thuế VAT mặc định (%)</label>
                 <input
                   type="number"
                   value={settings.vatPercent}
                   onChange={e => setSettings({ ...settings, vatPercent: Number(e.target.value) })}
-                  className="w-full px-3 py-2 bg-gray-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-emerald-500 text-slate-900 dark:text-slate-100 font-mono"
+                  className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border focus:border-accent rounded-input text-ink num"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Showrooms Addresses Card */}
-        <div className="bg-white dark:bg-[#151c2c] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xs space-y-4">
-          <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center space-x-2">
-            <MapPin className="w-4 h-4 text-blue-600" />
-            <span>Địa Chỉ & Hotline Các Chi Nhánh Showroom</span>
+        <div className="bg-surface border border-rule rounded-card p-5 space-y-4">
+          <h3 className="text-xs font-semibold text-ink-2 flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-accent" />
+            <span>Địa chỉ &amp; số điện thoại chi nhánh</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             {settings.showrooms?.map((sr: any, idx: number) => (
-              <div key={idx} className="p-3 bg-gray-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-2">
+              <div key={idx} className="p-3 bg-paper rounded-input border border-rule space-y-2">
                 <input
                   type="text"
                   value={sr.name}
@@ -178,7 +169,7 @@ export const StoreSettingsManagement: React.FC = () => {
                     next[idx].name = e.target.value;
                     setSettings({ ...settings, showrooms: next });
                   }}
-                  className="w-full font-bold text-slate-900 dark:text-slate-100 bg-transparent outline-none border-b border-dashed border-slate-300 dark:border-slate-600 pb-1"
+                  className="w-full font-semibold text-ink bg-surface px-2.5 py-1.5 rounded border border-field-border focus:border-accent"
                 />
                 <input
                   type="text"
@@ -188,7 +179,7 @@ export const StoreSettingsManagement: React.FC = () => {
                     next[idx].address = e.target.value;
                     setSettings({ ...settings, showrooms: next });
                   }}
-                  className="w-full text-slate-600 dark:text-slate-300 bg-transparent outline-none text-[11px]"
+                  className="w-full text-ink-2 bg-surface px-2.5 py-1.5 rounded border border-field-border focus:border-accent text-xs"
                 />
                 <input
                   type="text"
@@ -198,21 +189,20 @@ export const StoreSettingsManagement: React.FC = () => {
                     next[idx].phone = e.target.value;
                     setSettings({ ...settings, showrooms: next });
                   }}
-                  className="w-full text-emerald-600 dark:text-emerald-400 font-mono font-bold bg-transparent outline-none text-[11px]"
+                  className="w-full text-accent font-medium bg-surface px-2.5 py-1.5 rounded border border-field-border focus:border-accent text-xs num"
                 />
               </div>
             ))}
           </div>
         </div>
 
-        {/* Save Button */}
         <div className="flex justify-end">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-[#059669] hover:bg-[#047857] text-white rounded-xl text-xs font-bold flex items-center space-x-1.5 shadow-sm transition active:scale-95 cursor-pointer"
+            className="min-h-[38px] px-5 py-2 bg-accent hover:bg-accent-hover text-accent-ink rounded-input text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Save className="w-4 h-4" />
-            <span>Lưu Toàn Bộ Cấu Hình</span>
+            <span>Lưu cấu hình</span>
           </button>
         </div>
       </form>
