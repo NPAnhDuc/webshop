@@ -366,29 +366,30 @@ def fig_lora():
 # ---------- Chapter 3 ----------
 
 def fig_system():
-    w, h = 15, 7.6
+    w, h = 15.5, 7.6
     fig, ax = canvas(w, h)
-    title(ax, w, h, "Kiến trúc tổng thể hệ thống TechStore")
-    u1 = box(ax, 0.2, 5.3, 2.0, 0.9, "Khách mua\n(trình duyệt)", "ext", 9.5)
-    u2 = box(ax, 0.2, 3.7, 2.0, 0.9, "Quản trị viên\n(trình duyệt)", "ext", 9.5)
-    fe = box(ax, 2.9, 5.3, 2.3, 0.9, "Web bán hàng\nReact (frontend)", "proc", 9.2)
-    ad = box(ax, 2.9, 3.7, 2.3, 0.9, "Trang quản trị\nReact (admin)", "proc", 9.2)
-    be = box(ax, 6.0, 4.3, 2.4, 1.4, "Backend\nNode.js + Express\n(Render)", "proc", 9.2, True)
-    fb = box(ax, 6.0, 2.4, 2.4, 1.1, "Bộ luật dự phòng\n(khi AI không\ntrả lời kịp)", "warn", 8.6)
+    title(ax, w, h, "Kiến trúc chatbot TechStore trong bản demo")
+    u1 = box(ax, 0.2, 5.1, 1.8, 0.9, "Khách mua\ntrình duyệt", "ext", 9.2)
+    u2 = box(ax, 0.2, 3.5, 1.8, 0.9, "Quản trị viên\ntrình duyệt", "ext", 9.2)
+    fe = box(ax, 2.4, 5.1, 2.2, 0.9, "Web bán hàng\nReact", "proc", 9.2)
+    ad = box(ax, 2.4, 3.5, 2.2, 0.9, "Trang quản trị\nReact", "proc", 9.2)
+    be = box(ax, 5.1, 4.1, 2.2, 1.3, "Backend\nNode.js + Express\nRender", "proc", 9.0, True)
+    fb = box(ax, 5.1, 2.2, 2.2, 0.9, "Phản hồi dự phòng\nnếu AI lỗi", "warn", 8.6)
+    tun = box(ax, 7.9, 4.0, 2.0, 1.4, "Cloudflare\nQuick Tunnel\n(đường hầm tạm)", "warn", 8.5, True)
+    ai = box(ax, 10.4, 4.0, 2.2, 1.5, "Máy chạy demo\nFastAPI · cổng 8000\nAPI khách / admin", "model", 8.8, True)
+    ol = box(ax, 13.1, 5.4, 2.1, 1.0, "Ollama\nQwen3 4B Q4_K_M", "model", 8.4)
+    em = box(ax, 13.1, 4.2, 2.1, 0.9, "Embedding tiếng Việt", "model", 8.4)
+    db = box(ax, 13.1, 3.0, 2.1, 0.9, "SQLite + dữ liệu\nsản phẩm / giao dịch", "data", 8.2)
+    dc = box(ax, 13.1, 1.8, 2.1, 0.9, "Kho tài liệu\n286 mục khi kiểm tra", "data", 8.2)
     arrow(ax, right(u1), left(fe)); arrow(ax, right(u2), left(ad))
-    arrow(ax, right(fe), (6.0, 5.2)); arrow(ax, right(ad), (6.0, 4.7))
-    arrow(ax, bottom(be), top(fb), label="lỗi / quá 90 giây", size=8)
-    ai = box(ax, 9.3, 3.7, 2.4, 2.6, "Dịch vụ AI\nFastAPI\n\n/api/chat/customer\n/api/chat/admin", "model", 9.2, True)
-    arrow(ax, right(be), (9.3, 5.0), label="AI_SERVICE_URL", size=8)
-    ol = box(ax, 12.5, 5.6, 2.3, 1.15, "Ollama: Qwen3 4B\nrouter: bản gốc\nchọn bằng chứng: LoRA", "model", 8.0)
-    em = box(ax, 12.5, 4.3, 2.3, 1.0, "Dịch vụ vector\nvietnamese-\nembedding", "model", 8.8)
-    db = box(ax, 12.5, 2.9, 2.3, 1.0, "shop.sqlite\n(dữ liệu shop)", "data", 9)
-    dc = box(ax, 12.5, 1.5, 2.3, 1.0, "286 tài liệu\n(manifest.json)", "data", 9)
+    arrow(ax, right(fe), (5.1, 5.0)); arrow(ax, right(ad), (5.1, 4.6))
+    arrow(ax, right(be), left(tun), label="AI_SERVICE_URL", size=7.5)
+    arrow(ax, right(tun), left(ai), label="HTTPS", size=7.5)
+    arrow(ax, bottom(be), top(fb), label="fallback", size=7.5)
     for b in (ol, em, db, dc):
-        arrow(ax, (11.7, 5.0), left(b), lw=1.0)
-    ax.text(7.5, 0.5, "Web chạy trên Render; dịch vụ AI chạy riêng (máy cá nhân hoặc cloud GPU), web gọi qua biến AI_SERVICE_URL.", ha="center", fontsize=8.8, color="#555555")
+        arrow(ax, right(ai), left(b), lw=1.0)
+    ax.text(7.7, 0.55, "Demo từ web đã deploy phụ thuộc máy cá nhân, Ollama, FastAPI và tunnel còn hoạt động; tắt một thành phần thì đường AI có thể ngắt.", ha="center", fontsize=8.5, color="#555555")
     save(fig, "h3_1_kien_truc_he_thong.png")
-
 
 def fig_sources():
     w, h = 15, 8.0
