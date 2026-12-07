@@ -330,6 +330,17 @@ def answer(question,role,profile,db,today,model=None):
             result['rag'].update(method='deterministic catalog filter')
             result['catalog_question']=question
             return result
+        # Two named products compared: both rows and the computed differences come from the DB.
+        from .product_compare import compare
+        compared=compare(question,db)
+        if compared:
+            from .customer_context import remember
+            remember(p,compared['rows'],question,recommendations=True)
+            base.update(intent='products',rows=compared['rows'],sources=[catalog_source(compared['answer'])])
+            base['trace'].append('catalog: two-product comparison via SQL')
+            result=finish(compared['answer'],'full','answer')
+            result['rag'].update(method='deterministic catalog comparison')
+            return result
     # A named product's price and stock are one row in `products`; the router used to refuse them.
     from .product_lookup import lookup
     found=lookup(question,role,db,p.get('rag_product_subject',''))
@@ -337,7 +348,7 @@ def answer(question,role,profile,db,today,model=None):
         if role=='customer':
             from .customer_context import remember
             remember(p,found['rows'],question)
-        p['rag_product_subject']=found['name']
+        if found['name']:p['rag_product_subject']=found['name']
         base.update(intent='products',rows=found['rows'],sources=[catalog_source(found['answer'])])
         base['trace'].append('catalog: price and stock via SQL')
         result=finish(found['answer'],'full','live_product')

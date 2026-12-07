@@ -62,6 +62,7 @@ $internalKey = -join ($bytes | ForEach-Object { $_.ToString('x2') })
 $apiArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $root 'start-api.ps1'), '-Port', "$Port")
 if (-not $Dense) { $apiArgs += '-Sparse' }
 $env:AI_INTERNAL_KEY = $internalKey
+$env:SHOP_WEB_STOCK = '1'  # customers' stock answers follow the storefront inventory they see
 try {
     Start-Process -FilePath 'powershell.exe' -ArgumentList $apiArgs -WindowStyle Hidden `
         -RedirectStandardOutput (Join-Path $logs 'api.out.log') -RedirectStandardError (Join-Path $logs 'api.err.log') | Out-Null

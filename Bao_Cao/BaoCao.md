@@ -1924,8 +1924,14 @@ Ba lần chạy trước đó lộ ra vấn đề mà benchmark trên máy khôn
 Các lỗi trên đã sửa và có test. Còn lại:
 
 - câu "Có hoàn tiền không nếu máy lỗi?" vẫn mở đầu bằng "Không." dù tài liệu nói được hoàn tiền khi trả hàng trong 7 ngày: model đánh dấu sai câu này là câu phủ định;
-- hỏi "còn hàng không" thì chatbot nói chưa có dữ liệu tồn kho thời gian thực. Đây là chủ ý, vì tồn kho của web demo và của cơ sở dữ liệu mô phỏng là hai nguồn khác nhau;
-- câu so sánh hai máy chỉ nêu vài thông số của một máy.
+
+Sau lần đo này (7/12/2026), chatbot khách có thêm ba khả năng, đều chỉ dùng dữ liệu có sẵn, không để model sinh số:
+
+- **so sánh hai máy:** thông số của hai sản phẩm đặt cạnh nhau, kèm các khác biệt tính sẵn (chênh giá, chênh cân nặng, card đồ họa rời, độ phân giải);
+- **còn hàng không:** trả lời theo tồn kho mà khách đang thấy trên web (đọc qua API của web), không theo kho mô phỏng; nhận được cả tên rút gọn như "MacBook Air 2020";
+- **tra cứu đơn:** khách gửi mã đơn và số điện thoại đã đặt hàng, chatbot gọi chính API tra cứu đơn của web và trả trạng thái, ngày đặt, sản phẩm, tổng tiền. Câu trả lời không bao giờ có tên, số điện thoại hay địa chỉ, và số điện thoại không được lưu vào phiên chat.
+
+Chạy lại bộ 20 câu trên bản deploy sau thay đổi: 20/20 câu do AI trả lời, giá trên thẻ khớp cơ sở dữ liệu 10/10, độ trễ p50 0,45 giây.
 
 Phía admin trên bản deploy cần đăng nhập owner có mã 2FA nên chưa đo; script `AI/run-deployed-benchmark.ps1` để chủ dự án tự chạy với token của mình.
 

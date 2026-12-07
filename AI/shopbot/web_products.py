@@ -17,6 +17,39 @@ def _load(sku, timeout):
         return json.load(response).get('data')
 
 
+_stock_cache = {}
+
+
+def _load_stock(sku, timeout):
+    with urlopen(CATALOG + '/api/products/' + quote(sku, safe='') + '/stock', timeout=timeout) as response:
+        return {'stockStatus': json.load(response).get('data')}
+
+
+def web_stock(sku, *, load=None, timeout=1.5, clock=time.monotonic):
+    """What the storefront shows for one product: ('in_stock'|'low_stock'|'out_of_stock', available qty), else None.
+
+    Customers see the web shop's inventory, not the simulated warehouse in shop.sqlite, so stock
+    answers for customers come from here. None when the storefront cannot be reached in time."""
+    with _lock:
+        cached = _stock_cache.get(sku)
+    if load is None and cached and clock() - cached[0] < 60:
+        return cached[1]
+    try:
+        product = (load or _load_stock)(sku, timeout)
+        stock = product.get('stockStatus') if isinstance(product, dict) else None
+        status, qty = stock.get('status'), stock.get('availableQty')
+    except Exception:
+        return None
+    if status not in ('in_stock', 'low_stock', 'out_of_stock') or not isinstance(qty, (int, float)):
+        return None
+    if load is None:
+        with _lock:
+            if len(_stock_cache) >= 256:
+                _stock_cache.clear()
+            _stock_cache[sku] = (clock(), (status, int(qty)))
+    return status, int(qty)
+
+
 def web_product_cards(summaries, *, load=None, clock=time.monotonic):
     """Bound enrichment to 2.5 seconds; omit unresolved cards, preserve answer text.
 

@@ -252,6 +252,14 @@ def chat_customer(req: CustomerChatRequest, x_internal_key: Optional[str] = Head
             profile['_blocked_customer_action'] = operation
             sessions.put(key, profile)
         return dict(success=True, replyText=refusal(operation), suggestedPills=[], products=[], action='ai_guarded')
+    # Order status by code + phone through the storefront's own lookup API; no model call.
+    from shopbot.order_lookup import handle as order_status
+    from shopbot.web_products import CATALOG
+    order_reply = order_status(req.message, profile, base=CATALOG)
+    if order_reply:
+        if key:
+            sessions.put(key, profile)
+        return dict(success=True, replyText=order_reply, suggestedPills=[], products=[], action='ai_order_lookup')
     if key:
         sessions.put(key, profile)
     eng = get_engine()
