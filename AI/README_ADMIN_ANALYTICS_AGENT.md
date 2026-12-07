@@ -40,6 +40,14 @@ The graph has explicit `router`, `executor`, and `summarizer` nodes with a
 thread-scoped `MemorySaver`. Future planner, strategy-document retrieval, and
 approval nodes can be added between routing, tool execution, and summarizing.
 
+The model sees the current turn in full but only the last two earlier turns, each
+as its question and final answer (cut at 600 characters). Earlier tool calls and
+results stay in the thread state, not in the prompt: with them, three questions
+in one session overflowed the 8192-token window and the router returned empty
+JSON. Follow-ups and period inheritance read `previous_calls`, not the prompt. If
+the router's reply cannot be parsed, it is asked once more with the question
+alone, then defaults to `analysis`; the keyword rules still correct the group.
+
 ## Existing tool contract notes
 
 - `clean_data(strategy="preview")` reports candidates only. It does not import,

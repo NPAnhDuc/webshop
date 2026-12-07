@@ -206,6 +206,81 @@ def test_follow_up_reuses_the_previous_tool_and_changes_only_the_period(monkeypa
     assert other['executed_calls'] == [] and 'chưa có câu hỏi trước' in other['answer']
 
 
+def test_a_long_session_sends_earlier_turns_as_question_and_answer_only(monkeypatch, tmp_path):
+    """Task 102: earlier tool results filled the 8192-token window after three questions."""
+    import langchain_ollama
+    from langchain_core.messages import HumanMessage, ToolMessage
+    from shopbot.analytics_agent import MAX_EARLIER_TURNS, build_analytics_graph, invoke_analytics
+    seen = []
+
+    class RecordingChat(FakeChat):
+        def bind_tools(self, tools):
+            bound = super().bind_tools(tools)
+            class Recording:
+                def invoke(self, messages):
+                    seen.append(messages)
+                    return bound.invoke(messages)
+            return Recording()
+
+    monkeypatch.setattr(langchain_ollama, 'ChatOllama', RecordingChat)
+    FakeChat.tool_requests = 0
+    graph = build_analytics_graph(DB, tmp_path)
+    for month in range(3, 9):
+        result = invoke_analytics(graph, f'Doanh thu theo danh mục tháng {month}/2026', thread_id='t-long')
+        assert result['executed_calls'], month
+    first_pass = [m for m in seen if not any(isinstance(x, ToolMessage) for x in m)][-1]
+    questions = [m.content for m in first_pass if isinstance(m, HumanMessage)]
+    assert questions == [f'Doanh thu theo danh mục tháng {m}/2026' for m in range(8 - MAX_EARLIER_TURNS, 9)]
+    assert not any(isinstance(m, ToolMessage) or getattr(m, 'tool_calls', None) for m in first_pass)
+    # Each earlier turn keeps the summarizer's answer, not the executor's own text ('xong').
+    answers = [m.content for m in first_pass if isinstance(m, AIMessage)]
+    assert answers == ['Phát hiện: tóm tắt.'] * MAX_EARLIER_TURNS
+
+
+def test_earlier_answers_are_cut_and_a_turn_without_answer_keeps_its_question():
+    from langchain_core.messages import HumanMessage
+    from shopbot.analytics_agent import EARLIER_ANSWER_CHARS, _recent_turns
+    history = [HumanMessage(content='q1'), AIMessage(content='x' * 2000),
+               HumanMessage(content='q2'), AIMessage(content='', tool_calls=[{'name': 'kpi_summary', 'args': {}, 'id': 'c'}]),
+               HumanMessage(content='q3')]
+    kept = _recent_turns(history)
+    assert [m.content[:2] for m in kept] == ['q1', 'xx', 'q2', 'q3']
+    assert len(kept[1].content) == EARLIER_ANSWER_CHARS + len('… [đã rút gọn]')
+
+
+def test_a_broken_router_reply_is_asked_again_with_the_question_alone(monkeypatch, tmp_path):
+    import langchain_ollama
+    from langchain_core.exceptions import OutputParserException
+    from langchain_core.messages import HumanMessage
+    from shopbot.analytics_agent import build_analytics_graph, invoke_analytics
+    asked = []
+
+    class EmptyRouterChat(FakeChat):
+        fail_every_time = True
+
+        def with_structured_output(self, schema):
+            class Router:
+                def invoke(self, messages):
+                    asked.append([m.content for m in messages if isinstance(m, HumanMessage)])
+                    if EmptyRouterChat.fail_every_time or len(asked) % 2:
+                        raise OutputParserException('Invalid json output: ')
+                    return schema(group='inventory')
+            return Router()
+
+    monkeypatch.setattr(langchain_ollama, 'ChatOllama', EmptyRouterChat)
+    graph = build_analytics_graph(DB, tmp_path)
+    invoke_analytics(graph, 'Doanh thu theo danh mục tháng 9/2026', thread_id='t-empty')
+    # Both attempts fail: no exception, the default group, then the keyword rules pick 'data'.
+    second = invoke_analytics(graph, 'Lãi gộp theo danh mục tháng 8/2026', thread_id='t-empty')
+    assert second['group'] == 'data' and second['executed_calls'][0]['tool'] == 'query_sales'
+    assert asked[-1] == ['Lãi gộp theo danh mục tháng 8/2026'] and len(asked[-2]) == 2
+    # The retry alone succeeds: its group is used.
+    EmptyRouterChat.fail_every_time = False
+    asked.clear()
+    third = invoke_analytics(graph, 'Hàng nào bán chậm quý III/2026?', thread_id='t-empty')
+    assert third['group'] == 'inventory' and asked[-1] == ['Hàng nào bán chậm quý III/2026?']
+
+
 def test_explicit_day_ranges_include_the_last_day():
     from shopbot.analytics_agent import _period_from_question
     assert _period_from_question('Tính doanh thu từ 25/09 đến 10/10/2025') == {'start': '2025-09-25', 'end': '2025-10-11'}

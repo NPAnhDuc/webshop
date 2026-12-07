@@ -14,6 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal, TypedDict
 
+from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langchain_core.messages.utils import trim_messages
@@ -30,6 +31,8 @@ MAX_STEPS = 4
 MAX_ERRORS = 2
 MAX_TOOL_RESULT_CHARS = 2000
 MAX_MESSAGES = 16
+MAX_EARLIER_TURNS = 2  # earlier questions the model still sees, each with its answer only
+EARLIER_ANSWER_CHARS = 600
 GROUPS = ('data', 'analysis', 'inventory', 'chart', 'mining')
 # Phrases that only make sense as basket analysis or customer segmentation.
 BASKET_TERMS = ('mua kèm', 'mua cùng', 'mua chung', 'thường mua', 'đi kèm', 'combo', 'giỏ hàng',
@@ -77,9 +80,34 @@ def _compact(value):
 
 def _trim(messages):
     # Counting messages (rather than tokens) enforces the requested hard cap.
-    return trim_messages(messages, max_tokens=MAX_MESSAGES,
+    return trim_messages(_recent_turns(messages), max_tokens=MAX_MESSAGES,
                          token_counter=lambda items: len(items), strategy='last',
                          start_on='human', include_system=True)
+
+
+def _recent_turns(messages):
+    """The current turn in full; each of the last MAX_EARLIER_TURNS turns as its question and final answer only.
+
+    Earlier tool calls and their results (up to MAX_TOOL_RESULT_CHARS each) pushed a session of three
+    questions past the model's 8192-token window. Ollama then cut the instructions at the start of the
+    prompt and the model returned an empty reply: no tool call, or invalid JSON from the router."""
+    last = max((i for i, m in enumerate(messages) if isinstance(m, HumanMessage)), default=None)
+    if last is None:
+        return list(messages)
+    turns = []
+    for message in messages[:last]:
+        if isinstance(message, HumanMessage):
+            turns.append([message, None])
+        elif turns and isinstance(message, AIMessage) and not message.tool_calls and str(message.content).strip():
+            turns[-1][1] = message  # the last text of a turn is its answer
+    earlier = []
+    for question, answer in turns[-MAX_EARLIER_TURNS:]:
+        earlier.append(question)
+        if answer is not None:
+            text = str(answer.content)
+            earlier.append(AIMessage(content=text if len(text) <= EARLIER_ANSWER_CHARS
+                                     else text[:EARLIER_ANSWER_CHARS] + '… [đã rút gọn]'))
+    return earlier + list(messages[last:])
 
 
 NEGATED = re.compile(r'(?:đừng|không|chớ|cấm)\s+(?:\S+\s+)?$')
@@ -998,8 +1026,15 @@ def build_analytics_graph(database, output_directory, *, model_name='qwen3:4b', 
             window=period or ({'start':coverage[0],'end':date.fromordinal(date.fromisoformat(coverage[1]).toordinal()+1).isoformat()} if coverage else {})
             if window:
                 return dict(fresh,group='analysis',forced_call={'name':'kpi_summary','args':window})
-        response=router.invoke([SystemMessage(content=route_instructions),*recent])
-        group=response.group
+        # An empty or broken reply: ask once more with this question alone, then default to the
+        # general KPI/ranking tools; the keyword rules below still correct the group.
+        group='analysis'
+        for context in (recent,[HumanMessage(content=question)]):
+            try:
+                group=router.invoke([SystemMessage(content=route_instructions),*context]).group
+                break
+            except OutputParserException:
+                continue
         if 'tồn kho' in text or 'inventory' in text:
             group='inventory'
         elif 'doanh thu' in text and 'lãi gộp' in text and any(term in text for term in ('theo tháng','từng tháng','báo cáo')):
