@@ -981,41 +981,94 @@ export class Store {
       };
     }
 
-    // Default KPI overview
+    // Default KPI overview (fallback sample summary from web demo orders & inventory)
     const kpis = this.getDashboardKPIs();
+    const vnFmt = new Intl.NumberFormat('vi-VN');
     return {
-      thoughtSummary: 'Tính toán tổng hợp KPI doanh thu, lợi nhuận, đơn hàng và sức khỏe tồn kho từ kho dữ liệu thời gian thực.',
-      insight: `**Tổng quan sức khỏe kinh doanh hiện tại:**\n- **Doanh thu tích lũy:** ${new Intl.NumberFormat('vi-VN').format(kpis.totalRevenue)}₫\n- **Lợi nhuận gộp:** ${new Intl.NumberFormat('vi-VN').format(kpis.grossProfit)}₫ (Biên lợi nhuận: ${kpis.grossMarginPercent}%)\n- **Tổng số đơn hàng:** ${kpis.totalOrders} đơn (AOV: ${new Intl.NumberFormat('vi-VN').format(kpis.aov)}₫)\n- **Giá trị vốn tồn kho:** ${new Intl.NumberFormat('vi-VN').format(kpis.inventoryValue)}₫\n- **Số ngày tồn kho bình quân:** ${kpis.avgInventoryDays} ngày\n- **Số mã hết hàng:** ${kpis.outOfStockCount} mã`,
-      citations: ['Bảng tổng hợp dữ liệu giao dịch bán hàng thời gian thực (mart_orders_summary)']
+      thoughtSummary: 'Tổng hợp nhanh số liệu đơn hàng và tồn kho của web demo từ engine dự phòng (dữ liệu mẫu).',
+      insight: [
+        '**Tổng quan đơn hàng & tồn kho web demo (dữ liệu mẫu):**',
+        `- **Doanh thu đơn không hủy/hoàn:** ${vnFmt.format(kpis.totalRevenue)}₫ (${kpis.totalOrders} đơn)`,
+        `- **Lợi nhuận gộp (ước theo giá vốn):** ${vnFmt.format(kpis.grossProfit)}₫ (Biên lãi gộp: ${kpis.grossMarginPercent}%; Tỷ lệ giá vốn: ${kpis.costRatioPercent}%)`,
+        `- **Giá trị đơn trung bình (AOV):** ${vnFmt.format(kpis.aov)}₫`,
+        `- **Giá trị vốn tồn kho hiện có:** ${vnFmt.format(kpis.inventoryValue)}₫ (${kpis.totalAvailableQty} chiếc khả dụng)`,
+        `- **Trạng thái kho theo mã sản phẩm:** ${kpis.outOfStockCount} hết hàng (= 0), ${kpis.lowStockCount} sắp hết (1–3)`
+      ].join('\n'),
+      citations: ['Dữ liệu đơn hàng và tồn kho của web demo (engine dự phòng, dữ liệu mẫu)']
     };
+  }
+
+  private resolveCategoryLabel(product?: Product): string {
+    if (!product) return 'Không rõ danh mục';
+    const extraLabels: Record<string, string> = {
+      pc: 'PC Gaming',
+      cooler: 'Tản nhiệt'
+    };
+    const cat = this.state.categories.find(
+      c => c.slug === product.categorySlug || c.id === product.categoryId
+    );
+    return cat?.name || extraLabels[product.categorySlug] || product.categorySlug || 'Không rõ danh mục';
   }
 
   // --- DASHBOARD KPIS & CHARTS ---
   public getDashboardKPIs() {
     let totalRevenue = 0;
+    let totalSubtotal = 0;
+    let totalDiscount = 0;
     let totalCost = 0;
-    let completedOrders = 0;
+    let totalUnitsSold = 0;
+    let validOrdersCount = 0;
+    let completedOrdersCount = 0;
+    let inProgressOrdersCount = 0;
+    let cancelledOrReturnedCount = 0;
+    let orderDateStart: string | null = null;
+    let orderDateEnd: string | null = null;
 
     this.state.orders.forEach(o => {
-      if (o.status !== 'cancelled' && o.status !== 'returned') {
-        totalRevenue += o.total;
-        completedOrders++;
-        o.items.forEach(it => {
-          totalCost += it.costPrice * it.qty;
-        });
+      if (o.createdAt) {
+        if (!orderDateStart || o.createdAt < orderDateStart) orderDateStart = o.createdAt;
+        if (!orderDateEnd || o.createdAt > orderDateEnd) orderDateEnd = o.createdAt;
       }
+
+      if (o.status === 'cancelled' || o.status === 'returned') {
+        cancelledOrReturnedCount++;
+        return;
+      }
+
+      if (o.status === 'completed') {
+        completedOrdersCount++;
+      } else {
+        inProgressOrdersCount++;
+      }
+
+      validOrdersCount++;
+      totalRevenue += o.total;
+      totalSubtotal += o.subtotal;
+      totalDiscount += o.discount || 0;
+      o.items.forEach(it => {
+        totalCost += it.costPrice * it.qty;
+        totalUnitsSold += it.qty;
+      });
     });
 
     const grossProfit = totalRevenue - totalCost;
-    const grossMarginPercent = totalRevenue > 0 ? ((grossProfit / totalRevenue) * 100).toFixed(1) : '0';
-    const aov = completedOrders > 0 ? Math.round(totalRevenue / completedOrders) : 0;
+    const costRatioPercent = totalRevenue > 0 ? ((totalCost / totalRevenue) * 100).toFixed(1) : '0.0';
+    const grossMarginPercent = totalRevenue > 0 ? ((grossProfit / totalRevenue) * 100).toFixed(1) : '0.0';
+    const aov = validOrdersCount > 0 ? Math.round(totalRevenue / validOrdersCount) : 0;
 
-    // Inventory stats
+    // Inventory stats directly from products + inventory state (getProductStockStatus: 0 = out_of_stock, 1..3 = low_stock, >=4 = in_stock)
     let inventoryValue = 0;
+    let totalAvailableQty = 0;
     let outOfStockCount = 0;
+    let lowStockCount = 0;
+    let inStockCount = 0;
     this.state.products.forEach(p => {
       const stock = this.getProductStockStatus(p.id);
+      totalAvailableQty += stock.availableQty;
       if (stock.status === 'out_of_stock') outOfStockCount++;
+      else if (stock.status === 'low_stock') lowStockCount++;
+      else inStockCount++;
+
       p.variants.forEach(v => {
         const inv = this.state.inventory[v.id];
         if (inv) {
@@ -1024,54 +1077,28 @@ export class Store {
       });
     });
 
-    // P&L Contribution Margin Waterfall (Theo chuẩn Module 1.1)
-    const netRevenue = totalRevenue;
-    const gmv = Math.round(totalRevenue * 1.055); // 5.5% cancelled/returned
-    const returnLossValue = Math.round(totalRevenue * 0.055);
-    const platformAndPaymentFees = Math.round(totalRevenue * 0.038); // 3.8% gateway + marketplace
-    const packagingCost = completedOrders * 22000; // 22,000đ per order
+    // Top 5 selling products from valid demo orders with real product category & real stock status
+    const productMap = new Map(this.state.products.map(p => [p.id, p]));
+    const productSalesMap: Record<
+      string,
+      { productId: string; name: string; category: string; qty: number; revenue: number; availableQty: number; stockStatus: StockStatus }
+    > = {};
 
-    // CM1: Gross Contribution Margin
-    const cm1 = grossProfit - platformAndPaymentFees - packagingCost;
-    const cm1Percent = netRevenue > 0 ? ((cm1 / netRevenue) * 100).toFixed(1) : '0';
-
-    // CM2: Marketing Margin
-    const marketingSpend = Math.round(netRevenue * 0.058); // 5.8% Performance Ads
-    const cm2 = cm1 - marketingSpend;
-    const cm2Percent = netRevenue > 0 ? ((cm2 / netRevenue) * 100).toFixed(1) : '0';
-
-    // CM3: Direct Operating Margin
-    const operatingSpend = Math.round(netRevenue * 0.022); // 2.2% Warehouse & CS
-    const cm3 = cm2 - operatingSpend;
-    const cm3Percent = netRevenue > 0 ? ((cm3 / netRevenue) * 100).toFixed(1) : '0';
-
-    const codReturnRate = '4.2%';
-    const repeatCustomerRate = '28.6%';
-    const roas = '6.8x';
-
-    // Channel breakdown
-    const channelBreakdown = [
-      { channel: 'Website Trực Tiếp (TechStore)', orders: Math.round(completedOrders * 0.46), revenue: Math.round(totalRevenue * 0.46), share: 46, returnRate: '1.8%' },
-      { channel: 'Sàn Shopee Mall', orders: Math.round(completedOrders * 0.29), revenue: Math.round(totalRevenue * 0.29), share: 29, returnRate: '4.5%' },
-      { channel: 'TikTok Shop Livestream', orders: Math.round(completedOrders * 0.15), revenue: Math.round(totalRevenue * 0.15), share: 15, returnRate: '11.8%' },
-      { channel: 'Tại Showroom Cửa Hàng', orders: Math.round(completedOrders * 0.10), revenue: Math.round(totalRevenue * 0.10), share: 10, returnRate: '0.1%' }
-    ];
-
-    // Payment breakdown
-    const paymentBreakdown = [
-      { method: 'Chuyển khoản VietQR 24/7', share: 45, amount: Math.round(totalRevenue * 0.45), orders: Math.round(completedOrders * 0.45), risk: 'Thấp' },
-      { method: 'Trả góp 0% (Fundiin/Visa)', share: 25, amount: Math.round(totalRevenue * 0.25), orders: Math.round(completedOrders * 0.25), risk: 'Thấp' },
-      { method: 'Thanh toán COD khi nhận', share: 18, amount: Math.round(totalRevenue * 0.18), orders: Math.round(completedOrders * 0.18), risk: 'Trung bình' },
-      { method: 'Thẻ tín dụng Quốc tế', share: 12, amount: Math.round(totalRevenue * 0.12), orders: Math.round(completedOrders * 0.12), risk: 'Thấp' }
-    ];
-
-    // Top selling products
-    const productSalesMap: Record<string, { name: string; category: string; qty: number; revenue: number }> = {};
     this.state.orders.forEach(o => {
       if (o.status !== 'cancelled' && o.status !== 'returned') {
         o.items.forEach(it => {
           if (!productSalesMap[it.productId]) {
-            productSalesMap[it.productId] = { name: it.productName, category: it.specsSummary || 'Linh kiện', qty: 0, revenue: 0 };
+            const prod = productMap.get(it.productId);
+            const stock = this.getProductStockStatus(it.productId);
+            productSalesMap[it.productId] = {
+              productId: it.productId,
+              name: prod?.name || it.productName,
+              category: this.resolveCategoryLabel(prod),
+              qty: 0,
+              revenue: 0,
+              availableQty: stock.availableQty,
+              stockStatus: stock.status
+            };
           }
           productSalesMap[it.productId].qty += it.qty;
           productSalesMap[it.productId].revenue += it.price * it.qty;
@@ -1084,72 +1111,73 @@ export class Store {
       .slice(0, 5);
 
     return {
+      sourceLabel: 'Đơn hàng và tồn kho của web demo',
       totalRevenue,
-      netRevenue,
-      gmv,
-      returnLossValue,
+      totalSubtotal,
+      totalDiscount,
+      totalCost,
+      costRatioPercent,
       grossProfit,
       grossMarginPercent,
-      cm1,
-      cm1Percent,
-      cm2,
-      cm2Percent,
-      cm3,
-      cm3Percent,
-      marketingSpend,
-      roas,
-      totalOrders: completedOrders,
+      totalOrders: validOrdersCount,
+      allOrdersCount: this.state.orders.length,
+      completedOrdersCount,
+      inProgressOrdersCount,
+      cancelledOrReturnedCount,
+      totalUnitsSold,
       aov,
+      orderDateStart,
+      orderDateEnd,
       inventoryValue,
-      avgInventoryDays: 42,
+      totalProductsCount: this.state.products.length,
+      totalAvailableQty,
+      inStockCount,
+      lowStockCount,
       outOfStockCount,
-      cancelRate: '3.2%',
-      codReturnRate,
-      repeatCustomerRate,
-      channelBreakdown,
-      paymentBreakdown,
+      stockThresholds: { outOfStockMax: 0, lowStockMax: 3 },
       topSellingProducts
     };
   }
 
   public getDashboardCharts(): ChartSpec[] {
+    const productMap = new Map(this.state.products.map(p => [p.id, p]));
+    const categoryTotals = new Map<string, { category: string; revenue: number; units: number }>();
+    let totalItemRevenue = 0;
+
+    this.state.orders.forEach(o => {
+      if (o.status !== 'cancelled' && o.status !== 'returned') {
+        o.items.forEach(it => {
+          const prod = productMap.get(it.productId);
+          const category = this.resolveCategoryLabel(prod);
+          const lineRevenue = it.price * it.qty;
+          totalItemRevenue += lineRevenue;
+          const prev = categoryTotals.get(category) || { category, revenue: 0, units: 0 };
+          prev.revenue += lineRevenue;
+          prev.units += it.qty;
+          categoryTotals.set(category, prev);
+        });
+      }
+    });
+
+    const categoryData = Array.from(categoryTotals.values())
+      .sort((a, b) => b.revenue - a.revenue)
+      .map(row => ({
+        category: row.category,
+        revenue: row.revenue,
+        units: row.units,
+        share: totalItemRevenue > 0 ? Number(((row.revenue / totalItemRevenue) * 100).toFixed(1)) : 0
+      }));
+
     return [
-      {
-        chart_id: 'revenue_trend',
-        type: 'line',
-        title: 'Xu hướng doanh thu 8 tuần gần nhất (Tỷ VND)',
-        x: { field: 'period', label: 'Tuần' },
-        y: { label: 'Tỷ VND', format: 'number' },
-        data: [
-          { period: 'T1', actual: 1.8, target: 2.0 },
-          { period: 'T2', actual: 2.1, target: 2.0 },
-          { period: 'T3', actual: 2.3, target: 2.1 },
-          { period: 'T4', actual: 2.5, target: 2.2 },
-          { period: 'T5', actual: 2.4, target: 2.2 },
-          { period: 'T6', actual: 2.9, target: 2.3 },
-          { period: 'T7', actual: 2.7, target: 2.4 },
-          { period: 'T8', actual: 3.1, target: 2.5 }
-        ],
-        series: [
-          { name: 'Thực tế', field: 'actual', color: '#2563eb' },
-          { name: 'Chỉ tiêu', field: 'target', style: 'dashed', color: '#94a3b8' }
-        ],
-        pinnable: true
-      },
       {
         chart_id: 'category_breakdown',
         type: 'bar',
-        title: 'Cơ cấu doanh thu theo nhóm hàng tháng này (%)',
-        x: { field: 'category', label: 'Nhóm hàng' },
+        title: 'Cơ cấu doanh số hàng bán theo danh mục (đơn web demo)',
+        x: { field: 'category', label: 'Danh mục' },
         y: { label: 'Tỉ trọng (%)', format: 'number' },
-        data: [
-          { category: 'Laptop Văn phòng', share: 38 },
-          { category: 'Laptop Gaming', share: 29 },
-          { category: 'Linh kiện PC', share: 19 },
-          { category: 'Màn hình & Phụ kiện', share: 14 }
-        ],
-        series: [{ name: 'Tỉ trọng', field: 'share', color: '#3b82f6' }],
-        pinnable: true
+        data: categoryData,
+        series: [{ name: 'Tỉ trọng', field: 'share' }],
+        pinnable: false
       }
     ];
   }

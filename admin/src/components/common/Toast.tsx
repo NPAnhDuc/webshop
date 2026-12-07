@@ -11,15 +11,25 @@ export interface ToastMessage {
 interface ToastContainerProps {
   toasts: ToastMessage[];
   onDismiss: (id: string) => void;
+  placement?: 'bottom-right' | 'top-clear';
 }
 
-export const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, onDismiss }) => {
+export const ToastContainer: React.FC<ToastContainerProps> = ({
+  toasts,
+  onDismiss,
+  placement = 'bottom-right'
+}) => {
   if (toasts.length === 0) return null;
+
+  const posClass =
+    placement === 'top-clear'
+      ? 'top-16 left-1/2 -translate-x-1/2 md:top-3 md:left-[calc(50%+7.5rem)]'
+      : 'bottom-4 right-4';
 
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"
+      className={`fixed ${posClass} z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none`}
     >
       {toasts.map(t => (
         <div

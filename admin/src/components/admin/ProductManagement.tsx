@@ -257,10 +257,8 @@ export const ProductManagement: React.FC = () => {
                     </td>
 
                     <td className="py-2.5 px-3">
-                      <span className="inline-block px-2 py-0.5 bg-paper-2 text-ink-2 rounded-input font-medium text-[11px] border border-rule">
-                        {p.categorySlug}
-                      </span>
-                      <p className="text-[11px] text-muted mt-0.5">{p.brandName}</p>
+                      <span className="font-medium text-ink block">{p.categorySlug}</span>
+                      <span className="text-[11px] text-muted">{p.brandName}</span>
                     </td>
 
                     <td className="py-2.5 px-3 text-right num whitespace-nowrap">
@@ -274,26 +272,35 @@ export const ProductManagement: React.FC = () => {
                       )}
                     </td>
 
-                    <td className="py-2.5 px-3 text-right num whitespace-nowrap">
-                      <span className={`inline-block px-2 py-0.5 rounded-input text-[11px] font-medium border ${
-                        (p.availableQty || 0) <= 2
-                          ? 'bg-warn-bg text-warn border-warn-rule'
-                          : 'bg-ok-bg text-ok border-ok-rule'
-                      }`}>
-                        {p.availableQty || 15} chiếc
-                      </span>
-                    </td>
+                    {(() => {
+                      const qty = typeof p.availableQty === 'number' ? p.availableQty : 0;
+                      const stockTone =
+                        qty <= 0
+                          ? 'text-danger font-semibold'
+                          : qty <= 3
+                            ? 'text-warn font-semibold'
+                            : 'text-ink font-medium';
+                      const stockLabel = qty <= 0 ? ' (Hết hàng)' : qty <= 3 ? ' (Sắp hết)' : '';
+                      return (
+                        <td className="py-2.5 px-3 text-right num whitespace-nowrap">
+                          <span className={stockTone}>
+                            {qty} chiếc{stockLabel}
+                          </span>
+                        </td>
+                      );
+                    })()}
 
-                    <td className="py-2.5 px-3">
-                      <div className="flex flex-wrap gap-1">
-                        {p.isHot && (
-                          <span className="px-1.5 py-0.5 bg-paper-2 text-ink-2 border border-rule font-medium text-[11px] rounded">Nổi bật</span>
-                        )}
-                        {p.hasInstallment0 && (
-                          <span className="px-1.5 py-0.5 bg-accent-wash text-accent border border-accent-rule font-medium text-[11px] rounded">Trả góp 0%</span>
-                        )}
-                      </div>
-                    </td>
+                    {(() => {
+                      const notes = [
+                        p.isHot ? 'Nổi bật' : null,
+                        p.hasInstallment0 ? 'Trả góp 0%' : null
+                      ].filter(Boolean);
+                      return (
+                        <td className="py-2.5 px-3 text-xs text-muted whitespace-nowrap">
+                          {notes.length > 0 ? notes.join(', ') : '—'}
+                        </td>
+                      );
+                    })()}
 
                     <td className="py-2.5 px-4 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1">
@@ -545,7 +552,7 @@ export const ProductManagement: React.FC = () => {
                 <label className="block font-semibold text-ink-2 mb-1">Số lượng tồn kho thực tế</label>
                 <input
                   type="number"
-                  value={editingProduct.stockQty !== undefined ? editingProduct.stockQty : (editingProduct.variants?.[0]?.inventory?.qtyOnHand ?? 15)}
+                  value={editingProduct.stockQty !== undefined ? editingProduct.stockQty : (editingProduct.variants?.[0]?.inventory?.qtyOnHand ?? editingProduct.availableQty ?? 0)}
                   onChange={e => setEditingProduct({ ...editingProduct, stockQty: Number(e.target.value) })}
                   className="w-full min-h-[36px] px-3 py-1.5 bg-surface border border-field-border rounded-input focus:border-accent text-ink num"
                 />

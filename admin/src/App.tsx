@@ -83,7 +83,11 @@ const AdminMainApp: React.FC = () => {
         {currentTab === 'chatbot' && <AdminChatbotView />}
         {currentTab === 'settings' && <StoreSettingsManagement />}
       </AdminLayout>
-      <ToastContainer toasts={toasts} onDismiss={removeToast} />
+      <ToastContainer
+        toasts={toasts}
+        onDismiss={removeToast}
+        placement={currentTab === 'chatbot' ? 'top-clear' : 'bottom-right'}
+      />
     </div>
   );
 };
