@@ -14,7 +14,9 @@ from .retrieval import normalize
 ASKS_FOR_PICK = re.compile(r'\b(?:goi y|tu van|nen mua|nen chon|nen lay|chon giup|chon dum|tim giup|tim dum|tim (?:may|con|mau|laptop)'
                            r'|kiem (?:may|con|giup)|recommend|co [a-z0-9 ]{1,30}? nao|co gi|(?:may|con|mau|laptop) nao|mua (?:may|con|laptop|man hinh)'
                            r'|(?:cho (?:toi|minh)|(?:toi |minh )?muon|tim)\s+(?:mot |chiec |con )?(?:laptop|may|chuot|ssd|ram|man hinh|ban phim)'
-                           r'|co (?:laptop|chuot|ssd|ram|man hinh|ban phim)\s+(?:duoi|toi da|khong qua))\b')
+                           r'|co (?:laptop|chuot|ssd|ram|man hinh|ban phim)\s+(?:duoi|toi da|khong qua)'
+                           # "chuột gaming cho PC dưới 1 triệu": a product noun, then an upper budget.
+                           r'|(?:laptop|chuot|ssd|ram|man hinh|ban phim|card do hoa|card man hinh)\b[a-z0-9 ]{0,25}?\b(?:duoi|toi da|khong qua) \d+)\b')
 MONEY = re.compile(r'(?P<bound>khoang|tam|tam khoang|quanh|duoi|nho hon|toi da|khong qua|khong vuot qua|tren|tu|hon)?\s*'
                    r'(?P<number>\d+(?:[.,]\d+)?)\s*(?P<unit>trieu|tr|cu|nghin|ngan|k)(?![a-z])')
 # Category nouns, most specific first; "máy"/"con máy" alone means a laptop in this catalog.

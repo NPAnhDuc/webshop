@@ -235,6 +235,9 @@ def answer(question,role,profile,db,today,model=None):
         base.update(answer=text,rag=dict(answerability=status,claims=[],verified=action!='unavailable'),basic_action=action)
         base['timings']={'total_ms':round((time.monotonic()-start)*1000,1)}
         return base
+    def catalog_source(text):
+        return dict(source='products (SQL)',document_id='sql-products',chunk_id='sql-products',title='Danh mục sản phẩm shop',
+                    version='live',section=1,heading_path='SQL',authority='derived_from_sql',text=text,doc_type='product')
     q=normalize(question)
     # Other people's personal data (a named data field about "khách khác" / a buyer
     # list) and unpublished shop material are permission decisions, not topics the
@@ -259,6 +262,23 @@ def answer(question,role,profile,db,today,model=None):
         question,clarification=prepare(question,p)
         if clarification:return finish(clarification,'clarify','clarify')
         q=normalize(question)
+        # "Lên cấu hình PC dưới 50 triệu": parts, prices and fit checks from the DB. Before the
+        # guard, which treated a PC build as a tool it lacked and sent it to the nearest article.
+        # After the bot asked for a budget, the next message may be just "50 triệu" (one turn only).
+        from .pc_build import suggest
+        built=suggest(question,db,pending=p.pop('pc_build_pending',None))
+        if built:
+            if built['ask']:
+                p['pc_build_pending']=built['use'] or 'any'
+                return finish(built['answer'],'clarify','clarify')
+            if built['rows']:
+                p.pop('customer_choices',None);p.pop('customer_selected',None);p.pop('rag_product_subject',None)
+            # The money check reads the DB prices and the computed total, not the reply itself.
+            base.update(intent='products',rows=built['rows'],sources=[catalog_source(built['evidence'])] if built['evidence'] else [])
+            base['trace'].append('catalog: desktop build from shop parts via SQL, fit checked')
+            result=finish(built['answer'],'full' if built['rows'] else 'none','answer')
+            result['rag'].update(method='deterministic desktop build')
+            return result
     # A sum over shop figures has one right answer, so code computes it. This runs before the
     # guard, which defers calculations; a report the admin asked to read stays a document.
     if role=='admin':
@@ -313,9 +333,6 @@ def answer(question,role,profile,db,today,model=None):
         if decision=='denied':base['intent']='denied'
         base['trace'].append('route guard: '+decision)
         return finish(ACTION_TEXT[decision],decision,decision)
-    def catalog_source(text):
-        return dict(source='products (SQL)',document_id='sql-products',chunk_id='sql-products',title='Danh mục sản phẩm shop',
-                    version='live',section=1,heading_path='SQL',authority='derived_from_sql',text=text,doc_type='product')
     if role=='customer':
         # "Gợi ý máy khoảng 20 triệu …" filters the catalog by price; documents cannot answer
         # it, and the router used to send it to the nearest article. Rows come from the DB.
