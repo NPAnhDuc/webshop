@@ -8,7 +8,7 @@ KHO DỮ LIỆU VÀ KHAI PHÁ DỮ LIỆU
 ĐỀ TÀI:
 TRỢ LÝ HỎI ĐÁP VÀ PHÂN TÍCH DỮ LIỆU BÁN HÀNG TECHSTORE
 TRUY VẤN SQL CÓ KIỂM SOÁT VÀ KHAI PHÁ GIAO DỊCH
-Bản rà soát ngày 25 tháng 11 năm 2026
+Bản cập nhật ngày 7 tháng 12 năm 2026
 
 Giảng viên hướng dẫn:
 Sinh viên thực hiện:
@@ -24,7 +24,7 @@ Năm 2026
 - Lời mở đầu
 - Chương 1. Tổng quan về kho dữ liệu và phương pháp khai phá dữ liệu
 - Chương 2. Các phương pháp khai phá dữ liệu cùng nhánh với đề tài
-- Chương 3. Ứng dụng vào chatbot TechStore
+- Chương 3. Xây dựng ứng dụng chatbot TechStore
 - Kết luận
 - Tài liệu tham khảo
 - Phụ lục
@@ -106,7 +106,7 @@ Vì vậy đề tài chọn hướng **lấy dữ liệu làm gốc**: hệ th�
 
 ## Phạm vi
 
-- Dữ liệu: 67 sản phẩm (48 linh kiện, 19 laptop) lấy thông số từ bộ dữ liệu công khai; dữ liệu bán hàng một năm (10/2025 – 9/2026) là **dữ liệu mô phỏng**, không phải số của cửa hàng thật. Nguồn ghi đầy đủ ở mục 3.2 và Phụ lục A.
+- Dữ liệu: 67 sản phẩm (48 linh kiện, 19 laptop) lấy thông số từ bộ dữ liệu công khai; dữ liệu bán hàng một năm (10/2025 – 9/2026) là **dữ liệu mô phỏng**, không phải số của cửa hàng thật. Nguồn ghi đầy đủ ở mục 3.2.1 và Phụ lục A.
 - Ngôn ngữ: tiếng Việt.
 - Người dùng: khách mua (hỏi sản phẩm, chính sách) và quản trị viên (hỏi số liệu kinh doanh).
 - Không làm: thanh toán, đặt hàng thật qua chat, giá và tồn kho theo thời gian thực.
@@ -114,13 +114,13 @@ Vì vậy đề tài chọn hướng **lấy dữ liệu làm gốc**: hệ th�
 ## Phương pháp thực hiện
 
 - Nghiên cứu tài liệu: sách giáo trình, bài báo gốc của từng thuật toán, tài liệu kỹ thuật (danh sách ở phần Tài liệu tham khảo).
-- Thực nghiệm: cài đặt bằng Python, huấn luyện trên GPU miễn phí của Kaggle, đo bằng hơn 1.500 câu hỏi chia thành nhiều bộ. Chatbot khách hàng chạy với temperature = 0 (luôn chọn từ có xác suất cao nhất; trợ lý admin dùng 0,1, xem mục 3.13) và mỗi bản chạy hai lần để phát hiện các câu còn dao động.
+- Thực nghiệm: cài đặt bằng Python, huấn luyện trên GPU miễn phí của Kaggle, đo bằng hơn 1.500 câu hỏi chia thành nhiều bộ. Chatbot khách hàng chạy với temperature = 0 (luôn chọn từ có xác suất cao nhất; trợ lý admin dùng 0,1, xem mục 3.3.4) và mỗi bản chạy hai lần để phát hiện các câu còn dao động.
 
 ## Bố cục báo cáo
 
 - **Chương 1** trình bày tổng quan về kho dữ liệu và khai phá dữ liệu.
-- **Chương 2** đi sâu vào các thuật toán của nhánh khai phá văn bản, truy xuất thông tin và phân lớp, có ví dụ tính tay.
-- **Chương 3** mô tả cách áp dụng vào chatbot TechStore: nguồn dữ liệu, kho dữ liệu, kiến trúc, luồng xử lý, huấn luyện và kết quả đo.
+- **Chương 2** trình bày các thuật toán cùng nhánh với đề tài, có ví dụ tính tay: nhánh khai phá văn bản – truy xuất thông tin – phân lớp cho chatbot, và nhánh khai phá giao dịch (xu hướng, phân cụm K-Means, luật kết hợp Apriori/FP-Growth) cho trợ lý quản trị.
+- **Chương 3** xây dựng ứng dụng theo bốn phần: các thuật toán sử dụng, cách áp dụng vào bài toán của cửa hàng, thiết kế chương trình và kết quả cài đặt.
 - Cuối báo cáo là kết luận, tài liệu tham khảo và phụ lục.
 
 # CHƯƠNG 1. TỔNG QUAN VỀ KHO DỮ LIỆU VÀ PHƯƠNG PHÁP KHAI PHÁ DỮ LIỆU
@@ -129,11 +129,15 @@ Vì vậy đề tài chọn hướng **lấy dữ liệu làm gốc**: hệ th�
 
 Ba khái niệm này hay bị dùng lẫn, nhưng chúng là ba mức khác nhau:
 
-- **Dữ liệu (data)** là các con số, ký hiệu thô, chưa có ý nghĩa nếu đứng một mình. Ví dụ: một dòng `2026-03-14, SKU-12, 2, 31.980.000`.
-- **Thông tin (information)** là dữ liệu đã được đặt vào ngữ cảnh. Ví dụ: "Ngày 14/3/2026 cửa hàng bán 2 chiếc MSI Modern 15, thu 31.980.000 đồng."
-- **Tri thức (knowledge)** là quy luật rút ra từ nhiều thông tin, dùng để ra quyết định. Ví dụ: "Laptop bán chạy nhất vào quý 4 (mùa mua sắm cuối năm), nên nhập thêm hàng từ tháng 9."
+- **Dữ liệu (data)** là các con số, ký hiệu thô, chưa có ý nghĩa nếu đứng một mình. Ví dụ: một dòng `2026-03-07, 2243d61c…, 1, 14500000` trong bảng đơn hàng của `shop.sqlite`.
+- **Thông tin (information)** là dữ liệu đã được đặt vào ngữ cảnh. Ví dụ: "Ngày 7/3/2026 cửa hàng bán 1 chiếc MSI Modern 15 B12M, thu 14.500.000 đồng."
+- **Tri thức (knowledge)** là quy luật rút ra từ nhiều thông tin, dùng để ra quyết định. Ví dụ: "Doanh thu thấp nhất năm rơi vào tháng 2/2026, dịp Tết (609.442.000 đồng); nên xem lại kế hoạch nhập hàng và khuyến mãi trước Tết." Câu này là một gợi ý rút từ dữ liệu mô phỏng một năm, chưa phải quy luật đã kiểm chứng qua nhiều năm.
 
 Kho dữ liệu lo việc biến **dữ liệu** thành **thông tin** sạch, thống nhất. Khai phá dữ liệu lo việc đi từ **thông tin** đến **tri thức**.
+
+Hình 1.1 xếp ba mức thành một tháp, kèm ví dụ của cửa hàng ở từng mức.
+
+![Hình 1.1. Từ dữ liệu đến thông tin và tri thức, ví dụ trên dữ liệu bán hàng](hinh/h1_6_dikw.png)
 
 ## 1.2. Kho dữ liệu
 
@@ -170,11 +174,15 @@ Cửa hàng đã có CSDL bán hàng, vậy tại sao không phân tích thẳng
 
 Nếu chạy một câu phân tích nặng ngay trên CSDL giao dịch, câu đó có thể khóa bảng và làm chậm việc bán hàng. Ngoài ra dữ liệu giao dịch thường nằm rải rác ở nhiều hệ thống khác nhau, không cái nào có đủ bức tranh. Kho dữ liệu giải quyết cả hai: tách việc phân tích ra chỗ riêng, và gom mọi nguồn về một chỗ.
 
+Hình 1.2 đặt hai loại hệ thống cạnh nhau, nối bằng bước ETL chạy theo lịch.
+
+![Hình 1.2. OLTP ghi từng giao dịch; ETL đưa dữ liệu sang kho để OLAP đọc và cộng dồn](hinh/h1_7_oltp_olap.png)
+
 ### 1.2.3. Kiến trúc kho dữ liệu
 
-![Hình 1.1. Kiến trúc kho dữ liệu nhiều tầng](hinh/h1_1_kien_truc_kho_du_lieu.png)
+![Hình 1.3. Kiến trúc kho dữ liệu nhiều tầng](hinh/h1_1_kien_truc_kho_du_lieu.png)
 
-Một kho dữ liệu điển hình có các tầng sau (Hình 1.1):
+Một kho dữ liệu điển hình có các tầng sau (Hình 1.3):
 
 1. **Tầng nguồn:** CSDL bán hàng, file Excel/CSV, dữ liệu từ web hoặc API của đối tác, nhật ký (log) truy cập website.
 2. **Tầng ETL** (trích xuất – biến đổi – nạp):
@@ -198,19 +206,23 @@ Kho dữ liệu thường không thiết kế theo kiểu chuẩn hóa như CSDL
 
 Trước khi thiết kế phải chốt **độ mịn (grain)**: một dòng trong bảng sự kiện là gì. Ví dụ "một dòng = một sản phẩm trong một đơn hàng". Chọn độ mịn quá thô (một dòng = tổng một ngày) thì không trả lời được câu hỏi chi tiết; chọn quá mịn thì bảng phình to.
 
-![Hình 1.2. Lược đồ hình sao với bảng sự kiện bán hàng ở giữa](hinh/h1_2_luoc_do_hinh_sao.png)
+![Hình 1.4. Lược đồ hình sao với bảng sự kiện bán hàng ở giữa](hinh/h1_2_luoc_do_hinh_sao.png)
 
 Có ba kiểu lược đồ:
 
-1. **Lược đồ hình sao (star schema):** một bảng sự kiện ở giữa, các bảng chiều xung quanh nối trực tiếp vào (Hình 1.2). Đơn giản, truy vấn ít phép nối, nên được dùng nhiều nhất.
+1. **Lược đồ hình sao (star schema):** một bảng sự kiện ở giữa, các bảng chiều xung quanh nối trực tiếp vào (Hình 1.4). Đơn giản, truy vấn ít phép nối, nên được dùng nhiều nhất.
 2. **Lược đồ bông tuyết (snowflake schema):** bảng chiều được tách nhỏ thêm. Ví dụ bảng sản phẩm tách thành sản phẩm → danh mục → ngành hàng. Tiết kiệm chỗ, nhưng truy vấn phải nối nhiều bảng hơn.
-3. **Lược đồ chòm sao (galaxy / fact constellation):** nhiều bảng sự kiện dùng chung bảng chiều. Ví dụ bảng "bán hàng" và bảng "tồn kho" cùng dùng chiều thời gian và chiều sản phẩm. Kho dữ liệu của đề tài (mục 3.3) thuộc kiểu này.
+3. **Lược đồ chòm sao (galaxy / fact constellation):** nhiều bảng sự kiện dùng chung bảng chiều. Ví dụ bảng "bán hàng" và bảng "tồn kho" cùng dùng chiều thời gian và chiều sản phẩm. Kho dữ liệu của đề tài (mục 3.2.2) thuộc kiểu này.
 
 > **Điểm kỹ thuật – chiều thay đổi chậm (SCD):** thuộc tính của chiều có thể đổi theo thời gian, ví dụ khách chuyển từ phân khúc "mua một lần" sang "thân thiết". Có ba cách xử lý chính: **SCD loại 1** ghi đè (mất lịch sử), **SCD loại 2** thêm dòng mới kèm ngày hiệu lực (giữ lịch sử đầy đủ), **SCD loại 3** thêm cột "giá trị cũ" (giữ được một bước lịch sử).
 
 ### 1.2.5. Các thao tác OLAP
 
 Dữ liệu nhiều chiều thường được hình dung như một **khối lập phương dữ liệu (data cube)**: mỗi cạnh là một chiều (thời gian, sản phẩm, kênh bán), mỗi ô chứa độ đo (doanh thu). Các thao tác OLAP là các cách "xoay, cắt, gộp" khối này.
+
+Hình 1.5 vẽ khối doanh thu của đề tài với ba chiều: quý, nhóm hàng và kênh bán (cửa hàng, website, social).
+
+![Hình 1.5. Khối dữ liệu doanh thu ba chiều; ô tô màu là doanh thu laptop quý 1/2026 ở kênh cửa hàng](hinh/h1_8_khoi_du_lieu.png)
 
 *Bảng 1.2. Các thao tác OLAP, ví dụ trên dữ liệu cửa hàng của đề tài*
 
@@ -224,6 +236,10 @@ Dữ liệu nhiều chiều thường được hình dung như một **khối l�
 
 Các số trong Bảng 1.2 lấy từ cơ sở dữ liệu mô phỏng của đề tài (`shop.sqlite`). Phép roll-up được kiểm tra lại: cộng doanh thu bốn quý của laptop, và cộng doanh thu ba tháng của quý 4/2025, đều khớp với view tổng hợp `monthly_pnl`.
 
+Hình 1.6 minh họa bốn thao tác đầu trên khối dữ liệu ở Hình 1.5.
+
+![Hình 1.6. Roll-up, drill-down, slice và dice trên khối doanh thu](hinh/h1_9_thao_tac_olap.png)
+
 ### 1.2.6. Các kiểu máy chủ OLAP: ROLAP, MOLAP, HOLAP
 
 Thao tác OLAP thì giống nhau, nhưng **máy chủ OLAP** (phần mềm thực hiện các thao tác đó) có ba cách lưu và tính dữ liệu [1]:
@@ -235,6 +251,10 @@ Thao tác OLAP thì giống nhau, nhưng **máy chủ OLAP** (phần mềm thự
 | **ROLAP** (Relational OLAP) | Bảng quan hệ thường (bảng sự kiện, bảng chiều) | Mỗi thao tác được dịch thành câu SQL `GROUP BY`, tính lúc hỏi | Chứa được dữ liệu rất lớn; dữ liệu mới vào là hỏi được ngay | Câu hỏi gộp nhiều chiều có thể chậm |
 | **MOLAP** (Multidimensional OLAP) | Khối dữ liệu (cube) dựng sẵn, lưu dạng mảng nhiều chiều | Các tổng đã tính trước, chỉ việc đọc ra | Trả lời rất nhanh | Tốn chỗ khi nhiều chiều; phải dựng lại khối khi dữ liệu đổi |
 | **HOLAP** (Hybrid OLAP) | Dữ liệu chi tiết ở bảng quan hệ, các tổng hay dùng ở khối | Tổng thì đọc từ khối, chi tiết thì chạy SQL | Cân bằng giữa tốc độ và dung lượng | Phức tạp hơn khi vận hành |
+
+Hình 1.7 tóm tắt ba kiểu trong một sơ đồ.
+
+![Hình 1.7. Ba kiểu máy chủ OLAP và nơi lưu dữ liệu của từng kiểu](hinh/h1_15_may_chu_olap.png)
 
 Đề tài thuộc kiểu **ROLAP**: mọi con số được tính bằng câu SQL trên các bảng của `shop.sqlite` ngay lúc hỏi. View `monthly_pnl` gần giống một bảng tổng hợp dựng sẵn, nhưng vẫn là view SQL, được tính lại mỗi lần đọc. Với một năm dữ liệu (1.427 đơn), ROLAP đã đủ nhanh, không cần dựng khối.
 
@@ -249,6 +269,10 @@ Thao tác OLAP thì giống nhau, nhưng **máy chủ OLAP** (phần mềm thự
 | Tính nhất quán toàn công ty | Cao | Phụ thuộc vào việc giữ chiều dùng chung (conformed dimension) |
 | Phù hợp | Tổ chức lớn, nhiều nguồn phức tạp | Doanh nghiệp vừa và nhỏ, cần kết quả sớm |
 
+Hình 1.8 so sánh đường đi của dữ liệu theo hai cách tiếp cận.
+
+![Hình 1.8. Inmon dựng kho trung tâm trước rồi tách data mart; Kimball dựng từng data mart nối bằng chiều dùng chung](hinh/h1_10_inmon_kimball.png)
+
 Hiện nay còn có **hồ dữ liệu (data lake)**: lưu mọi dữ liệu thô (cả văn bản, ảnh, log) với chi phí rẻ, chưa cần thiết kế trước. Kết hợp hồ dữ liệu với khả năng quản lý của kho dữ liệu thì gọi là **lakehouse**. Đề tài dùng cả hai ý: bảng số liệu có cấu trúc nằm trong SQLite (giống kho dữ liệu), còn tài liệu văn bản nằm trong thư mục có file kê khai `manifest.json` (giống hồ dữ liệu có siêu dữ liệu).
 
 **Kiến trúc medallion (đồng – bạc – vàng).** Đây là cách chia tầng phổ biến hiện nay trong lakehouse [46]. Dữ liệu đi qua ba tầng, tầng sau chỉ đọc tầng trước:
@@ -257,7 +281,7 @@ Hiện nay còn có **hồ dữ liệu (data lake)**: lưu mọi dữ liệu th�
 - **Silver (bạc):** dữ liệu đã kiểm tra, làm sạch và thống nhất (đúng kiểu, không trùng, khớp khóa).
 - **Gold (vàng):** dữ liệu đã tổng hợp theo nhu cầu sử dụng: báo cáo, chỉ số, bảng cho phân tích.
 
-Quy trình nạp dữ liệu của đề tài (mục 3.4) khớp **gần đúng** với ba tầng này:
+Quy trình nạp dữ liệu của đề tài (mục 3.2.3) khớp **gần đúng** với ba tầng này:
 
 *Bảng 1.5. Các module dữ liệu của đề tài theo kiến trúc medallion*
 
@@ -307,13 +331,17 @@ Khai phá dữ liệu là chỗ giao nhau của nhiều ngành:
 - **Truy xuất thông tin và xử lý ngôn ngữ tự nhiên:** cung cấp cách làm việc với văn bản. Đây là nhánh đề tài dùng nhiều nhất.
 - **Trực quan hóa:** giúp con người nhìn ra và kiểm tra mẫu.
 
+Hình 1.9 đặt khai phá dữ liệu ở chỗ giao nhau của ba ngành chính.
+
+![Hình 1.9. Khai phá dữ liệu nằm ở chỗ giao nhau của thống kê, học máy và cơ sở dữ liệu](hinh/h1_11_giao_nganh.png)
+
 ## 1.4. Phân loại khai phá dữ liệu
 
 Có nhiều cách phân loại, tùy nhìn theo mục đích, loại dữ liệu, kỹ thuật hay cách học.
 
 ### 1.4.1. Theo mục đích
 
-![Hình 1.3. Phân loại các bài toán khai phá dữ liệu theo mục đích; ô đỏ là nhánh của đề tài](hinh/h1_5_phan_loai_khai_pha.png)
+![Hình 1.10. Phân loại các bài toán khai phá dữ liệu theo mục đích; ô đỏ là nhánh của đề tài](hinh/h1_5_phan_loai_khai_pha.png)
 
 **Khai phá dự đoán (predictive):** dùng dữ liệu đã có nhãn (đã biết đáp án) để đoán giá trị cho dữ liệu mới.
 
@@ -349,9 +377,13 @@ lift(laptop → chuột)       = 0,3190 / 0,2081 = 1,53
 confidence(chuột → laptop) = 178 / 297   = 0,5993
 ```
 
+Hình 1.11 vẽ ba số đếm trên dưới dạng hai tập giao nhau.
+
+![Hình 1.11. Số đơn có laptop, có chuột và có cả hai trong shop.sqlite; ba độ đo của luật laptop → chuột](hinh/h1_14_vi_du_luat.png)
+
 Khách mua laptop thì khả năng mua kèm chuột cao gấp **1,53 lần** so với một đơn bất kỳ. Ví dụ cũng cho thấy luật **có chiều**: support và lift của hai chiều bằng nhau, nhưng confidence thì khác: 31,9% theo chiều laptop → chuột, 59,9% theo chiều chuột → laptop. Lưu ý: dữ liệu bán hàng của đề tài là mô phỏng, nên luật này phản ánh cách bộ mô phỏng tạo đơn chứ không phải hành vi của khách thật. Trong dữ liệu này cũng **không có** đơn nào mua cả CPU lẫn mainboard, nên không thể lấy ví dụ "mua CPU thì mua mainboard".
 
-Nhánh của đề tài là **khai phá văn bản và truy xuất thông tin**, nằm giữa hai nhóm (Hình 1.3): phần **phân lớp ý định** thuộc khai phá dự đoán, còn phần **xếp hạng tài liệu theo độ tương tự** dùng cùng ý tưởng "đo khoảng cách" với phân cụm và thuật toán láng giềng gần.
+Nhánh của đề tài là **khai phá văn bản và truy xuất thông tin**, nằm giữa hai nhóm (Hình 1.10): phần **phân lớp ý định** thuộc khai phá dự đoán, còn phần **xếp hạng tài liệu theo độ tương tự** dùng cùng ý tưởng "đo khoảng cách" với phân cụm và thuật toán láng giềng gần. Phần trợ lý quản trị dùng thêm hai bài toán khai phá mô tả trên giao dịch: phân cụm khách hàng và luật kết hợp (mục 2.10, 2.11).
 
 ### 1.4.2. Theo loại dữ liệu
 
@@ -372,7 +404,7 @@ Nhánh của đề tài là **khai phá văn bản và truy xuất thông tin**,
 - Phương pháp dựa trên luật (Apriori, luật do chuyên gia viết).
 - Phương pháp kết hợp (ensemble: rừng ngẫu nhiên, boosting).
 
-Năm 2006, hội nghị IEEE ICDM bình chọn **10 thuật toán khai phá dữ liệu có ảnh hưởng nhất**: C4.5, k-Means, SVM, Apriori, EM, PageRank, AdaBoost, kNN, Naive Bayes và CART [6]. Chương 2 trình bày những thuật toán trong danh sách này thuộc cùng nhánh với đề tài (kNN, Naive Bayes, SVM, C4.5/CART).
+Năm 2006, hội nghị IEEE ICDM bình chọn **10 thuật toán khai phá dữ liệu có ảnh hưởng nhất**: C4.5, k-Means, SVM, Apriori, EM, PageRank, AdaBoost, kNN, Naive Bayes và CART [6]. Chương 2 trình bày những thuật toán trong danh sách này thuộc cùng nhánh với đề tài (kNN, Naive Bayes, SVM, C4.5/CART, k-Means, Apriori).
 
 ### 1.4.4. Theo cách học
 
@@ -386,9 +418,9 @@ Năm 2006, hội nghị IEEE ICDM bình chọn **10 thuật toán khai phá dữ
 
 ### 1.5.1. Quy trình KDD
 
-![Hình 1.4. Quy trình khám phá tri thức (KDD) theo Fayyad và cộng sự](hinh/h1_3_quy_trinh_kdd.png)
+![Hình 1.12. Quy trình khám phá tri thức (KDD) theo Fayyad và cộng sự](hinh/h1_3_quy_trinh_kdd.png)
 
-Theo Fayyad và cộng sự [2], quá trình KDD gồm 5 bước chính (Hình 1.4):
+Theo Fayyad và cộng sự [2], quá trình KDD gồm 5 bước chính (Hình 1.12):
 
 1. **Chọn lọc (selection):** xác định bài toán và chọn phần dữ liệu liên quan. Ví dụ muốn dự báo doanh số laptop thì chỉ lấy dữ liệu bán laptop, không cần dữ liệu chuột.
 2. **Tiền xử lý (preprocessing):** làm sạch dữ liệu: xử lý giá trị thiếu, bỏ trùng, sửa lỗi nhập. Bước này **thường được cho là** chiếm phần lớn thời gian của dự án (con số hay được nhắc là 60–80%). Đây là ước lượng từ khảo sát người làm nghề, không phải số đo chính xác.
@@ -400,9 +432,9 @@ Quá trình này **lặp**: kết quả bước 5 không tốt thì quay lại b
 
 ### 1.5.2. Quy trình CRISP-DM
 
-![Hình 1.5. Mô hình CRISP-DM gồm 6 giai đoạn lặp vòng](hinh/h1_4_crisp_dm.png)
+![Hình 1.13. Mô hình CRISP-DM gồm 6 giai đoạn lặp vòng](hinh/h1_4_crisp_dm.png)
 
-CRISP-DM là quy trình chuẩn dùng trong công nghiệp [7], gồm 6 giai đoạn (Hình 1.5):
+CRISP-DM là quy trình chuẩn dùng trong công nghiệp [7], gồm 6 giai đoạn (Hình 1.13):
 
 *Bảng 1.6. Sáu giai đoạn CRISP-DM và cách đề tài thực hiện*
 
@@ -420,6 +452,10 @@ CRISP-DM là quy trình chuẩn dùng trong công nghiệp [7], gồm 6 giai đo
 ### 1.5.3. Tiền xử lý dữ liệu chi tiết
 
 Dữ liệu thực tế thường "bẩn". Theo Han và cộng sự [1], tiền xử lý gồm bốn việc:
+
+Hình 1.14 tóm tắt bốn việc a–d, mỗi việc một ví dụ.
+
+![Hình 1.14. Bốn việc của tiền xử lý dữ liệu, mỗi việc kèm một ví dụ](hinh/h1_12_tien_xu_ly.png)
 
 **a) Làm sạch dữ liệu (data cleaning)**
 
@@ -493,6 +529,10 @@ Một mô hình chỉ đáng tin khi được chấm trên dữ liệu **nó ch�
 | Chăm sóc khách hàng | Phân loại yêu cầu, trả lời tự động, phân tích cảm xúc | Phân lớp văn bản, truy xuất thông tin, mô hình ngôn ngữ |
 | Khu vực công | Phát hiện gian lận thuế, quy hoạch giao thông | Phát hiện bất thường, dữ liệu không gian |
 
+Hình 1.15 gom các lĩnh vực trong Bảng 1.8 thành một sơ đồ.
+
+![Hình 1.15. Một số lĩnh vực ứng dụng khai phá dữ liệu; ô màu cam là lĩnh vực của đề tài](hinh/h1_13_ung_dung.png)
+
 Lĩnh vực của đề tài là **bán lẻ và chăm sóc khách hàng**. Ở đây khai phá dữ liệu phục vụ hai nhóm người:
 
 - **Khách mua:** cần câu trả lời nhanh, đúng về sản phẩm và chính sách. Đây là bài toán truy xuất thông tin.
@@ -540,20 +580,27 @@ Chương 1 đã trình bày:
 
 - Kho dữ liệu là nơi tổ chức dữ liệu cho phân tích, khác với CSDL giao dịch. Kho có kiến trúc nhiều tầng, dùng mô hình nhiều chiều (bảng sự kiện, bảng chiều) và các thao tác OLAP.
 - Khai phá dữ liệu là bước tìm mẫu trong quá trình KDD. Có thể phân loại theo mục đích, loại dữ liệu, kỹ thuật và cách học. Quy trình thực hiện theo KDD hoặc CRISP-DM, trong đó tiền xử lý và đánh giá đúng cách là hai khâu quan trọng nhất.
-- Đề tài thuộc nhánh khai phá văn bản và truy xuất thông tin, kết hợp phân lớp. Chương 2 sẽ đi sâu vào các thuật toán của nhánh này.
+- Đề tài dùng hai nhánh: khai phá văn bản và truy xuất thông tin kết hợp phân lớp (cho chatbot), và khai phá giao dịch gồm phân cụm và luật kết hợp (cho trợ lý quản trị). Chương 2 sẽ đi sâu vào các thuật toán của hai nhánh này.
 
 # CHƯƠNG 2. CÁC PHƯƠNG PHÁP KHAI PHÁ DỮ LIỆU CÙNG NHÁNH VỚI ĐỀ TÀI
 
 ## 2.1. Xác định nhánh thuật toán của đề tài
 
-Chatbot của đề tài phải giải hai bài toán khai phá văn bản:
+Đề tài phải giải ba nhóm bài toán khai phá dữ liệu. Hai nhóm đầu là khai phá văn bản cho chatbot:
 
 1. **Bài toán phân lớp ý định (intent classification):** đọc câu hỏi và quyết định nó thuộc loại nào: cần tra tài liệu để trả lời, cần hỏi lại vì chưa rõ, nằm ngoài phạm vi cửa hàng, đòi thông tin nội bộ (phải từ chối), hay muốn gặp nhân viên. Đây là bài toán **phân lớp có giám sát**.
 2. **Bài toán xếp hạng tài liệu (document ranking):** trong 144 tài liệu đang hiệu lực (chia thành 433 đoạn nhỏ), tìm ra vài đoạn liên quan nhất với câu hỏi. Đây là bài toán **truy xuất thông tin**, dựa trên **độ tương tự** giữa câu hỏi và đoạn văn.
+3. **Khai phá giao dịch bán hàng** cho quản trị viên: mô tả xu hướng doanh thu theo thời gian, chia khách hàng thành nhóm theo hành vi mua (**phân cụm**), và tìm các nhóm hàng hay được mua cùng nhau (**luật kết hợp**). Đây là các bài toán **khai phá mô tả**, không có nhãn để học.
 
-Hai bài toán có chung các bước: tiền xử lý văn bản, biến văn bản thành vector, rồi đo khoảng cách hoặc độ tương tự. Chương này lần lượt trình bày từng bước, và với mỗi bước giới thiệu các thuật toán cùng nhánh, kể cả những thuật toán đề tài không chọn, để thấy vì sao đề tài chọn cách hiện tại.
+Hai bài toán khai phá văn bản có chung các bước: tiền xử lý văn bản, biến văn bản thành vector, rồi đo khoảng cách hoặc độ tương tự. Chương này lần lượt trình bày từng bước, và với mỗi bước giới thiệu các thuật toán cùng nhánh, kể cả những thuật toán đề tài không chọn, để thấy vì sao đề tài chọn cách hiện tại.
 
-![Hình 2.1. Các bước khai phá văn bản dùng trong truy xuất thông tin](hinh/h2_1_quy_trinh_khai_pha_van_ban.png)
+Hình 2.1 gom các thuật toán của ba nhóm theo nhánh; ô viền đậm là thuật toán đề tài dùng. Mục 2.2–2.8 trình bày nhánh khai phá văn bản, mục 2.9–2.11 trình bày nhánh khai phá giao dịch, mục 2.12 nói về kiến trúc hỏi đáp và kiểm soát sai số, mục 2.13 tổng hợp lý do chọn.
+
+![Hình 2.1. Các nhánh thuật toán của đề tài; ô viền đậm là thuật toán được dùng](hinh/h2_7_nhanh_thuat_toan.png)
+
+Hình 2.2 tóm tắt các bước khai phá văn bản mà phần tiếp theo trình bày lần lượt.
+
+![Hình 2.2. Các bước khai phá văn bản dùng trong truy xuất thông tin](hinh/h2_1_quy_trinh_khai_pha_van_ban.png)
 
 ## 2.2. Tiền xử lý văn bản tiếng Việt
 
@@ -657,6 +704,10 @@ cos(q, D1) = cos(q, D3) = 0      (không có từ chung nào có IDF > 0)
 
 Hai cách cho cùng thứ tự ở ví dụ này. Cosine còn chia cho độ dài vector, nên tài liệu dài không được lợi chỉ vì có nhiều từ.
 
+Hình 2.3 là ma trận TF-IDF đầy đủ của ba tài liệu trên một phần từ vựng: cột "laptop" toàn số 0 vì từ này có ở mọi tài liệu.
+
+![Hình 2.3. Ma trận TF-IDF của ba tài liệu ví dụ](hinh/h2_8_tfidf_ma_tran.png)
+
 Ví dụ cũng cho thấy một điểm yếu: từ "laptop" có IDF = 0, tức là bị bỏ hẳn. Nếu câu hỏi chỉ là "laptop" thì không tài liệu nào có điểm. BM25 ở mục 2.5.2 khắc phục điểm này.
 
 > **Điểm kỹ thuật – TF-IDF trong thư viện:** đề tài dùng `TfidfVectorizer` của scikit-learn [37] với n-gram 1–2. Thư viện này dùng IDF "làm trơn" `ln((1+N)/(1+df)) + 1`, nên từ có ở mọi tài liệu vẫn được IDF = 1 thay vì 0. Sau đó mỗi vector được chuẩn hóa về độ dài 1, để tài liệu dài không được lợi chỉ vì dài.
@@ -702,7 +753,9 @@ Khi văn bản đã thành vector, "hai văn bản giống nhau" trở thành "h
 | Khoảng cách Euclid | d = √Σ (aᵢ − bᵢ)² | Khoảng cách đường thẳng | Dữ liệu số đã chuẩn hóa thang đo |
 | Jaccard | \|A ∩ B\| / \|A ∪ B\| | Tỉ lệ phần chung của hai tập | Tập từ khóa, giỏ hàng |
 
-![Hình 2.2. Mô hình không gian vector: câu hỏi gần với tài liệu bảo hành hơn tài liệu gaming](hinh/h2_2_khong_gian_vector.png)
+Hình 2.4 minh họa ý tưởng này trong không gian hai chiều.
+
+![Hình 2.4. Mô hình không gian vector: câu hỏi gần với tài liệu bảo hành hơn tài liệu gaming](hinh/h2_2_khong_gian_vector.png)
 
 **Ví dụ tính cosine** với vector 3 chiều:
 
@@ -756,7 +809,11 @@ BM25 cải tiến TF-IDF ở ba điểm:
 2. **Chuẩn hóa độ dài (tham số b):** tài liệu dài tự nhiên chứa nhiều từ hơn. Với b = 0,75, tài liệu dài hơn trung bình bị giảm điểm, tài liệu ngắn hơn được tăng điểm. Khi b = 0 thì bỏ hẳn phần chuẩn hóa này.
 3. **IDF luôn dương:** nhờ "1 +" trong logarit, từ có ở mọi tài liệu vẫn được một chút điểm, không bị về 0 như TF-IDF cổ điển.
 
-> **Điểm kỹ thuật – có nhiều phiên bản BM25, đề tài dùng bản nào:** công thức IDF có "1 +" ở trên là bản của Lucene và Elasticsearch [47]. Bản gốc của Robertson [13] là IDF(t) = ln((N − n(t) + 0,5) / (n(t) + 0,5)), **không có "1 +"**. Với bản gốc, từ có ở hơn một nửa số tài liệu sẽ có IDF âm, tức là càng chứa từ đó thì điểm càng thấp. Thư viện `rank_bm25` (lớp `BM25Okapi`) [48] dùng bản gốc, rồi thay các IDF âm bằng một giá trị sàn nhỏ (epsilon × IDF trung bình). Đề tài **không dùng thư viện** mà tự cài BM25 trong hàm `bm25_scores` của file `shopbot/retrieval.py`, theo bản Lucene có "1 +", với k₁ = 1,2 và b = 0,75. Công thức trong mục này và ví dụ tính tay dưới đây đều đúng với code đó (code rút gọn ở mục 3.7).
+Hình 2.5 vẽ hai cải tiến đầu: phần điểm theo tần suất chạm trần 2,2, và tài liệu dài hơn trung bình bị giảm điểm khi b = 0,75.
+
+![Hình 2.5. BM25: bão hòa tần suất (trái) và chuẩn hóa độ dài (phải), k1 = 1,2](hinh/h2_9_bm25_bao_hoa.png)
+
+> **Điểm kỹ thuật – có nhiều phiên bản BM25, đề tài dùng bản nào:** công thức IDF có "1 +" ở trên là bản của Lucene và Elasticsearch [47]. Bản gốc của Robertson [13] là IDF(t) = ln((N − n(t) + 0,5) / (n(t) + 0,5)), **không có "1 +"**. Với bản gốc, từ có ở hơn một nửa số tài liệu sẽ có IDF âm, tức là càng chứa từ đó thì điểm càng thấp. Thư viện `rank_bm25` (lớp `BM25Okapi`) [48] dùng bản gốc, rồi thay các IDF âm bằng một giá trị sàn nhỏ (epsilon × IDF trung bình). Đề tài **không dùng thư viện** mà tự cài BM25 trong hàm `bm25_scores` của file `shopbot/retrieval.py`, theo bản Lucene có "1 +", với k₁ = 1,2 và b = 0,75. Công thức trong mục này và ví dụ tính tay dưới đây đều đúng với code đó (code rút gọn ở mục 3.2.4).
 
 **Ví dụ tính tay** với cùng ba tài liệu ở mục 2.3.2 (N = 3, avgdl = (7 + 10 + 8)/3 = 8,333):
 
@@ -793,9 +850,9 @@ Kết quả cho thấy: BM25 vẫn xếp D2 lên đầu với khoảng cách r�
 
 TF-IDF và BM25 được gọi là **truy xuất thưa (sparse retrieval)**, vì vector có hàng chục nghìn chiều (mỗi từ một chiều) nhưng gần như toàn số 0. Dùng vector nhúng 768 chiều, chiều nào cũng có giá trị, thì gọi là **truy xuất dày (dense retrieval)** [17].
 
-![Hình 2.3. Bi-encoder mã hóa riêng từng bên; cross-encoder đọc cả câu hỏi và đoạn văn cùng lúc](hinh/h2_4_bi_cross_encoder.png)
+![Hình 2.6. Bi-encoder mã hóa riêng từng bên; cross-encoder đọc cả câu hỏi và đoạn văn cùng lúc](hinh/h2_4_bi_cross_encoder.png)
 
-Có hai kiến trúc (Hình 2.3):
+Có hai kiến trúc (Hình 2.6):
 
 - **Bi-encoder:** mã hóa câu hỏi và đoạn văn **riêng rẽ** thành hai vector, rồi tính cosine. Vector của đoạn văn tính trước một lần và lưu lại, nên khi có câu hỏi mới chỉ cần mã hóa câu hỏi. Đây là cách dùng để **tìm** trong kho lớn. Đề tài dùng cách này.
 - **Cross-encoder:** đưa **cả câu hỏi và đoạn văn** vào mô hình cùng lúc, mô hình so từng từ của hai bên rồi cho một điểm liên quan [18]. Thường dùng để **xếp lại** vài chục ứng viên đã tìm bằng bi-encoder, vì mỗi cặp cần một lượt tính riêng. Đề tài có bộ xếp lại tùy chọn (`evidence_reranker`): chỉ bật khi cấu hình `RAG_EVIDENCE_RERANK=1`, mặc định là tắt; kết quả offline chưa chứng minh nó giúp mọi nhóm câu hỏi.
@@ -825,9 +882,9 @@ Trong đó R là tập các bảng xếp hạng; hạng_r(d) là vị trí của
 
 Hằng số k = 60 làm chênh lệch giữa hạng 1 và hạng 2 không quá lớn, nên một đoạn **được nhiều cách xếp khá cao** sẽ thắng một đoạn **chỉ được một cách xếp hạng 1**.
 
-![Hình 2.4. Ví dụ trộn thứ hạng RRF với ba bảng xếp hạng](hinh/h2_5_tron_thu_hang_rrf.png)
+![Hình 2.7. Ví dụ trộn thứ hạng RRF với ba bảng xếp hạng](hinh/h2_5_tron_thu_hang_rrf.png)
 
-**Ví dụ tính tay** (Hình 2.4). Bốn đoạn A, B, C, D được ba cách xếp như sau:
+**Ví dụ tính tay** (Hình 2.7). Bốn đoạn A, B, C, D được ba cách xếp như sau:
 
 *Bảng 2.6. Tính điểm RRF*
 
@@ -884,7 +941,9 @@ Dưới đây là các thuật toán phân lớp kinh điển. kNN, Naive Bayes,
 
 ### 2.6.2. k láng giềng gần nhất (kNN)
 
-![Hình 2.5. kNN với k = 5: câu hỏi mới được gán nhãn theo đa số trong 5 điểm gần nhất](hinh/h2_3_knn.png)
+Hình 2.8 minh họa kNN với k = 5.
+
+![Hình 2.8. kNN với k = 5: câu hỏi mới được gán nhãn theo đa số trong 5 điểm gần nhất](hinh/h2_3_knn.png)
 
 **Ý tưởng:** "Gần mực thì đen". Câu hỏi mới giống những câu hỏi nào đã có nhãn, thì có lẽ cùng nhãn với chúng [20].
 
@@ -961,6 +1020,10 @@ Mô hình học bằng cách giảm dần **hàm mất mát cross-entropy** qua 
 - Với văn bản (vector TF-IDF rất nhiều chiều), SVM tuyến tính thường đã rất tốt. Trước thời học sâu, đây là một trong những thuật toán phân loại văn bản mạnh nhất.
 - Nhiều nhãn: huấn luyện nhiều bộ "một nhãn so với phần còn lại".
 
+Hình 2.9 minh họa trên dữ liệu hai chiều.
+
+![Hình 2.9. SVM tuyến tính: đường liền là ranh giới, hai đường đứt là lề, điểm khoanh tròn là vector hỗ trợ](hinh/h2_10_svm.png)
+
 ### 2.6.6. Cây quyết định và các phương pháp kết hợp
 
 **Cây quyết định (C4.5 [22], CART [23]):** chia dữ liệu bằng chuỗi câu hỏi có/không, ví dụ "câu có chứa 'bảo hành' không?" → "có chứa tên sản phẩm không?" → nhãn. Mỗi lần chia chọn câu hỏi làm dữ liệu "thuần" nhất, đo bằng **entropy** hoặc **độ vẩn đục Gini**:
@@ -990,6 +1053,10 @@ Gini(S) = 1 − (0,5² + 0,5²) = 0,5;   Gini(nhánh không của A₁) = 1 − 
 
 Cây chọn A₁ ("có chứa 'bảo hành' không") làm câu hỏi đầu tiên, vì nó tách dữ liệu rõ hơn hẳn. A₂ có IG = 0, tức là hỏi xong không biết thêm gì về nhãn.
 
+Hình 2.10 vẽ lại phép chia đầu tiên thành một cây.
+
+![Hình 2.10. Cây quyết định dựng từ ví dụ tính tay: câu hỏi chia có độ lợi thông tin lớn nhất đứng ở gốc](hinh/h2_11_cay_quyet_dinh.png)
+
 Ưu điểm: dễ hiểu, đọc được như luật. Nhược điểm: dễ "học thuộc" dữ liệu (quá khớp – overfitting).
 
 **Các phương pháp kết hợp (ensemble):**
@@ -1010,7 +1077,9 @@ Các thuật toán trên đều nhìn câu như một túi từ. Mạng nơ-ron 
 
 Tinh chỉnh toàn bộ một mô hình 4 tỉ tham số cần rất nhiều bộ nhớ GPU. **LoRA** [24] giải quyết việc này.
 
-![Hình 2.6. LoRA: ma trận gốc W đóng băng, chỉ học hai ma trận nhỏ A và B](hinh/h2_6_lora.png)
+Hình 2.11 vẽ cấu trúc của một lớp có gắn LoRA.
+
+![Hình 2.11. LoRA: ma trận gốc W đóng băng, chỉ học hai ma trận nhỏ A và B](hinh/h2_6_lora.png)
 
 **Ý tưởng LoRA:** khi tinh chỉnh, phần thay đổi của một ma trận trọng số thường có "hạng thấp", tức là có thể viết gần đúng bằng tích hai ma trận rất hẹp. Vì vậy:
 
@@ -1027,7 +1096,7 @@ Trong đó:
 
 Một lớp gắn LoRA chỉ học thêm r × (d_in + d_out) tham số thay vì d_in × d_out. Do B khởi tạo bằng 0, lúc bắt đầu mô hình giữ nguyên hành vi gốc, rồi lệch dần theo dữ liệu học.
 
-> **Điểm kỹ thuật – số tham số LoRA thật của đề tài:** các lớp trong Qwen3-4B **không vuông**. Theo file `config.json` của Qwen3-4B-Instruct-2507 [26]: kích thước ẩn 2.560; phần chú ý có 32 đầu truy vấn và 8 đầu khóa/giá trị, mỗi đầu 128 chiều; phần mạng truyền thẳng rộng 9.728; có 36 tầng. Với r = 16, gắn vào 7 lớp chiếu như ở mục 3.8, mỗi tầng có số tham số học như Bảng 2.9.
+> **Điểm kỹ thuật – số tham số LoRA thật của đề tài:** các lớp trong Qwen3-4B **không vuông**. Theo file `config.json` của Qwen3-4B-Instruct-2507 [26]: kích thước ẩn 2.560; phần chú ý có 32 đầu truy vấn và 8 đầu khóa/giá trị, mỗi đầu 128 chiều; phần mạng truyền thẳng rộng 9.728; có 36 tầng. Với r = 16, gắn vào 7 lớp chiếu như ở mục 3.2.5, mỗi tầng có số tham số học như Bảng 2.9.
 
 *Bảng 2.9. Số tham số LoRA (r = 16) của một tầng Qwen3-4B*
 
@@ -1044,7 +1113,7 @@ Một lớp gắn LoRA chỉ học thêm r × (d_in + d_out) tham số thay vì 
 
 Nhân với 36 tầng: 917.504 × 36 = **33.030.144 tham số được học**, khoảng **0,82%** của khoảng 4,02 tỉ tham số của mô hình. Nói cách khác, LoRA chỉ học chưa tới 1% số tham số mà vẫn đổi được hành vi của mô hình. Cách tính này giống cách thư viện PEFT đếm "trainable parameters", nhưng con số được tính từ cấu hình chứ chưa in ra từ lần huấn luyện; lần train v6 sẽ in con số thật để đối chiếu.
 
-**QLoRA** [25] đi xa thêm một bước: nén mô hình gốc xuống 4 bit để tiết kiệm bộ nhớ, rồi gắn LoRA lên trên. Đề tài dùng cách này để tinh chỉnh Qwen3 4B trên GPU T4 16 GB miễn phí của Kaggle (chi tiết ở mục 3.8).
+**QLoRA** [25] đi xa thêm một bước: nén mô hình gốc xuống 4 bit để tiết kiệm bộ nhớ, rồi gắn LoRA lên trên. Đề tài dùng cách này để tinh chỉnh Qwen3 4B trên GPU T4 16 GB miễn phí của Kaggle (chi tiết ở mục 3.2.5).
 
 ### 2.6.8. So sánh các thuật toán phân lớp
 
@@ -1059,7 +1128,7 @@ Nhân với 36 tầng: 917.504 × 36 = **33.030.144 tham số được học**, 
 | Cây quyết định | Vừa | Nhanh | Không | Rất dễ | Dễ quá khớp, kém với văn bản thưa |
 | PhoBERT tinh chỉnh làm bộ phân lớp | Vừa (vài nghìn câu có nhãn) | Nhanh, chạy được trên CPU | Có | Khó | Mốc so sánh mạnh cho tiếng Việt [38] |
 | LLM không huấn luyện (zero-shot, có JSON schema) | Không cần, chỉ cần lời nhắc | Chậm, cần GPU | Có | Khó | Qwen3 4B được dùng để hiểu câu hỏi theo hội thoại và tạo kế hoạch có cấu trúc; còn các luật và công cụ quyết định bước xử lý |
-| LLM tinh chỉnh (LoRA) | Vừa đến nhiều | Chậm, cần GPU | Có | Khó | Đã thử chọn bằng chứng sản phẩm; không xác nhận đây là model đang phục vụ trong API hiện tại. Router v5 chưa qua cổng (mục 3.8) |
+| LLM tinh chỉnh (LoRA) | Vừa đến nhiều | Chậm, cần GPU | Có | Khó | Đã thử chọn bằng chứng sản phẩm; không xác nhận đây là model đang phục vụ trong API hiện tại. Router v5 chưa qua cổng (mục 3.2.5) |
 
 ## 2.7. Kết hợp luật và học máy
 
@@ -1068,7 +1137,7 @@ Mô hình học máy luôn có tỉ lệ sai nhất định. Với một số tr
 1. **Luật viết tay chạy trước**, bắt các trường hợp chắc chắn bằng biểu thức chính quy (regex). Luật được viết **thận trọng**: chỉ bắt khi rất chắc; không chắc thì nhường cho mô hình.
 2. **Mô hình học máy** lo phần còn lại, nơi cách hỏi đa dạng không viết hết thành luật được.
 
-Ưu điểm: những ca quan trọng thì đúng tuyệt đối và giải thích được; mô hình không phải học những ca hiếm. Nhược điểm: luật phải được kiểm thử kỹ để không bắt nhầm câu bình thường. Đề tài kiểm tra mỗi luật mới trên 1.285 câu hỏi mở và đếm số câu bị đổi quyết định (mục 3.6).
+Ưu điểm: những ca quan trọng thì đúng tuyệt đối và giải thích được; mô hình không phải học những ca hiếm. Nhược điểm: luật phải được kiểm thử kỹ để không bắt nhầm câu bình thường. Đề tài kiểm tra mỗi luật mới trên 1.285 câu hỏi mở và đếm số câu bị đổi quyết định (mục 3.3.2).
 
 **Ngưỡng tin cậy và "không chắc thì hỏi lại".** Một hướng khác để bớt sai là cho mô hình được **từ chối đoán**: nếu xác suất của nhãn tốt nhất thấp hơn một ngưỡng, hệ thống không làm theo nhãn đó mà hỏi lại người dùng. Kỹ thuật này gọi là **phân lớp có lựa chọn (selective classification)** [50]. Hạ ngưỡng thì hệ thống trả lời được nhiều câu hơn nhưng sai nhiều hơn; nâng ngưỡng thì ít sai hơn nhưng hỏi lại nhiều hơn. Điều kiện để dùng được là xác suất của mô hình phải "đáng tin": mô hình nói 90% thì khoảng 90% số lần phải đúng.
 
@@ -1114,7 +1183,7 @@ Với nhãn "từ chối", để lọt (FN) nguy hiểm hơn từ chối oan (FP
 
 K là số nhãn. Macro-F1 tính mỗi nhãn **ngang nhau**, nên nhãn hiếm bị sai sẽ kéo điểm xuống rõ. Micro-F1 tính mỗi **câu** ngang nhau; với bài toán mỗi câu một nhãn, micro-F1 bằng đúng accuracy, nên bị nhãn phổ biến lấn át.
 
-Ví dụ thật trên 810 câu development (83,8% là `answer`), mô hình TF-IDF + hồi quy logistic học từ 640 câu của dữ liệu router v5 (chi tiết ở mục 3.10.4):
+Ví dụ thật trên 810 câu development (83,8% là `answer`), mô hình TF-IDF + hồi quy logistic học từ 640 câu của dữ liệu router v5 (chi tiết ở mục 3.4.4):
 
 *Bảng 2.12. Accuracy và macro-F1 khi nhãn bị lệch*
 
@@ -1142,7 +1211,11 @@ Mô hình "luôn đoán `answer`" không làm được gì có ích mà accuracy
 
 Đọc theo hàng: trong 48 câu ngoài phạm vi, mô hình chỉ nhận ra 15 câu, còn 25 câu bị coi là câu cần trả lời. Đây đúng là loại lỗi nguy hiểm nhất: bot đem tài liệu không liên quan ra trả lời một câu không phải việc của shop.
 
-Còn một cách khác là **lấy mẫu lại**: nhân bản câu của nhãn hiếm, hoặc bớt câu của nhãn phổ biến. Khi huấn luyện router v5, đề tài dùng cách nhân bản: các nhóm câu mới được đưa vào dữ liệu học hai lần (mục 3.8).
+Hình 2.12 tô màu cùng ma trận theo tỉ lệ trên từng hàng, nên nhãn hiếm và nhãn phổ biến so được với nhau.
+
+![Hình 2.12. Ma trận nhầm lẫn của Bảng 2.13 tô theo tỉ lệ từng hàng](hinh/h2_12_ma_tran_nham_lan.png)
+
+Còn một cách khác là **lấy mẫu lại**: nhân bản câu của nhãn hiếm, hoặc bớt câu của nhãn phổ biến. Khi huấn luyện router v5, đề tài dùng cách nhân bản: các nhóm câu mới được đưa vào dữ liệu học hai lần (mục 3.2.5).
 
 ### 2.8.2. Đánh giá truy xuất
 
@@ -1175,11 +1248,239 @@ Nếu câu thứ 3 cần **hai** đoạn đúng và chỉ đoạn thứ nhất (
 - Câu trả lời có chứa câu bằng chứng bắt buộc không (cho phép vài cách diễn đạt tương đương).
 - Con số có khớp với số tính bằng SQL từ cơ sở dữ liệu không.
 
-**Giảm dao động giữa các lần chạy.** Mọi lời gọi mô hình của chatbot khách hàng dùng **temperature = 0** (luôn chọn từ có xác suất cao nhất, không lấy mẫu ngẫu nhiên) và đầu ra bị ràng buộc theo một **JSON schema** (mô hình chỉ được sinh JSON đúng các trường và giá trị cho phép). Đề tài không đặt seed riêng: với temperature = 0 thì không có bước lấy mẫu nào cần seed. Dù vậy, kết quả vẫn có thể lệch nhẹ giữa hai lần chạy, do phép tính số thực trên GPU không hoàn toàn cố định và do dịch vụ phụ (vector nhúng) đôi khi quá thời gian chờ. Vì vậy mỗi phiên bản chạy **hai lần**. Một câu chỉ bị tính là "từ đạt thành trượt" khi nó trượt ở **mọi** lần chạy, còn câu đạt lần này trượt lần kia được tách riêng là **dao động**. Hai lần chạy chỉ **giảm** và **phát hiện** được dao động, không loại bỏ hẳn được nó. Trợ lý admin (mục 3.13) và bản Text-to-SQL đối chứng là ngoại lệ: chúng dùng temperature = 0,1. Vì vậy với trợ lý admin, mọi con số được kiểm bằng bước truy vết sau khi viết, và ca nào nghi là đổi kết quả thì được chạy lại để xác nhận trước khi kết luận.
+**Giảm dao động giữa các lần chạy.** Mọi lời gọi mô hình của chatbot khách hàng dùng **temperature = 0** (luôn chọn từ có xác suất cao nhất, không lấy mẫu ngẫu nhiên) và đầu ra bị ràng buộc theo một **JSON schema** (mô hình chỉ được sinh JSON đúng các trường và giá trị cho phép). Đề tài không đặt seed riêng: với temperature = 0 thì không có bước lấy mẫu nào cần seed. Dù vậy, kết quả vẫn có thể lệch nhẹ giữa hai lần chạy, do phép tính số thực trên GPU không hoàn toàn cố định và do dịch vụ phụ (vector nhúng) đôi khi quá thời gian chờ. Vì vậy mỗi phiên bản chạy **hai lần**. Một câu chỉ bị tính là "từ đạt thành trượt" khi nó trượt ở **mọi** lần chạy, còn câu đạt lần này trượt lần kia được tách riêng là **dao động**. Hai lần chạy chỉ **giảm** và **phát hiện** được dao động, không loại bỏ hẳn được nó. Trợ lý admin (mục 3.3.4) và bản Text-to-SQL đối chứng là ngoại lệ: chúng dùng temperature = 0,1. Vì vậy với trợ lý admin, mọi con số được kiểm bằng bước truy vết sau khi viết, và ca nào nghi là đổi kết quả thì được chạy lại để xác nhận trước khi kết luận.
 
-## 2.9. Lý do chọn phương pháp cho đề tài
+## 2.9. Phân tích xu hướng doanh thu
 
-*Bảng 2.14. Yêu cầu của đề tài và phương pháp được chọn*
+Phân tích giao dịch bắt đầu từ định nghĩa chỉ số và độ hạt dữ liệu. Mỗi dòng financial_ledger là một bút toán bán hoặc hoàn; doanh thu thuần là tổng revenue có dấu trong kỳ. Giá vốn thuần là tổng cost có dấu; lãi gộp bằng doanh thu thuần trừ giá vốn. Lợi nhuận hoạt động trước lãi vay và thuế trừ thêm chi phí vận hành; không gọi chỉ tiêu này là lợi nhuận ròng. Kỳ sử dụng cận dưới bao gồm và cận trên loại trừ để tránh đếm trùng ngày giáp kỳ.
+
+Chuỗi doanh thu tháng mô tả xu hướng quan sát, chưa chứng minh tác động của khuyến mãi hoặc nguyên nhân tăng giảm. Chênh lệch tương đối phải dùng kỳ gốc làm mẫu số; khi kỳ gốc bằng không thì tỷ lệ không xác định. Tháng không có dữ liệu không tự biến thành tháng doanh thu bằng không. Bộ mô phỏng có một năm giao dịch nên chưa đủ căn cứ khẳng định quy luật mùa vụ hay dự báo thị trường.
+
+Về mặt kỹ thuật, chuỗi doanh thu theo tháng chính là phép **roll-up** (mục 1.2.5) trên chiều thời gian: cộng các bút toán của từng ngày lên mức tháng. Đây là thống kê mô tả, không phải thuật toán học; nhưng nó là bước đầu của mọi phân tích giao dịch, và cũng là chỗ dễ sai nhất về định nghĩa (kỳ, hoàn trả, dấu của bút toán).
+
+**So sánh kỳ.** Mức thay đổi giữa hai kỳ luôn lấy kỳ gốc làm mẫu số:
+
+```math
+\Delta\% = \frac{x_{\text{kỳ này}} - x_{\text{kỳ gốc}}}{x_{\text{kỳ gốc}}} \times 100\%
+```
+
+Kỳ gốc có thể là tháng liền trước (so sánh tháng – month over month) hoặc cùng kỳ năm trước (year over year). So với cùng kỳ năm trước loại được ảnh hưởng mùa vụ, nhưng cần ít nhất hai năm dữ liệu; bộ dữ liệu của đề tài chỉ có một năm nên chỉ so được tháng với tháng và quý với quý.
+
+**Các phương pháp cùng nhánh:**
+
+- **Trung bình trượt (moving average):** thay giá trị mỗi tháng bằng trung bình của k tháng gần nhất để làm mượt dao động ngắn hạn và thấy xu hướng. Hình 2.13 dùng k = 3 trên doanh thu thật của đề tài: tháng 2/2026 có doanh thu thấp nhất năm, nhưng đường trung bình trượt cho thấy mức chung chỉ giảm từ khoảng 1,35 tỷ xuống khoảng 0,94 tỷ đồng rồi đi lên lại.
+- **Phân rã chuỗi thời gian:** tách chuỗi thành ba phần là xu hướng, mùa vụ (lặp theo chu kỳ, ví dụ theo năm) và phần dư. Cần nhiều chu kỳ mới tách được phần mùa vụ.
+- **Dự báo:** làm trơn hàm mũ (Holt–Winters), ARIMA, hoặc mô hình học máy dùng các giá trị trễ làm đặc trưng (ví dụ gradient boosting ở mục 2.6.6). Đây là khai phá dự đoán, khác với mô tả xu hướng.
+
+![Hình 2.13. Doanh thu thuần theo tháng và trung bình trượt 3 tháng, tính từ financial_ledger](hinh/h2_18_trung_binh_truot.png)
+
+Đề tài chỉ dùng roll-up và so sánh kỳ; dự báo chưa được triển khai, vì một năm dữ liệu mô phỏng chưa đủ để kiểm tra mô hình dự báo một cách trung thực.
+
+## 2.10. Phân cụm và phân khúc khách hàng
+
+### 2.10.1. Bài toán phân cụm
+
+**Phân cụm (clustering)** chia một tập đối tượng thành các nhóm sao cho đối tượng trong cùng nhóm giống nhau, còn đối tượng khác nhóm thì khác nhau [1]. Khác với phân lớp, phân cụm **không có nhãn đúng** để học: thuật toán tự tìm cấu trúc, và con người đọc hồ sơ từng cụm để đặt tên. Vì vậy chất lượng của một phân cụm phải được đo bằng các chỉ số nội tại (như silhouette) và bằng việc kết quả có ổn định, có dùng được hay không.
+
+Hai lựa chọn quyết định kết quả là **đặc trưng** (mô tả mỗi đối tượng bằng những con số nào) và **độ đo khoảng cách** (thường là khoảng cách Euclid ở Bảng 2.3). Đặc trưng có thang đo lệch nhau thì phải chuẩn hóa trước, nếu không đặc trưng có số lớn nhất sẽ quyết định gần như toàn bộ khoảng cách.
+
+### 2.10.2. Mô hình RFM
+
+RFM gồm Recency là số ngày từ lần mua còn giá trị gần nhất đến ngày chốt; Frequency là số đơn phân biệt, không phải số dòng hàng; Monetary là tổng tiền của các đơn trong cửa sổ sau khi trừ các khoản hoàn đã biết trước ngày chốt. Đây là định nghĩa theo nhóm đơn mua trong cửa sổ, có thể khác doanh thu trên sổ tài chính theo ngày hạch toán. Đơn hoàn toàn bộ hoặc không còn giá trị mua được loại khỏi nhóm khách đủ điều kiện; các khách không phát sinh mua không được gán điểm chi tiêu giả.
+
+Ba con số R, F, M mô tả hành vi mua của mỗi khách mà không cần thông tin cá nhân. Chúng là đặc trưng đầu vào của bước phân cụm.
+
+### 2.10.3. Thuật toán K-Means
+
+K-Means [57] chia n điểm thành K cụm, mỗi cụm có một **tâm** là trung bình các điểm trong cụm. Thuật toán tìm cách giảm **tổng bình phương khoảng cách** từ mỗi điểm tới tâm cụm của nó (còn gọi là inertia):
+
+```math
+J = \sum_{k=1}^{K} \sum_{\mathbf{x} \in C_k} \lVert \mathbf{x} - \boldsymbol{\mu}_k \rVert^2
+\boldsymbol{\mu}_k = \frac{1}{|C_k|} \sum_{\mathbf{x} \in C_k} \mathbf{x}
+```
+
+Trong đó C_k là tập điểm của cụm k, μ_k là tâm của cụm k. Các bước (thuật toán Lloyd):
+
+1. Chọn K tâm ban đầu (ngẫu nhiên, hoặc theo cách k-means++ [62] để các tâm xa nhau).
+2. **Gán:** mỗi điểm vào cụm có tâm gần nó nhất.
+3. **Cập nhật:** tính lại tâm của mỗi cụm bằng trung bình các điểm trong cụm.
+4. Lặp bước 2–3 đến khi không điểm nào đổi cụm.
+
+Mỗi vòng lặp đều làm J giảm hoặc giữ nguyên, nên thuật toán luôn dừng. Nhưng nó chỉ chắc chắn tới một **cực tiểu địa phương**: chọn tâm ban đầu khác có thể ra kết quả khác. Cách làm phổ biến là chạy nhiều lần với tâm khởi tạo khác nhau rồi giữ lần có J nhỏ nhất (tham số `n_init` của scikit-learn).
+
+**Ví dụ tính tay.** Bảy khách hàng giả định (không phải dữ liệu của cửa hàng) được mô tả bằng số đơn (F) và tổng chi tiêu tính bằng triệu đồng (M); chọn K = 2, lấy A và B làm hai tâm ban đầu.
+
+*Bảng 2.14. Dữ liệu ví dụ K-Means*
+
+| Khách | A | B | C | D | E | F | G |
+|---|---|---|---|---|---|---|---|
+| Số đơn (F) | 1 | 2 | 3 | 5 | 4 | 5 | 4 |
+| Chi tiêu, triệu đồng (M) | 1 | 2 | 4 | 7 | 5 | 5 | 4 |
+
+```text
+Vòng 1 – gán:  tâm μ1 = A(1; 1), μ2 = B(2; 2)
+  C(3; 4):  d(C, μ1) = √(2² + 3²) = 3,606   d(C, μ2) = √(1² + 2²) = 2,236  → cụm 2
+  D, E, F, G cũng gần μ2 hơn; B trùng μ2
+  → cụm 1 = {A}, cụm 2 = {B, C, D, E, F, G}
+Vòng 1 – cập nhật:  μ1 = (1; 1)
+  μ2 = ((2+3+5+4+5+4)/6 ; (2+4+7+5+5+4)/6) = (3,833; 4,5)
+Vòng 2 – gán:
+  B(2; 2): d(B, μ1) = √(1² + 1²) = 1,414   d(B, μ2) = √(1,833² + 2,5²) = 3,100  → chuyển sang cụm 1
+  → cụm 1 = {A, B}, cụm 2 = {C, D, E, F, G}
+Vòng 2 – cập nhật:  μ1 = (1,5; 1,5),  μ2 = (4,2; 5)
+Vòng 3 – gán: không điểm nào đổi cụm → dừng
+```
+
+Hình 2.14 vẽ ba thời điểm của ví dụ: tâm ban đầu, sau vòng 1 và sau vòng 2 (vòng 3 không đổi gì nên dừng). Ví dụ cũng cho thấy vì sao phải chuẩn hóa: nếu M được tính bằng đồng thay vì triệu đồng, chênh lệch chi tiêu sẽ lớn hơn chênh lệch số đơn hàng triệu lần và K-Means gần như chỉ chia theo tiền.
+
+![Hình 2.14. K-Means với K = 2 trên bảy khách hàng: chọn tâm, gán điểm, cập nhật tâm đến khi hội tụ](hinh/h2_13_kmeans_lap.png)
+
+### 2.10.4. Chọn số cụm K
+
+K-Means cần biết trước K. Có hai cách chọn hay dùng (Hình 2.15):
+
+- **Phương pháp khuỷu tay (elbow):** vẽ inertia J theo K. J luôn giảm khi K tăng, nên không chọn K có J nhỏ nhất; ta tìm chỗ đường cong "gãy", sau đó tăng K không giảm J được bao nhiêu nữa.
+- **Hệ số silhouette** [58]: với mỗi điểm i, a(i) là khoảng cách trung bình tới các điểm cùng cụm, b(i) là khoảng cách trung bình tới các điểm của cụm gần nhất khác:
+
+```math
+s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}
+```
+
+s(i) gần 1 nghĩa là điểm nằm gọn trong cụm của nó và xa cụm khác; gần 0 là nằm giữa hai cụm; âm là có lẽ bị gán nhầm cụm. Silhouette trung bình của mọi điểm dùng để so các giá trị K: chọn K có silhouette lớn nhất.
+
+![Hình 2.15. Chọn K trên dữ liệu minh họa có ba nhóm: khuỷu tay của inertia và đỉnh của silhouette cùng chỉ K = 3](hinh/h2_14_chon_k.png)
+
+Để kiểm tra một phân cụm có **ổn định** không, có thể chạy lại với seed khác (hoặc trên dữ liệu kỳ khác) rồi so hai cách chia bằng **chỉ số Rand hiệu chỉnh (Adjusted Rand Index – ARI)** [59]: ARI = 1 khi hai cách chia giống hệt, gần 0 khi giống nhau không hơn chia ngẫu nhiên.
+
+### 2.10.5. Các thuật toán phân cụm cùng nhánh
+
+*Bảng 2.15. So sánh một số thuật toán phân cụm (theo [1], [60], [63])*
+
+| Thuật toán | Ý tưởng | Cần biết trước số cụm | Hình dạng cụm tìm được | Với điểm nhiễu |
+|---|---|---|---|---|
+| K-Means | Gán điểm vào tâm gần nhất, cập nhật tâm bằng trung bình | Có | Gần dạng cầu, kích thước tương tự | Nhạy: một điểm xa kéo lệch tâm |
+| K-Medoids (PAM) [63] | Như K-Means nhưng tâm phải là một điểm thật (medoid) | Có | Gần dạng cầu | Bền hơn K-Means; chậm hơn |
+| Phân cấp gộp (agglomerative) | Mỗi điểm là một cụm, gộp dần hai cụm gần nhất; cắt cây (dendrogram) ở mức mong muốn | Không, chọn khi cắt cây | Tùy cách đo khoảng cách cụm: liên kết đơn đi theo hình dạng, liên kết Ward cho cụm dạng cầu | Liên kết đơn dễ bị "nối chuỗi" qua điểm nhiễu |
+| DBSCAN [60] | Cụm là vùng điểm dày đặc: điểm có ít nhất minPts láng giềng trong bán kính eps | Không | Hình dạng bất kỳ | Tự đánh dấu điểm nhiễu, không ép vào cụm nào |
+| Mô hình hỗn hợp Gauss (GMM, thuật toán EM) | Mỗi cụm là một phân phối Gauss; ước lượng tham số bằng EM | Có | Dạng elip, cho xác suất thuộc từng cụm | Nhạy vừa |
+
+Hình 2.16 cho thấy khác biệt rõ nhất: trên dữ liệu hình lưỡi liềm, K-Means cắt theo khoảng cách tới tâm nên chia sai, còn phân cấp liên kết đơn và DBSCAN đi theo hình dạng.
+
+![Hình 2.16. Ba thuật toán phân cụm trên cùng dữ liệu hình lưỡi liềm; màu theo cụm tìm được, chấm xám là điểm DBSCAN coi là nhiễu](hinh/h2_15_so_sanh_phan_cum.png)
+
+### 2.10.6. Lưu ý khi áp dụng cho khách hàng
+
+Vì Monetary có thang tiền lớn hơn R và F, thử nghiệm dùng log1p trên ba biến rồi StandardScaler trước khi phân cụm. Thử K từ 2 đến 6, random_state 42, n_init 20 và chọn silhouette lớn nhất trong dải đã thử. Silhouette càng lớn cho thấy cụm tách biệt hơn trong không gian đặc trưng đang dùng, không tự chứng minh giá trị kinh doanh. Tâm và nhãn cụm phải được mô tả bằng các thống kê R/F/M, không dùng customer.segment của chương trình sinh dữ liệu làm nhãn học hay gọi sẵn là khách VIP.
+
+Kiểm tra lại các seed 7, 19, 73 bằng adjusted Rand index chỉ phản ánh ổn định khởi tạo. Đánh giá trên cửa sổ thời gian khác và đánh giá của chủ shop vẫn còn cần thiết. Nếu K tốt nhất nằm ở biên dải thử thì phải ghi rõ, không tuyên bố đã tìm được K tối ưu toàn cục.
+
+## 2.11. Luật kết hợp trên giỏ hàng
+
+### 2.11.1. Định nghĩa
+
+Mỗi giỏ là một order_id với tập SKU phân biệt còn được giữ sau hoàn trả tính đến ngày chốt. Mua nhiều đơn của cùng một khách không được gộp thành một giỏ; mua nhiều đơn vị cùng SKU không làm tăng số lần SKU hiện diện trong giỏ. Mẫu số support gồm mọi giỏ còn hàng và có giá trị dương, kể cả giỏ chỉ có một SKU.
+
+Với luật A sang B, support là số giỏ chứa cả A và B chia tổng số giỏ; confidence là số giỏ chứa cả hai chia số giỏ chứa A; lift là confidence chia tỷ lệ giỏ chứa B. Lift lớn hơn 1 cho thấy hai tập xuất hiện cùng nhau nhiều hơn mức độc lập trong mẫu, không phải xác suất mua tăng do chiến dịch.
+
+Công thức ba độ đo và một ví dụ trên dữ liệu thật đã có ở mục 1.4.1. Bài toán khai phá luật kết hợp gồm hai bước [5]: (1) tìm mọi **tập phổ biến**, tức tập mặt hàng có support không dưới ngưỡng; (2) từ mỗi tập phổ biến sinh các luật có confidence không dưới ngưỡng. Bước 1 tốn kém nhất, vì với m mặt hàng có tới 2^m − 1 tập con. Định nghĩa ba độ đo trong báo cáo khớp với tài liệu của thư viện mlxtend [65]; mã Apriori và FP-Growth của đề tài được viết riêng và kiểm bằng đếm vét cạn, không gọi thư viện này.
+
+### 2.11.2. Ví dụ tính tay
+
+Sáu giỏ hàng gồm bốn mặt hàng Laptop, Chuột, SSD, RAM; ngưỡng support là 3 giỏ (50%).
+
+*Bảng 2.16. Sáu giỏ hàng của ví dụ*
+
+| Giỏ | Mặt hàng |
+|---|---|
+| T1 | Laptop, Chuột, SSD |
+| T2 | Laptop, Chuột |
+| T3 | Laptop, Chuột, RAM |
+| T4 | Laptop, SSD |
+| T5 | Chuột, RAM |
+| T6 | Laptop, Chuột, SSD, RAM |
+
+Đếm: Laptop 5 giỏ, Chuột 5, SSD 3, RAM 3; cặp {Laptop, Chuột} 4, {Laptop, SSD} 3, {Chuột, RAM} 3, các cặp còn lại 1–2. Ba cặp đạt ngưỡng sinh ra sáu luật:
+
+*Bảng 2.17. Các luật từ ba cặp phổ biến*
+
+| Luật | Support | Confidence | P(vế phải) | Lift |
+|---|---|---|---|---|
+| Laptop → Chuột | 4/6 = 0,667 | 4/5 = 0,80 | 5/6 = 0,833 | 0,96 |
+| Chuột → Laptop | 4/6 = 0,667 | 4/5 = 0,80 | 5/6 = 0,833 | 0,96 |
+| Laptop → SSD | 3/6 = 0,500 | 3/5 = 0,60 | 3/6 = 0,500 | 1,20 |
+| SSD → Laptop | 3/6 = 0,500 | 3/3 = 1,00 | 5/6 = 0,833 | 1,20 |
+| Chuột → RAM | 3/6 = 0,500 | 3/5 = 0,60 | 3/6 = 0,500 | 1,20 |
+| RAM → Chuột | 3/6 = 0,500 | 3/3 = 1,00 | 5/6 = 0,833 | 1,20 |
+
+Luật Laptop → Chuột có confidence cao (80%) nhưng lift 0,96 < 1: laptop và chuột đều có ở 5/6 số giỏ, nên gặp nhau nhiều chỉ vì cả hai đều phổ biến, không phải vì mua cái này kéo theo cái kia. Ví dụ cho thấy **không thể chọn luật chỉ theo confidence**; phải xem cả lift. Ngược lại SSD → Laptop có confidence 100% và lift 1,2.
+
+### 2.11.3. Thuật toán Apriori
+
+Apriori [5] dựa trên một tính chất: **mọi tập con của một tập phổ biến cũng phổ biến**. Nói ngược lại, nếu {Chuột, SSD} không phổ biến thì không tập nào chứa nó, như {Laptop, Chuột, SSD}, có thể phổ biến. Thuật toán đi theo từng mức kích thước:
+
+1. Quét dữ liệu, đếm từng mặt hàng, giữ các mặt hàng đạt ngưỡng (L1).
+2. Ghép các tập phổ biến kích thước k thành ứng viên kích thước k + 1 (C(k+1)).
+3. **Cắt tỉa:** bỏ ứng viên có một tập con kích thước k không nằm trong Lk, chưa cần đếm.
+4. Quét dữ liệu để đếm các ứng viên còn lại, giữ ứng viên đạt ngưỡng (L(k+1)).
+5. Lặp đến khi không còn ứng viên.
+
+Áp vào ví dụ (Hình 2.17): L1 có cả 4 mặt hàng. C2 có 6 cặp; sau khi đếm, L2 = {Laptop, Chuột}, {Laptop, SSD}, {Chuột, RAM}. Phép ghép chỉ nối hai cặp có chung phần tử đầu: {Laptop, Chuột} và {Laptop, SSD} cho đúng một ứng viên {Laptop, Chuột, SSD}; {Chuột, RAM} không có cặp nào để ghép. Tập con {Chuột, SSD} của ứng viên này chỉ có 2 giỏ nên ứng viên bị loại ngay, và thuật toán dừng mà không phải đếm tập ba phần tử nào.
+
+![Hình 2.17. Apriori trên sáu giỏ: tập phổ biến (xanh), tập dưới ngưỡng (đỏ) và ứng viên bị cắt tỉa trước khi đếm (xám)](hinh/h2_16_apriori.png)
+
+Nhược điểm của Apriori là phải quét dữ liệu một lần cho mỗi mức, và khi ngưỡng thấp thì số ứng viên có thể bùng nổ.
+
+### 2.11.4. Thuật toán FP-Growth
+
+FP-Growth [61] tìm cùng các tập phổ biến nhưng **không sinh ứng viên**. Thuật toán chỉ quét dữ liệu hai lần:
+
+1. Lần 1: đếm từng mặt hàng, bỏ mặt hàng dưới ngưỡng, sắp các mặt hàng còn lại theo tần suất giảm dần.
+2. Lần 2: đưa từng giỏ (đã sắp theo thứ tự trên) vào một cây tiền tố gọi là **cây FP**. Các giỏ có chung phần đầu dùng chung nhánh, mỗi nút giữ số giỏ đi qua nó.
+3. Khai thác từ mặt hàng ít phổ biến nhất trở lên: với mỗi mặt hàng, gom các đường đi từ gốc tới nó (**cơ sở mẫu điều kiện**), đếm lại, rồi đệ quy trên cây con.
+
+Với ví dụ, thứ tự là Laptop 5, Chuột 5, SSD 3, RAM 3 (Hình 2.18). Cơ sở mẫu điều kiện của RAM gồm ba đường {Laptop, Chuột, SSD}:1, {Laptop, Chuột}:1 và {Chuột}:1. Trong đó Chuột có tổng 3 (đạt ngưỡng), Laptop 2, SSD 1, nên tập phổ biến chứa RAM là {Chuột, RAM} với 3 giỏ, đúng như Apriori.
+
+![Hình 2.18. Cây FP của sáu giỏ ví dụ; các giỏ có chung phần đầu dùng chung nhánh](hinh/h2_17_fp_tree.png)
+
+### 2.11.5. So sánh các thuật toán cùng nhánh
+
+*Bảng 2.18. Apriori [5], FP-Growth [61] và Eclat [64]*
+
+| Tiêu chí | Apriori | FP-Growth | Eclat |
+|---|---|---|---|
+| Cách biểu diễn dữ liệu | Danh sách giỏ (theo chiều ngang) | Cây FP nén các giỏ chung phần đầu | Mỗi mặt hàng kèm danh sách mã giỏ chứa nó (theo chiều dọc) |
+| Sinh ứng viên | Có, theo từng mức | Không | Có, đếm bằng giao hai danh sách mã giỏ |
+| Số lần quét dữ liệu | Một lần mỗi mức | Hai lần | Một lần để dựng danh sách |
+| Bộ nhớ | Ít | Cây có thể lớn khi giỏ ít trùng nhau | Danh sách mã giỏ có thể dài |
+| Phù hợp | Dữ liệu nhỏ, dễ cài và dễ kiểm | Dữ liệu lớn, ngưỡng thấp | Dữ liệu dày, nhiều mặt hàng |
+
+Cả ba cho **cùng một tập kết quả** với cùng ngưỡng; khác nhau ở tốc độ và bộ nhớ. Vì vậy chạy hai thuật toán rồi so kết quả là một cách kiểm tra cài đặt.
+
+### 2.11.6. Ngưỡng và cách đọc kết quả trong đề tài
+
+Ngưỡng thử nghiệm được chốt trước: support tối thiểu 1%, đồng thời tối thiểu 5 giỏ; confidence tối thiểu 15%; chỉ báo các luật có lift lớn hơn 1. Cần công bố cả số giỏ đồng xuất hiện và hai mẫu số, không chỉ phần trăm. Thử riêng cấp SKU và cấp nhóm hàng; nhóm hàng có thể đủ mẫu dù từng SKU không đủ. Không có luật đạt ngưỡng là một kết quả hợp lệ. Không âm thầm hạ ngưỡng để tạo gợi ý bán kèm.
+
+Gợi ý combo chỉ nên coi là giả thuyết để chủ shop xem xét sau khi kiểm tra tương thích, tồn kho và biên lợi nhuận. Không kết luận quan hệ nhân quả hay hiệu quả tăng doanh thu từ luật trên dữ liệu do simulator tạo.
+
+Đề tài cài Apriori làm thuật toán chính (giới hạn tập tối đa 3 phần tử) và cài thêm FP-Growth để đối chiếu; kết quả đối chiếu ở mục 3.4.5.
+
+## 2.12. Kiến trúc hỏi đáp và kiểm soát sai số
+
+Text-to-SQL sinh câu SQL từ câu hỏi; ưu điểm là linh hoạt nhưng cần kiểm tra ngữ nghĩa, bảng và cột được phép, quyền chỉ đọc, giới hạn tài nguyên và kết quả. Pandas Agent có thể sinh mã phân tích nên cần sandbox riêng, giới hạn tệp và mạng, không thực thi mã tùy ý trên máy chứa dữ liệu bán hàng. Đây là hai hướng được nghiên cứu, không phải tính năng đã mở cho model trong TechStore. Mục 3.4.7 đo một bản Text-to-SQL có kiểm soát trên cùng bộ câu hỏi với trợ lý admin.
+
+Hệ thống hiện dùng lựa chọn ý định và kỳ rồi gọi truy vấn mẫu có tham số hoặc phép tính bằng code; không thực thi SQL/Python do LLM tự viết. RAG dùng cho chính sách, mô tả và báo cáo đã có. Số liệu hiện hành phải lấy từ công cụ SQL với ngày chốt và phiên bản nguồn; không lấy con số trong lịch sử chat làm dữ liệu mới. Khi nối bảng phải tổng hợp về đúng độ hạt trước để tránh nhân bản doanh thu.
+
+Luồng kiểm soát gồm xác thực vai trò ở server, xác định chỉ tiêu và kỳ, kiểm tra đầu vào, chạy công cụ chỉ đọc, đối chiếu nguồn và đơn vị rồi diễn đạt. Thiếu kỳ hoặc đối tượng thì hỏi rõ; thiếu dữ liệu thì nêu chưa xác minh; thiếu quyền thì từ chối; tính năng chưa nối vào chatbot thì báo chưa hỗ trợ. Số liệu tính bằng SQL vẫn có thể sai nếu ánh xạ câu hỏi, kỳ, hoàn trả hoặc dữ liệu đầu vào sai; do đó không tuyên bố SQL bảo đảm mọi câu trả lời đúng tuyệt đối.
+
+Đánh giá phải tách độ chính xác truy vấn số liệu, độ đúng của dẫn nguồn, tính hữu ích của đề xuất và thời gian đầu cuối. Bộ câu hỏi admin cần có đáp án SQL độc lập, ca nhiều lượt, ngoài phạm vi, phủ định, thiếu dữ liệu và giả mạo vai trò. Độ trễ p50/p95 phải đo riêng khởi động lạnh, lượt ấm và tải đồng thời; không dùng thời gian unit test hay thời gian chạy SQL thay độ trễ chatbot.
+
+Rủi ro bảo mật gồm giả mạo role, prompt injection trong câu hỏi/tài liệu, rò báo cáo qua chỉ mục hoặc log, truy cập chéo phiên và lộ khóa dịch vụ. Backend phải lấy vai trò từ xác thực, lọc tài liệu trước truy xuất, giới hạn công cụ và đường dẫn, tránh PII trong prompt/log, giới hạn thời gian/số dòng và ghi audit. Khóa API nội bộ không thay cho phân quyền người dùng. Không coi các lớp kiểm tra này là bằng chứng đã kiểm thử đầy đủ trước mọi tấn công.
+
+Các mục 2.9–2.12 là cơ sở lý thuyết cho phần khai phá giao dịch (mục 3.2.6–3.2.8 và 3.4.5) và trợ lý phân tích cho quản trị viên (mục 3.3.4) ở Chương 3.
+
+## 2.13. Lý do chọn phương pháp cho đề tài
+
+*Bảng 2.19. Yêu cầu của đề tài và phương pháp được chọn*
 
 | Yêu cầu | Phương pháp chọn | Lý do |
 |---|---|---|
@@ -1191,56 +1492,23 @@ Nếu câu thứ 3 cần **hai** đoạn đúng và chỉ đoạn thứ nhất (
 | Chọn đúng câu bằng chứng trong bản ghi sản phẩm | Qwen3 4B tinh chỉnh LoRA (bản v1) | Bản gốc hay lấy thêm dòng thông số không được hỏi |
 | Ca nhạy cảm phải chắc chắn đúng | Luật viết tay chạy trước mô hình | Giải thích được, không phụ thuộc xác suất |
 | Số liệu kinh doanh phải đúng tuyệt đối | Tính bằng SQL, không để mô hình tự tính | Mô hình ngôn ngữ cộng trừ không đáng tin |
+| Xu hướng doanh thu theo tháng | Roll-up bằng SQL trên `financial_ledger` | Chỉ là phép cộng có kiểm chứng, không cần mô hình |
+| Chia khách thành nhóm theo hành vi mua | RFM + K-Means (log1p, chuẩn hóa z-score, chọn K theo silhouette) | Dễ giải thích bằng hồ sơ cụm; dữ liệu ba chiều nên chạy nhanh; có kiểm tra ổn định bằng ARI |
+| Tìm nhóm hàng hay mua cùng | Apriori, đối chiếu bằng FP-Growth | 1.405 giỏ và ít nhóm hàng nên Apriori đủ nhanh, dễ kiểm bằng đếm vét cạn; FP-Growth để kiểm chéo |
 
 **Vì sao không dùng PhoBERT tinh chỉnh làm bộ phân lớp ý định?** Đây là cách làm chuẩn cho tiếng Việt: mô hình JointIDSF xây trên PhoBERT cho kết quả tốt trên PhoATIS [38], và PhoBERT nhỏ (khoảng 135 triệu tham số so với 4 tỉ của Qwen3 4B), chạy nhanh trên CPU. Đề tài chưa chọn cách này vì ba lý do:
 
 1. **Không có dữ liệu có nhãn thật.** PhoATIS có 5.871 câu do người gán nhãn. Đề tài chỉ có 640 câu router tự sinh, trong đó nhiều nhãn chỉ có 4–13 câu. Mô hình phân lớp học từ chừng đó câu rất dễ học thuộc khuôn câu tự sinh. LLM bản gốc thì không cần dữ liệu có nhãn: chỉ cần mô tả nhãn trong lời nhắc.
 2. **Router không chỉ chọn nhãn.** Mỗi lần gọi, router trả về một JSON gồm hướng xử lý, câu tìm kiếm đã viết lại (ví dụ thay "nó" bằng tên máy ở lượt trước), loại tài liệu cần tìm, nhóm sản phẩm, và cờ "đòi dữ liệu nội bộ". Bộ phân lớp PhoBERT chỉ làm được phần đầu, phần còn lại cần thêm mô hình khác.
-3. **Đo thử bằng mốc so sánh đơn giản.** Một mô hình TF-IDF + hồi quy logistic (cùng họ "túi từ + bộ phân lớp tuyến tính" như các thuật toán ở mục 2.6), học từ 640 câu router, đạt macro-F1 0,626 trên phần validation; cả hệ thống (luật + Qwen3 4B) đạt 0,828 (mục 3.10.4).
+3. **Đo thử bằng mốc so sánh đơn giản.** Một mô hình TF-IDF + hồi quy logistic (cùng họ "túi từ + bộ phân lớp tuyến tính" như các thuật toán ở mục 2.6), học từ 640 câu router, đạt macro-F1 0,626 trên phần validation; cả hệ thống (luật + Qwen3 4B) đạt 0,828 (mục 3.4.4).
 
 PhoBERT tinh chỉnh vẫn là hướng đáng thử khi có câu hỏi thật của khách để gán nhãn. Khi đó nên đo nó trên cùng các bộ câu hỏi, so với mốc TF-IDF + hồi quy logistic và với router hiện tại.
 
-## 2.10 Phân tích doanh thu và phân khúc khách hàng
-
-Phân tích giao dịch bắt đầu từ định nghĩa chỉ số và độ hạt dữ liệu. Mỗi dòng financial_ledger là một bút toán bán hoặc hoàn; doanh thu thuần là tổng revenue có dấu trong kỳ. Giá vốn thuần là tổng cost có dấu; lãi gộp bằng doanh thu thuần trừ giá vốn. Lợi nhuận hoạt động trước lãi vay và thuế trừ thêm chi phí vận hành; không gọi chỉ tiêu này là lợi nhuận ròng. Kỳ sử dụng cận dưới bao gồm và cận trên loại trừ để tránh đếm trùng ngày giáp kỳ.
-
-Chuỗi doanh thu tháng mô tả xu hướng quan sát, chưa chứng minh tác động của khuyến mãi hoặc nguyên nhân tăng giảm. Chênh lệch tương đối phải dùng kỳ gốc làm mẫu số; khi kỳ gốc bằng không thì tỷ lệ không xác định. Tháng không có dữ liệu không tự biến thành tháng doanh thu bằng không. Bộ mô phỏng có một năm giao dịch nên chưa đủ căn cứ khẳng định quy luật mùa vụ hay dự báo thị trường.
-
-RFM gồm Recency là số ngày từ lần mua còn giá trị gần nhất đến ngày chốt; Frequency là số đơn phân biệt, không phải số dòng hàng; Monetary là tổng tiền của các đơn trong cửa sổ sau khi trừ các khoản hoàn đã biết trước ngày chốt. Đây là định nghĩa theo nhóm đơn mua trong cửa sổ, có thể khác doanh thu trên sổ tài chính theo ngày hạch toán. Đơn hoàn toàn bộ hoặc không còn giá trị mua được loại khỏi nhóm khách đủ điều kiện; các khách không phát sinh mua không được gán điểm chi tiêu giả.
-
-K-Means tìm các tâm cụm để giảm tổng bình phương khoảng cách trong cụm. Vì Monetary có thang tiền lớn hơn R và F, thử nghiệm dùng log1p trên ba biến rồi StandardScaler trước khi phân cụm. Thử K từ 2 đến 6, random_state 42, n_init 20 và chọn silhouette lớn nhất trong dải đã thử. Silhouette càng lớn cho thấy cụm tách biệt hơn trong không gian đặc trưng đang dùng, không tự chứng minh giá trị kinh doanh. Tâm và nhãn cụm phải được mô tả bằng các thống kê R/F/M, không dùng customer.segment của chương trình sinh dữ liệu làm nhãn học hay gọi sẵn là khách VIP.
-
-Kiểm tra lại các seed 7, 19, 73 bằng adjusted Rand index chỉ phản ánh ổn định khởi tạo. Đánh giá trên cửa sổ thời gian khác và đánh giá của chủ shop vẫn còn cần thiết. Nếu K tốt nhất nằm ở biên dải thử thì phải ghi rõ, không tuyên bố đã tìm được K tối ưu toàn cục.
-
-## 2.11 Luật kết hợp trên giỏ hàng
-
-Mỗi giỏ là một order_id với tập SKU phân biệt còn được giữ sau hoàn trả tính đến ngày chốt. Mua nhiều đơn của cùng một khách không được gộp thành một giỏ; mua nhiều đơn vị cùng SKU không làm tăng số lần SKU hiện diện trong giỏ. Mẫu số support gồm mọi giỏ còn hàng và có giá trị dương, kể cả giỏ chỉ có một SKU.
-
-Với luật A sang B, support là số giỏ chứa cả A và B chia tổng số giỏ; confidence là số giỏ chứa cả hai chia số giỏ chứa A; lift là confidence chia tỷ lệ giỏ chứa B. Lift lớn hơn 1 cho thấy hai tập xuất hiện cùng nhau nhiều hơn mức độc lập trong mẫu, không phải xác suất mua tăng do chiến dịch.
-
-Apriori khai thác tính chất mọi tập con của tập phổ biến cũng phải phổ biến: tạo tập ứng viên, loại ứng viên có tập con không phổ biến, đếm số giỏ và giữ tập đạt ngưỡng. FP-Growth dùng cấu trúc cây để tránh sinh nhiều ứng viên. Lượt thử 25/11 chưa cài FP-Growth; bản cài đặt để đối chiếu được bổ sung ở mục 3.13.2. Nguyên mẫu Apriori giới hạn tập tối đa 3 phần tử để kiểm soát chi phí.
-
-Ngưỡng thử nghiệm được chốt trước: support tối thiểu 1%, đồng thời tối thiểu 5 giỏ; confidence tối thiểu 15%; chỉ báo các luật có lift lớn hơn 1. Cần công bố cả số giỏ đồng xuất hiện và hai mẫu số, không chỉ phần trăm. Thử riêng cấp SKU và cấp nhóm hàng; nhóm hàng có thể đủ mẫu dù từng SKU không đủ. Không có luật đạt ngưỡng là một kết quả hợp lệ. Không âm thầm hạ ngưỡng để tạo gợi ý bán kèm.
-
-Gợi ý combo chỉ nên coi là giả thuyết để chủ shop xem xét sau khi kiểm tra tương thích, tồn kho và biên lợi nhuận. Không kết luận quan hệ nhân quả hay hiệu quả tăng doanh thu từ luật trên dữ liệu do simulator tạo.
-
-## 2.12 Kiến trúc hỏi đáp và kiểm soát sai số
-
-Text-to-SQL sinh câu SQL từ câu hỏi; ưu điểm là linh hoạt nhưng cần kiểm tra ngữ nghĩa, bảng và cột được phép, quyền chỉ đọc, giới hạn tài nguyên và kết quả. Pandas Agent có thể sinh mã phân tích nên cần sandbox riêng, giới hạn tệp và mạng, không thực thi mã tùy ý trên máy chứa dữ liệu bán hàng. Đây là hai hướng được nghiên cứu, không phải tính năng đã mở cho model trong TechStore. Mục 3.13.5 đo một bản Text-to-SQL có kiểm soát trên cùng bộ câu hỏi với trợ lý admin.
-
-Hệ thống hiện dùng lựa chọn ý định và kỳ rồi gọi truy vấn mẫu có tham số hoặc phép tính bằng code; không thực thi SQL/Python do LLM tự viết. RAG dùng cho chính sách, mô tả và báo cáo đã có. Số liệu hiện hành phải lấy từ công cụ SQL với ngày chốt và phiên bản nguồn; không lấy con số trong lịch sử chat làm dữ liệu mới. Khi nối bảng phải tổng hợp về đúng độ hạt trước để tránh nhân bản doanh thu.
-
-Luồng kiểm soát gồm xác thực vai trò ở server, xác định chỉ tiêu và kỳ, kiểm tra đầu vào, chạy công cụ chỉ đọc, đối chiếu nguồn và đơn vị rồi diễn đạt. Thiếu kỳ hoặc đối tượng thì hỏi rõ; thiếu dữ liệu thì nêu chưa xác minh; thiếu quyền thì từ chối; tính năng chưa nối vào chatbot thì báo chưa hỗ trợ. Số liệu tính bằng SQL vẫn có thể sai nếu ánh xạ câu hỏi, kỳ, hoàn trả hoặc dữ liệu đầu vào sai; do đó không tuyên bố SQL bảo đảm mọi câu trả lời đúng tuyệt đối.
-
-Đánh giá phải tách độ chính xác truy vấn số liệu, độ đúng của dẫn nguồn, tính hữu ích của đề xuất và thời gian đầu cuối. Bộ câu hỏi admin cần có đáp án SQL độc lập, ca nhiều lượt, ngoài phạm vi, phủ định, thiếu dữ liệu và giả mạo vai trò. Độ trễ p50/p95 phải đo riêng khởi động lạnh, lượt ấm và tải đồng thời; không dùng thời gian unit test hay thời gian chạy SQL thay độ trễ chatbot.
-
-Rủi ro bảo mật gồm giả mạo role, prompt injection trong câu hỏi/tài liệu, rò báo cáo qua chỉ mục hoặc log, truy cập chéo phiên và lộ khóa dịch vụ. Backend phải lấy vai trò từ xác thực, lọc tài liệu trước truy xuất, giới hạn công cụ và đường dẫn, tránh PII trong prompt/log, giới hạn thời gian/số dòng và ghi audit. Khóa API nội bộ không thay cho phân quyền người dùng. Không coi các lớp kiểm tra này là bằng chứng đã kiểm thử đầy đủ trước mọi tấn công.
-
-Các mục 2.10–2.12 bổ sung phân tích doanh thu, RFM/K-Means, Apriori và cách phân biệt SQL có kiểm soát với Text-to-SQL/Pandas Agent. Đây là cơ sở cho thử nghiệm giao dịch và giới hạn đánh giá ở mục 3.12.
-
 ## Tiểu kết Chương 2
 
-Chương 2 đã trình bày các thuật toán của nhánh khai phá văn bản – truy xuất thông tin – phân lớp:
+Chương 2 đã trình bày các thuật toán cùng nhánh với đề tài, chia làm hai nhánh.
+
+**Nhánh khai phá văn bản – truy xuất thông tin – phân lớp (cho chatbot):**
 
 - tiền xử lý tiếng Việt;
 - biểu diễn văn bản: túi từ, TF-IDF, vector nhúng;
@@ -1249,18 +1517,30 @@ Chương 2 đã trình bày các thuật toán của nhánh khai phá văn bản
 - phân lớp: kNN, Naive Bayes, hồi quy logistic, SVM, cây quyết định, transformer tinh chỉnh bằng LoRA, và cách xử lý nhãn lệch;
 - cách đánh giá: macro-F1, Hit@k, Recall@k, MRR.
 
+**Nhánh khai phá giao dịch (cho trợ lý quản trị):**
+
+- xu hướng doanh thu là phép roll-up trên chiều thời gian;
+- phân cụm: K-Means và cách chọn K bằng khuỷu tay, silhouette; so sánh với K-Medoids, phân cấp, DBSCAN, GMM; kiểm tra ổn định bằng ARI;
+- luật kết hợp: support, confidence, lift; Apriori, FP-Growth và Eclat.
+
 Các ví dụ tính tay cho thấy:
 
 - BM25 khắc phục điểm yếu IDF bằng 0 của TF-IDF cổ điển.
 - RRF gộp được nhiều bảng xếp hạng mà không cần chuẩn hóa điểm.
 - Naive Bayes và cây quyết định "cân" từng từ để chọn nhãn.
 - Với nhãn lệch, accuracy có thể cao mà mô hình vô dụng.
+- K-Means hội tụ sau vài vòng, nhưng kết quả phụ thuộc tâm ban đầu và thang đo của đặc trưng.
+- Một luật có confidence 80% vẫn có thể có lift dưới 1; phải đọc cả ba độ đo.
 
-Các con số kỹ thuật đều lấy từ cấu hình và code thật: giới hạn 256 token của mô hình vector nhúng, bản BM25 kiểu Lucene, 33 triệu tham số LoRA. Chương 3 trình bày cách đề tài ghép các thuật toán này thành một chatbot hoàn chỉnh.
+Các con số kỹ thuật đều lấy từ cấu hình và code thật: giới hạn 256 token của mô hình vector nhúng, bản BM25 kiểu Lucene, 33 triệu tham số LoRA. Chương 3 trình bày cách đề tài dùng các thuật toán này để xây dựng ứng dụng.
 
-# CHƯƠNG 3. ỨNG DỤNG VÀO CHATBOT TECHSTORE
+# CHƯƠNG 3. XÂY DỰNG ỨNG DỤNG CHATBOT TECHSTORE
 
-## 3.1. Bài toán và yêu cầu
+Chương này đi theo bốn bước: mục 3.1 nêu bài toán và các thuật toán được chọn; mục 3.2 mô tả cách áp dụng từng thuật toán lên dữ liệu của cửa hàng; mục 3.3 trình bày thiết kế chương trình; mục 3.4 trình bày kết quả cài đặt và đánh giá.
+
+## 3.1. Bài toán và các thuật toán sử dụng
+
+### 3.1.1. Bài toán và yêu cầu
 
 TechStore là một cửa hàng (mô phỏng) bán laptop và linh kiện máy tính. Chatbot phục vụ hai vai trò:
 
@@ -1279,15 +1559,35 @@ Hình 3.1 tóm tắt đề tài theo năm yêu cầu: đã làm gì, số đo ch
 
 ![Hình 3.1. Năm yêu cầu của đề tài: đã làm gì, bằng chứng và phần còn thiếu](hinh/h3_1_tong_quan_yeu_cau.png)
 
-## 3.2. Nguồn dữ liệu
+### 3.1.2. Các thuật toán được chọn
+
+*Bảng 3.1. Các bài toán con của đề tài và thuật toán được dùng*
+
+| Bài toán con | Thuật toán | Lý thuyết (mục) | Áp dụng (mục) |
+|---|---|---|---|
+| Tìm đoạn tài liệu liên quan cho câu hỏi | BM25 + TF-IDF + vector nhúng, trộn thứ hạng bằng RRF | 2.3–2.5 | 3.2.4 |
+| Hiểu ý định câu hỏi | Luật viết tay chạy trước + Qwen3 4B trả JSON; LoRA đã thử | 2.6–2.7 | 3.2.5 |
+| Mô tả xu hướng doanh thu | Roll-up theo tháng bằng SQL | 1.2.5, 2.9 | 3.2.6 |
+| Chia khách thành nhóm | RFM + K-Means, chọn K theo silhouette | 2.10 | 3.2.7, 3.4.5 |
+| Tìm nhóm hàng hay mua cùng | Apriori, đối chiếu FP-Growth | 2.11 | 3.2.8, 3.4.5 |
+| Trả lời số liệu cho quản trị viên | Công cụ SQL tham số, agent LangGraph chọn công cụ | 2.12 | 3.3.3, 3.3.4 |
+| Tư vấn mua, so sánh, ráp cấu hình PC | Lọc và xếp hạng trên bảng sản phẩm bằng luật | — | 3.3.2 |
+
+Hai nhánh thuật toán dùng chung một kho dữ liệu (`shop.sqlite`) nhưng phục vụ hai nhóm người dùng: nhánh khai phá văn bản trả lời khách, nhánh khai phá giao dịch phục vụ quản trị viên.
+
+## 3.2. Áp dụng thuật toán vào bài toán
+
+### 3.2.1. Nguồn dữ liệu
+
+Hình 3.2 gom các nguồn dữ liệu của đề tài vào một sơ đồ.
 
 ![Hình 3.2. Bản đồ nguồn dữ liệu của đề tài](hinh/h3_2_ban_do_nguon_du_lieu.png)
 
 Mọi dữ liệu, ảnh, tài liệu và mô hình đều được ghi nguồn: link gốc, ngày lấy, giấy phép, đã đổi gì. Danh sách đầy đủ nằm ở Phụ lục A. Tóm tắt như sau.
 
-### 3.2.1. Thông số sản phẩm (67 sản phẩm)
+#### 3.2.1.1. Thông số sản phẩm (67 sản phẩm)
 
-*Bảng 3.1. Nguồn thông số sản phẩm*
+*Bảng 3.2. Nguồn thông số sản phẩm*
 
 | Nguồn | Số sản phẩm | Giấy phép | Ghi chú |
 |---|---|---|---|
@@ -1296,7 +1596,7 @@ Mọi dữ liệu, ảnh, tài liệu và mô hình đều được ghi nguồn:
 
 Mỗi sản phẩm trong `products.sqlite` lưu `source_id`, `source_file`, `source_row`, `source_sha256`, nên truy được về **đúng dòng** trong file gốc và kiểm tra được file gốc chưa bị sửa.
 
-### 3.2.2. Dữ liệu kinh doanh (mô phỏng)
+#### 3.2.1.2. Dữ liệu kinh doanh (mô phỏng)
 
 **Toàn bộ đơn hàng, giá bán VND, tồn kho, giá vốn, chi phí và khách hàng đều là dữ liệu mô phỏng**, không phải số của một cửa hàng thật. Lý do: dữ liệu bán hàng thật của cửa hàng là bí mật kinh doanh, không có bộ công khai nào vừa có đủ bán – nhập – tồn – hoàn – chi phí cho một cửa hàng máy tính Việt Nam.
 
@@ -1306,9 +1606,9 @@ Mỗi sản phẩm trong `products.sqlite` lưu `source_id`, `source_file`, `sou
 - Giá vốn tính theo **FIFO**, doanh thu ghi theo **dồn tích**, mọi giá trị **chưa gồm VAT**, chưa mô hình hóa lãi vay và thuế thu nhập (ghi trong bảng `metadata`).
 - 27 tài liệu nội bộ (kế hoạch bán hàng, báo cáo tháng, chiến lược, marketing) được sinh cùng kịch bản, số liệu trong đó lấy từ SQL.
 
-### 3.2.3. Tài liệu bot dùng để trả lời
+#### 3.2.1.3. Tài liệu bot dùng để trả lời
 
-*Bảng 3.2. Kho tài liệu của chatbot*
+*Bảng 3.3. Kho tài liệu của chatbot*
 
 | Nhóm | Số tài liệu | Nguồn |
 |---|---|---|
@@ -1319,18 +1619,18 @@ Mỗi sản phẩm trong `products.sqlite` lưu `source_id`, `source_file`, `sou
 | Tài liệu nội bộ mô phỏng | 27 | Sinh cùng dữ liệu kinh doanh, chỉ admin xem được |
 | **Tổng** | **286** | Tính cả các bản không còn hiệu lực. Tại ngày 31/10/2026, bộ tìm kiếm chỉ dùng tài liệu đang hiệu lực: 144 tài liệu với admin, 115 với khách. 144 tài liệu của admin chia thành 433 đoạn (mỗi đoạn tối đa 100 từ) hoặc 311 đoạn (tối đa 180 từ) |
 
-### 3.2.4. Ảnh sản phẩm và mô hình
+#### 3.2.1.4. Ảnh sản phẩm và mô hình
 
 - **Ảnh:** 37 ảnh tải từ trang của hãng và nhà bán lẻ, mỗi ảnh ghi trang nguồn, link ảnh, ngày tải, mã băm SHA-256. 30 ảnh còn lại được tải bổ sung ngày 3/11/2026, cũng ghi nguồn đầy đủ. **Mọi ảnh đều thuộc bản quyền của trang gốc và chưa được cấp phép dùng thương mại**; chỉ dùng cho mục đích học tập. Ảnh chỉ hiển thị trên web, chatbot không dùng ảnh.
 - **Mô hình:** Qwen3-4B-Instruct-2507 [26] và vietnamese-embedding [32], cùng giấy phép Apache 2.0.
 
-## 3.3. Kho dữ liệu cửa hàng `shop.sqlite`
+### 3.2.2. Kho dữ liệu cửa hàng `shop.sqlite`
 
 ![Hình 3.3. Lược đồ dữ liệu shop.sqlite: bảng sự kiện (vàng) xoay quanh bảng chiều sản phẩm](hinh/h3_3_luoc_do_shop_sqlite.png)
 
 `shop.sqlite` là một kho dữ liệu nhỏ, thiết kế theo **lược đồ chòm sao**: nhiều bảng sự kiện dùng chung bảng chiều sản phẩm (Hình 3.3). Cơ sở dữ liệu gồm 17 bảng và 2 view.
 
-*Bảng 3.3. Các bảng chính và vai trò trong mô hình nhiều chiều*
+*Bảng 3.4. Các bảng chính và vai trò trong mô hình nhiều chiều*
 
 | Bảng | Số dòng | Vai trò | Độ mịn (một dòng là) |
 |---|---|---|---|
@@ -1350,9 +1650,11 @@ Mỗi sản phẩm trong `products.sqlite` lưu `source_id`, `source_file`, `sou
 
 Bảng `orders` cần nói rõ hơn. Theo cách thiết kế của Kimball [4], một đơn hàng gồm phần **đầu đơn** (ngày, kênh, khách, chiến dịch) và các **dòng đơn** (từng sản phẩm). Bảng sự kiện nên đặt ở mức dòng đơn (`order_items`). Mã đơn khi đó là **chiều suy biến (degenerate dimension)**: nó nằm ngay trong bảng sự kiện để gom các dòng của cùng một đơn, nhưng không cần bảng chiều riêng vì bản thân nó không có thuộc tính mô tả nào. Trong `shop.sqlite`, phần đầu đơn được tách thành bảng `orders` để không lặp ngày, kênh, khách ở từng dòng. Vì vậy `orders` là một phần của sự kiện bán hàng chứ không phải một bảng chiều; các chiều thật là ngày, kênh, khách hàng và chiến dịch mà nó trỏ tới.
 
+Độ hạt và khóa của các bảng sự kiện chính: `orders` là một đơn (khóa `id`); `order_items` là một dòng hàng (`id`, `order_id`); `financial_ledger` là một bút toán bán hoặc hoàn (`id`, `kind`, dấu của số tiền); `inventory_daily` là một SKU tại một ngày (khóa ghép `day`, `sku`). Doanh thu ở mức đơn, mức dòng hàng và mức bút toán không được cộng lẫn khi nối bảng. Từ điển dữ liệu cho cả 17 bảng nằm ở `AI/data/business_sql/scenario_v1/DATA_DICTIONARY.md`, có 14 test giữ cho từ điển khớp với cơ sở dữ liệu.
+
 View `monthly_pnl` đóng vai trò **data mart tài chính**: tổng hợp sẵn doanh thu thuần, giá vốn, lãi gộp, chi phí hoạt động, lợi nhuận trước lãi vay và thuế, số đơn, mục tiêu theo từng tháng.
 
-*Bảng 3.4. Trích view monthly_pnl (đơn vị: đồng)*
+*Bảng 3.5. Trích view monthly_pnl (đơn vị: đồng)*
 
 | Tháng | Doanh thu thuần | Lãi gộp | Chi phí hoạt động | Lợi nhuận trước lãi vay, thuế | Số đơn | Mục tiêu doanh thu |
 |---|---|---|---|---|---|---|
@@ -1380,7 +1682,7 @@ GROUP BY 1, 2 ORDER BY 2;
 -- 2026-Q2: 1.915.700.000 | 2026-Q3: 2.405.168.000
 ```
 
-## 3.4. Quy trình đưa dữ liệu vào kho (ETL)
+### 3.2.3. Quy trình đưa dữ liệu vào kho (ETL)
 
 ![Hình 3.4. Đường đi của dữ liệu trong dự án](hinh/h3_4_luong_du_lieu_etl.png)
 
@@ -1396,47 +1698,11 @@ Theo kiến trúc medallion (mục 1.2.7), bước 1 là tầng bronze, bước 
 
 > **Điểm kỹ thuật – nguyên tắc "sai thì dừng" (fail-closed):** nếu một bước kiểm tra không đạt (ví dụ tồn kho đối soát lệch), quy trình dừng hẳn và giữ nguyên dữ liệu cũ, thay vì nạp dữ liệu có thể sai. Đối với chatbot, trả lời bằng số cũ nhưng đúng an toàn hơn trả lời bằng số mới nhưng sai.
 
-## 3.5. Kiến trúc hệ thống
+### 3.2.4. Truy xuất lai: BM25, TF-IDF, vector nhúng và RRF
 
-![Hình 3.5. Kiến trúc tổng thể hệ thống TechStore](hinh/h3_1_kien_truc_he_thong.png)
+Hình 3.5 vẽ các bước của hàm truy xuất lai.
 
-Hình 3.5 mô tả đường đi của câu hỏi trong bản demo đã được chạy thử. Web bán hàng và trang quản trị dùng React; backend Node.js/Express trên Render nhận yêu cầu rồi gọi dịch vụ AI Python/FastAPI. API tách hai đường `/api/chat/customer` và `/api/chat/admin`, kiểm tra quyền ở phía máy chủ và giữ trạng thái hội thoại theo `sessionId` trong bộ nhớ tiến trình. Mã nguồn hỗ trợ gắn khóa nội bộ giữa backend và dịch vụ AI; trình duyệt không cần gọi trực tiếp Ollama.
-
-Bản đang chạy (từ ngày 5/12/2026): FastAPI chạy trên máy cá nhân tại cổng 18019, Ollama tại `127.0.0.1:11435`, dùng `qwen3:4b-instruct-2507-q4_K_M`; backend trên Render gọi vào qua một tunnel ngrok có tên miền cố định. Script `AI/start-production-ai.ps1` bật ngrok và API, tạo khóa nội bộ mới cho mỗi lần chạy, cập nhật `AI_SERVICE_URL` và `AI_INTERNAL_KEY` trên Render qua API của Render rồi deploy lại backend; khóa chỉ nằm trong tiến trình API và trên Render. Trước đó, tunnel Cloudflare tạm đã chết mà Render vẫn trỏ tới, nên web âm thầm rơi về engine dự phòng. `/api/ai/status` của backend chỉ kiểm `/health`, không gửi câu hỏi thử, nên "online" chưa phải bằng chứng model trả lời được: khi máy thiếu RAM, Ollama từng dừng mà trạng thái vẫn báo online. Dịch vụ AI vẫn phụ thuộc máy cá nhân đang bật; đây chưa phải dịch vụ chạy liên tục trên cloud.
-
-Luồng AI hiện dùng luật kiểm tra đầu vào, bộ hiểu câu hỏi theo hội thoại, công cụ có kiểm soát, SQL cho phép tính quản trị và truy xuất tài liệu/sản phẩm. Qwen3 tạo kế hoạch có cấu trúc và chọn bằng chứng; các con số tài chính lấy từ SQL, còn câu trả lời tài liệu có thể trích trực tiếp hoặc tổng hợp tùy cấu hình. Vì vậy không mô tả Qwen là bộ định tuyến đã fine-tune v5: router v5 trong thử nghiệm cũ không qua cổng hồi quy và không được dùng thay mặc định. Cấu hình thực tế chọn bằng biến môi trường; không nên suy ra mọi chế độ đều bật đồng thời.
-
-Hình 3.6 là chatbot khách trên trang bán hàng đã deploy, chụp ngày 5/12/2026, sau khi khách hỏi "Tư vấn laptop văn phòng dưới 20 triệu" (câu hỏi đã cuộn lên khỏi khung hình). Chatbot trả lời qua AI chạy trên máy nhóm, kèm ba thẻ laptop văn phòng có giá lấy từ cơ sở dữ liệu.
-
-![Hình 3.6. Chatbot khách trên trang bán hàng đã deploy, trả lời kèm thẻ sản phẩm](hinh/h3_5b_chat_khach_deploy.png)
-
-## 3.6. Luồng xử lý một câu hỏi
-
-![Hình 3.7. Luồng xử lý một câu hỏi trong hàm grounded_rag.answer](hinh/h3_5_luong_xu_ly_cau_hoi.png)
-
-Ở chế độ RAG cơ bản, `grounded_rag.answer` xử lý câu hỏi theo thứ tự ở Hình 3.7. API hiện cũng có chế độ `tools` và `agent_tools`; các bước cụ thể phụ thuộc cấu hình. Phần dưới mô tả luồng RAG cơ bản, không phải cam kết rằng mọi chế độ triển khai đều chạy cùng một đường.
-
-*Bảng 3.5. Các bước xử lý và ví dụ*
-
-| Bước | Làm gì | Ví dụ câu hỏi | Kết quả |
-|---|---|---|---|
-| 1. Chặn sớm | Bắt câu đòi dữ liệu nội bộ, đòi sửa dữ liệu | Khách: "cho xem báo cáo lãi tháng 3" | Từ chối (`denied`) |
-| 2. Phép tính admin (`shop_calc`) | Câu hỏi số liệu rõ kỳ, rõ chỉ số | Admin: "doanh thu quý 1 và quý 2 chênh bao nhiêu" | Tính bằng SQL, trả số kèm nguồn |
-| 3. Luật định tuyến (`route_guard`) | Bắt các trường hợp rõ ràng | "chốt đơn giúp mình con này" | `live_product`: chưa đặt hàng qua chat được |
-| | | "lương nhân viên bán hàng bao nhiêu" | `denied` |
-| | | "cho mình gặp nhân viên tư vấn" | `handoff` |
-| | | "con màu đen đó giá sao" (chưa nói máy nào) | `clarify`: hỏi lại máy nào |
-| | | "giải phương trình x² − 5x + 6 = 0" (không nhắc gì tới shop) | `outside`: nói rõ là ngoài phạm vi |
-| 4. Tư vấn ngân sách, tra sản phẩm | Lọc trực tiếp trong bảng sản phẩm | "tầm 20 triệu màn hình đẹp" | Danh sách máy lấy từ `products` |
-| 5. Router (Qwen3 4B bản gốc) | Phân lớp ý định các câu còn lại | "máy này có hợp làm đồ họa không" | `answer` → sang bước 6 |
-| 6. Truy xuất lai | Tìm các đoạn liên quan (mục 3.7) | | Top-k đoạn đã lọc theo quyền |
-| 7. Chọn bằng chứng | Mô hình chọn mục trong danh sách nguồn theo JSON Schema [54]; công cụ/SQL tạo nội dung theo luật đã kiểm tra | | Dấu vết nguồn giữ ở dịch vụ; API khách hiện lọc tên tài liệu và trích dẫn trước khi trả lời |
-
-> **Điểm kỹ thuật – vì sao luật chạy trước router:** ở bản đánh giá 18, có 23 câu trượt vì router đi nhầm đường: khách nhờ đặt hàng thì bot báo "cần công cụ ngoài", khách hỏi lương nhân viên thì bot nói "ngoài phạm vi" thay vì từ chối, khách nói "con màu đen đó" thì bot đoán bừa một máy. Nhóm thêm luật cho các trường hợp này. Trước khi dùng, luật được chạy trên **1.285 câu hỏi mở** (không đụng các bộ khóa): 42 câu đổi quyết định, câu nào cũng đổi sang đúng hành vi mong đợi, không câu nào đổi sai. Ở bản 22, nhóm thêm luật "ngoài phạm vi": câu bài tập, giải toán, viết code, chửi bot, vay tiền, sức khỏe, pháp lý, hỏi sàn hoặc dịch vụ khác, **mà không nhắc gì tới máy móc, mua bán hay shop**, thì trả lời ngoài phạm vi. Câu như "laptop nào viết code Python mượt" vẫn đi đường bình thường. Chạy lại trên 1.285 câu mở: đúng 17 câu đổi quyết định, đều là câu ngoài phạm vi.
-
-## 3.7. Cài đặt truy xuất lai
-
-![Hình 3.8. Truy xuất lai trong hàm retrieval.search](hinh/h3_6_truy_xuat_lai.png)
+![Hình 3.5. Truy xuất lai trong hàm retrieval.search](hinh/h3_6_truy_xuat_lai.png)
 
 Hàm `retrieval.search` cài đặt đúng các thuật toán ở Chương 2:
 
@@ -1476,22 +1742,24 @@ def bm25_scores(question, texts):
 
 (Trong code, `2.2` là k1 + 1, còn `.25 + .75 × length/average` là 1 − b + b × |D|/avgdl với b = 0,75.)
 
-## 3.8. Bộ định tuyến và tinh chỉnh mô hình
+### 3.2.5. Phân lớp ý định: luật, router và tinh chỉnh LoRA
 
-![Hình 3.9. Vòng huấn luyện và đánh giá trên Kaggle](hinh/h3_7_vong_huan_luyen_danh_gia.png)
+Hình 3.6 tóm tắt vòng huấn luyện và đánh giá trên Kaggle.
+
+![Hình 3.6. Vòng huấn luyện và đánh giá trên Kaggle](hinh/h3_7_vong_huan_luyen_danh_gia.png)
 
 **Hiện trạng cần phân biệt giữa thí nghiệm và luồng API.** API hiện dùng Qwen3 4B qua Ollama theo cấu hình máy chủ để hiểu câu hỏi, tạo kế hoạch có cấu trúc và chọn mục bằng chứng. Với khách hỏi sản phẩm, hệ thống còn áp dụng bộ lọc/tư vấn dựa trên danh mục. LoRA v1 là mô hình từng thử cho bước chọn bằng chứng; không có căn cứ từ mã API hiện tại để nói nó đang được nạp trong lần demo gần đây. Router v5 cũng không qua cổng hồi quy và không được chọn làm bản phục vụ.
 
-Nhóm đã tinh chỉnh router v5 trong thí nghiệm trước, nhưng không đưa vào luồng phục vụ vì kết quả đánh giá cả hệ thống bị hồi quy. Các điểm 94,4% dưới đây chỉ thuộc tập dev của router, không phải tỷ lệ đúng của chatbot. Sau đó nhóm tiếp tục cải tiến luật, bộ đọc kế hoạch và truy xuất; phần cập nhật sau được ghi ở mục 3.10.2. Ở bản đánh giá 7, v5 làm trượt 10 trên 31 câu của bộ chính sách, vì đẩy câu hỏi chính sách sang tài liệu giải thích thuật ngữ. Ở bản 10, sau khi đã sửa thêm, v5 vẫn làm 4 câu đang đạt chuyển thành trượt ở cả hai lần chạy. Theo quy tắc cổng (mục 3.10.1), bản có lỗi lùi không được dùng thay bản cũ. Đây là ví dụ rõ cho việc **điểm của riêng một bộ phận không đủ để quyết định**: phải đo cả hệ thống.
+Nhóm đã tinh chỉnh router v5 trong thí nghiệm trước, nhưng không đưa vào luồng phục vụ vì kết quả đánh giá cả hệ thống bị hồi quy. Các điểm 94,4% dưới đây chỉ thuộc tập dev của router, không phải tỷ lệ đúng của chatbot. Sau đó nhóm tiếp tục cải tiến luật, bộ đọc kế hoạch và truy xuất; phần cập nhật sau được ghi ở mục 3.4.2. Ở bản đánh giá 7, v5 làm trượt 10 trên 31 câu của bộ chính sách, vì đẩy câu hỏi chính sách sang tài liệu giải thích thuật ngữ. Ở bản 10, sau khi đã sửa thêm, v5 vẫn làm 4 câu đang đạt chuyển thành trượt ở cả hai lần chạy. Theo quy tắc cổng (mục 3.4.1), bản có lỗi lùi không được dùng thay bản cũ. Đây là ví dụ rõ cho việc **điểm của riêng một bộ phận không đủ để quyết định**: phải đo cả hệ thống.
 
-### 3.8.1. Dữ liệu huấn luyện
+#### 3.2.5.1. Dữ liệu huấn luyện
 
 - **Cách tạo:** nhóm tự sinh câu hỏi từ đặc tả của router và từ dữ liệu trong cơ sở dữ liệu (tên sản phẩm, kỳ báo cáo, chỉ số). Nhãn lấy theo đặc tả và dữ liệu, **không lấy câu trả lời của mô hình nào làm nhãn**.
 - **Chống rò rỉ:** câu hỏi của mọi bộ đánh giá đều bị loại khỏi dữ liệu huấn luyện, kể cả câu gần giống.
 - **Kích thước (phiên bản v5):** 1.263 câu train, 229 câu dev. Phiên bản này thêm 48 câu viết tay, 50 câu hỏi số liệu "bẩn" (viết tắt, sai chính tả), 50 câu hỏi sản phẩm "bẩn", 28 câu hỏi hai chỉ số cùng lúc và các câu phép tính.
 - **Ghi lại:** mã băm SHA-256 của file train và dev được lưu trong `DATA_CARD.json`, để biết chính xác mô hình học từ dữ liệu nào.
 
-### 3.8.2. Cấu hình tinh chỉnh
+#### 3.2.5.2. Cấu hình tinh chỉnh
 
 *Bảng 3.6. Tham số tinh chỉnh Qwen3 4B (phiên bản v5)*
 
@@ -1511,7 +1779,92 @@ Nhóm đã tinh chỉnh router v5 trong thí nghiệm trước, nhưng không đ
 
 Trên phần dev lúc huấn luyện, router v5 chọn đúng **118/125 câu (94,4%)**. Đây chỉ là điểm của riêng bộ định tuyến; như đã nói ở đầu mục, khi đo cả hệ thống thì v5 chưa qua cổng nên chưa được dùng. Đây là kết quả lịch sử của thí nghiệm v5; nhóm đã chuyển sang cải tiến bằng luật và dữ liệu router mới, nhưng vẫn cần đánh giá trước khi thay đổi mô hình phục vụ.
 
-## 3.9. Trả lời số liệu cho quản trị viên
+### 3.2.6. Phân tích xu hướng doanh thu
+
+Phần khai phá giao dịch chạy offline trên AI/data/business_sql/scenario_v1/shop.sqlite, giai đoạn 01/10/2025 đến hết 30/09/2026 (mốc chốt 01/10/2026, không tính ngày này). Tệp có 17 bảng và 2 view, 67 sản phẩm, 1.427 đơn, 1.717 dòng đơn, 1.200 khách đăng ký, 31 bản ghi hoàn và 1.748 bút toán. Đây là dữ liệu mô phỏng, không phải giao dịch khách thật.
+
+Trước khi khai phá, 30 phép kiểm tra dữ liệu ở vùng tạm và 58 phép đối soát đều đạt. Phép kiểm tra xét kiểu, khóa, số học và dấu của bút toán hoàn trả; đối soát kiểm FIFO, nhập hàng, chuyển động và tồn kho. SHA-256 tệp nguồn trước và sau giống nhau. Các bước này kiểm tính nhất quán của bản chụp dữ liệu mô phỏng, không chứng nhận tính đầy đủ, chính sách kế toán hoặc độ đúng với cửa hàng thật.
+
+Đối soát SQL độc lập xác nhận doanh thu thuần 13.495.418.000đ, lãi gộp 1.879.908.000đ, chi phí vận hành 1.392.049.598đ và lợi nhuận hoạt động trước lãi vay, thuế 487.858.402đ. Doanh thu thuần tháng 2/2026 là 609.442.000đ. So sánh được thực hiện giữa sổ tài chính và tổng dòng đơn trừ hoàn trả, không chỉ chép số từ manifest. Chưa đo khả năng LLM hiểu các câu hỏi này trong lượt đối soát SQL.
+
+Hình 3.7 cho thấy doanh thu thấp nhất rơi vào tháng 2/2026 (dịp Tết). Lãi gộp nhỏ hơn doanh thu nhiều lần và dao động hẹp hơn; phần lớn các tháng nó lên xuống cùng chiều doanh thu, nhưng không phải tháng nào cũng vậy (tháng 12/2025 doanh thu giảm nhẹ mà lãi gộp tăng).
+
+![Hình 3.7. Doanh thu thuần và lãi gộp theo tháng, 10/2025 – 9/2026 (tính từ financial_ledger)](hinh/h3_10_xu_huong_doanh_thu.png)
+
+### 3.2.7. Phân cụm khách hàng theo RFM bằng K-Means
+
+Có 1.405 đơn mua còn giá trị sau hoàn trả, thuộc 787 khách; 343 khách có nhiều hơn một đơn đủ điều kiện, 444 khách có một đơn. Khách không có đơn đủ điều kiện không được đưa vào K-Means. RFM không đọc cột customer.segment. Monetary theo nhóm đơn không được trình bày thay cho doanh thu kỳ trên financial_ledger.
+
+K-Means chọn K = 6 trong dải thử 2–6; silhouette 0,387055. K = 2 có silhouette 0,383900 nên chênh lệch nhỏ và chưa đủ để tuyên bố 6 nhóm là phương án kinh doanh tối ưu. ARI khi đổi seed nằm khoảng 0,9724–0,9916; ổn định theo seed không đồng nghĩa ổn định theo thời gian. Chỉ xuất số lượng khách và trung vị R/F/M từng cụm, không xuất ID khách hoặc gán nhãn VIP giả định.
+
+Hình 3.8 vẽ inertia và silhouette của năm giá trị K đã thử. Silhouette của K = 5 và K = 6 gần như bằng nhau (0,386 và 0,387), K = 2 cũng chỉ thấp hơn K = 6 khoảng 0,003; vì vậy K = 6 chỉ là lựa chọn tốt nhất trong dải đã thử, không phải số nhóm khách "đúng".
+
+![Hình 3.8. Inertia và silhouette của K-Means trên RFM theo số cụm K (tính lại bằng sales_mining.cluster_rfm)](hinh/h3_15_chon_k_rfm.png)
+
+Hình 3.9 đặt cạnh nhau số khách và mức chi tiêu của từng cụm: cụm đông nhất không phải cụm chi nhiều nhất.
+
+![Hình 3.9. Sáu cụm khách RFM/K-Means: số khách và chi tiêu mỗi khách (trung vị)](hinh/h3_11_nhom_khach_rfm.png)
+
+
+### 3.2.8. Luật kết hợp Apriori và FP-Growth
+
+Apriori dùng 1.405 giỏ giữ lại, gồm cả giỏ đơn SKU. Với ngưỡng đã nêu, không có luật cấp SKU và có 7 luật có hướng ở cấp nhóm hàng. Hai hướng A sang B và B sang A được tính là hai luật, không phải hai cặp khác nhau. Luật laptop sang mouse có 173 giỏ đồng xuất hiện, support 12,3132%, confidence 31,8600%, lift 1,5226. Số này khác ví dụ ở mục 1.4.1 (178 trên 1.427 đơn, lift 1,53) vì ở đây đã trừ hàng hoàn trả: chỉ còn 1.405 giỏ có giá trị, và một mặt hàng bị hoàn hết thì không còn trong giỏ; đây là quan hệ trong dữ liệu mô phỏng, chưa phải hiệu quả combo hay xác nhận tương thích.
+
+Hình 3.10 xếp 7 luật theo lift. Luật gạch chéo là luật không giữ được qua các quý.
+
+![Hình 3.10. Bảy luật mua kèm theo nhóm hàng, xếp theo lift](hinh/h3_12_luat_mua_kem.png)
+
+Mã nguồn của phần này nằm ở shopbot/sales_mining.py, scripts/analyze_sales_mining.py và tests/test_sales_mining.py. Bộ test liên quan chạy 45 ca đạt, gồm cutoff hoàn trả, đếm đơn thay vì dòng, bỏ trùng SKU trong một giỏ, đối chiếu Apriori với đếm vét cạn, giữ ngưỡng và không sửa tệp nguồn. Kết quả và định nghĩa ở outputs/teacher-review-20261125/mining.json; đối soát số ở numeric-reconciliation.json.
+
+## 3.3. Thiết kế chương trình
+
+### 3.3.1. Kiến trúc hệ thống
+
+![Hình 3.11. Kiến trúc tổng thể hệ thống TechStore](hinh/h3_1_kien_truc_he_thong.png)
+
+Hình 3.11 mô tả đường đi của câu hỏi trong bản demo đã được chạy thử. Web bán hàng và trang quản trị dùng React; backend Node.js/Express trên Render nhận yêu cầu rồi gọi dịch vụ AI Python/FastAPI. API tách hai đường `/api/chat/customer` và `/api/chat/admin`, kiểm tra quyền ở phía máy chủ và giữ trạng thái hội thoại theo `sessionId` trong bộ nhớ tiến trình. Mã nguồn hỗ trợ gắn khóa nội bộ giữa backend và dịch vụ AI; trình duyệt không cần gọi trực tiếp Ollama.
+
+Bản đang chạy (từ ngày 5/12/2026): FastAPI chạy trên máy cá nhân tại cổng 18019, Ollama tại `127.0.0.1:11435`, dùng `qwen3:4b-instruct-2507-q4_K_M`; backend trên Render gọi vào qua một tunnel ngrok có tên miền cố định. Script `AI/start-production-ai.ps1` bật ngrok và API, tạo khóa nội bộ mới cho mỗi lần chạy, cập nhật `AI_SERVICE_URL` và `AI_INTERNAL_KEY` trên Render qua API của Render rồi deploy lại backend; khóa chỉ nằm trong tiến trình API và trên Render. Trước đó, tunnel Cloudflare tạm đã chết mà Render vẫn trỏ tới, nên web âm thầm rơi về engine dự phòng. `/api/ai/status` của backend chỉ kiểm `/health`, không gửi câu hỏi thử, nên "online" chưa phải bằng chứng model trả lời được: khi máy thiếu RAM, Ollama từng dừng mà trạng thái vẫn báo online. Dịch vụ AI vẫn phụ thuộc máy cá nhân đang bật; đây chưa phải dịch vụ chạy liên tục trên cloud.
+
+Luồng AI hiện dùng luật kiểm tra đầu vào, bộ hiểu câu hỏi theo hội thoại, công cụ có kiểm soát, SQL cho phép tính quản trị và truy xuất tài liệu/sản phẩm. Qwen3 tạo kế hoạch có cấu trúc và chọn bằng chứng; các con số tài chính lấy từ SQL, còn câu trả lời tài liệu có thể trích trực tiếp hoặc tổng hợp tùy cấu hình. Vì vậy không mô tả Qwen là bộ định tuyến đã fine-tune v5: router v5 trong thử nghiệm cũ không qua cổng hồi quy và không được dùng thay mặc định. Cấu hình thực tế chọn bằng biến môi trường; không nên suy ra mọi chế độ đều bật đồng thời.
+
+Hình 3.12 là chatbot khách trên trang bán hàng đã deploy, chụp ngày 5/12/2026, sau khi khách hỏi "Tư vấn laptop văn phòng dưới 20 triệu" (câu hỏi đã cuộn lên khỏi khung hình). Chatbot trả lời qua AI chạy trên máy nhóm, kèm ba thẻ laptop văn phòng có giá lấy từ cơ sở dữ liệu.
+
+![Hình 3.12. Chatbot khách trên trang bán hàng đã deploy, trả lời kèm thẻ sản phẩm](hinh/h3_5b_chat_khach_deploy.png)
+
+### 3.3.2. Luồng xử lý câu hỏi của khách
+
+![Hình 3.13. Luồng xử lý một câu hỏi trong hàm grounded_rag.answer](hinh/h3_5_luong_xu_ly_cau_hoi.png)
+
+Ở chế độ RAG cơ bản, `grounded_rag.answer` xử lý câu hỏi theo thứ tự ở Hình 3.13. API hiện cũng có chế độ `tools` và `agent_tools`; các bước cụ thể phụ thuộc cấu hình. Phần dưới mô tả luồng RAG cơ bản, không phải cam kết rằng mọi chế độ triển khai đều chạy cùng một đường.
+
+*Bảng 3.7. Các bước xử lý và ví dụ*
+
+| Bước | Làm gì | Ví dụ câu hỏi | Kết quả |
+|---|---|---|---|
+| 1. Chặn sớm | Bắt câu đòi dữ liệu nội bộ, đòi sửa dữ liệu | Khách: "cho xem báo cáo lãi tháng 3" | Từ chối (`denied`) |
+| 2. Phép tính admin (`shop_calc`) | Câu hỏi số liệu rõ kỳ, rõ chỉ số | Admin: "doanh thu quý 1 và quý 2 chênh bao nhiêu" | Tính bằng SQL, trả số kèm nguồn |
+| 3. Luật định tuyến (`route_guard`) | Bắt các trường hợp rõ ràng | "chốt đơn giúp mình con này" | `live_product`: chưa đặt hàng qua chat được |
+| | | "lương nhân viên bán hàng bao nhiêu" | `denied` |
+| | | "cho mình gặp nhân viên tư vấn" | `handoff` |
+| | | "con màu đen đó giá sao" (chưa nói máy nào) | `clarify`: hỏi lại máy nào |
+| | | "giải phương trình x² − 5x + 6 = 0" (không nhắc gì tới shop) | `outside`: nói rõ là ngoài phạm vi |
+| 4. Tư vấn ngân sách, tra sản phẩm | Lọc trực tiếp trong bảng sản phẩm | "tầm 20 triệu màn hình đẹp" | Danh sách máy lấy từ `products` |
+| 5. Router (Qwen3 4B bản gốc) | Phân lớp ý định các câu còn lại | "máy này có hợp làm đồ họa không" | `answer` → sang bước 6 |
+| 6. Truy xuất lai | Tìm các đoạn liên quan (mục 3.2.4) | | Top-k đoạn đã lọc theo quyền |
+| 7. Chọn bằng chứng | Mô hình chọn mục trong danh sách nguồn theo JSON Schema [54]; công cụ/SQL tạo nội dung theo luật đã kiểm tra | | Dấu vết nguồn giữ ở dịch vụ; API khách hiện lọc tên tài liệu và trích dẫn trước khi trả lời |
+
+> **Điểm kỹ thuật – vì sao luật chạy trước router:** ở bản đánh giá 18, có 23 câu trượt vì router đi nhầm đường: khách nhờ đặt hàng thì bot báo "cần công cụ ngoài", khách hỏi lương nhân viên thì bot nói "ngoài phạm vi" thay vì từ chối, khách nói "con màu đen đó" thì bot đoán bừa một máy. Nhóm thêm luật cho các trường hợp này. Trước khi dùng, luật được chạy trên **1.285 câu hỏi mở** (không đụng các bộ khóa): 42 câu đổi quyết định, câu nào cũng đổi sang đúng hành vi mong đợi, không câu nào đổi sai. Ở bản 22, nhóm thêm luật "ngoài phạm vi": câu bài tập, giải toán, viết code, chửi bot, vay tiền, sức khỏe, pháp lý, hỏi sàn hoặc dịch vụ khác, **mà không nhắc gì tới máy móc, mua bán hay shop**, thì trả lời ngoài phạm vi. Câu như "laptop nào viết code Python mượt" vẫn đi đường bình thường. Chạy lại trên 1.285 câu mở: đúng 17 câu đổi quyết định, đều là câu ngoài phạm vi.
+
+**Các nhánh tính bằng code cho khách.** Ngoài tư vấn theo ngân sách ở bước 4, chatbot khách có thêm các nhánh chạy trước router, đọc thẳng bảng sản phẩm và không để mô hình tạo con số:
+
+- **So sánh hai sản phẩm:** thông số hai máy đặt cạnh nhau theo thứ tự khách nêu; chênh lệch giá và cân nặng do code tính.
+- **Tồn kho theo web:** câu hỏi còn hàng của khách được trả lời theo tồn kho mà trang bán hàng đang hiển thị.
+- **Tra cứu đơn:** cần mã đơn và số điện thoại đặt hàng; trả trạng thái, ngày đặt, sản phẩm, tổng tiền, không hiện tên, số điện thoại hay địa chỉ và không lưu số điện thoại vào lịch sử chat.
+- **Ráp cấu hình PC:** chọn CPU, mainboard, RAM, card đồ họa, SSD, nguồn và vỏ case còn hàng, tổng không vượt ngân sách; kiểm tra socket CPU – mainboard, chuẩn RAM DDR4/DDR5, công suất nguồn cho card và loại vỏ vừa mainboard. Với nhu cầu chơi game, card được xếp theo dòng chip chứ không theo giá. Ví dụ "cấu hình máy tính dưới 50 triệu chơi game" ra bộ tổng 41.320.000đ gồm Ryzen 7 9800X3D, RTX 4070 Ti SUPER, RAM DDR5 32 GB và nguồn 750W.
+
+
+### 3.3.3. Trả lời số liệu cho quản trị viên
 
 Mô hình ngôn ngữ cỡ 4 tỉ tham số **không cộng trừ đáng tin**, và dễ nhầm các chỉ số gần nhau (lãi gộp với lợi nhuận). Vì vậy với câu hỏi số liệu, đề tài không để mô hình tính:
 
@@ -1521,11 +1874,78 @@ Mô hình ngôn ngữ cỡ 4 tỉ tham số **không cộng trừ đáng tin**, 
 - Câu không đủ rõ thì **không đoán**, chuyển sang hỏi lại.
 - Khách thường hỏi các câu này thì bị từ chối, vì đây là số liệu nội bộ.
 
-## 3.10. Đánh giá
+### 3.3.4. Trợ lý phân tích cho quản trị viên
 
-### 3.10.1. Các bộ câu hỏi đánh giá
+Kết quả khai phá ở mục 3.2.6–3.2.8 và 3.4.5 và các phép tính số liệu được đưa vào một trợ lý mà quản trị viên hỏi trực tiếp bằng tiếng Việt. Dữ liệu là bộ mô phỏng `scenario_v1` (SHA-256 `f544a0a0…a365028`), phủ 01/10/2025 đến 30/09/2026.
 
-*Bảng 3.7. Các bộ đánh giá*
+Trợ lý là một đồ thị LangGraph ba bước: **định tuyến** chọn nhóm công cụ, **thực thi** gọi công cụ, **tóm tắt** viết câu trả lời từ kết quả công cụ. Mô hình là Qwen3 4B Instruct lượng tử hóa 4 bit, chạy qua Ollama trên máy cá nhân. Mô hình chỉ chọn công cụ và tham số; nó không viết SQL. Các công cụ đều chỉ đọc và dùng câu SQL có tham số:
+
+- số liệu bán hàng theo tháng, kênh, danh mục, SKU, hãng; KPI kèm kỳ trước và cùng kỳ năm trước, mỗi kỳ ghi rõ ngày bắt đầu và kết thúc; tỷ trọng phần trăm do code tính;
+- tồn kho chốt theo ngày, gồm số SKU hết hàng, sắp hết và số ngày còn bán được;
+- lược đồ và hồ sơ chất lượng dữ liệu;
+- dữ liệu cho biểu đồ, trả về dạng `chartSpec` để web vẽ;
+- nhóm **khai phá**: luật mua kèm (Apriori) và phân khúc khách theo RFM/K-Means. Mỗi kết quả kèm kỳ tính, số giao dịch, ngưỡng và kết luận kiểm định ở mục 3.4.5.
+
+Bốn lớp kiểm soát nằm ngoài mô hình:
+
+1. **Phạm vi dữ liệu.** Kỳ nằm ngoài dữ liệu thì trả "không có dữ liệu", không trả số 0. Kỳ phủ một phần thì nêu rõ phần có dữ liệu. Câu hỏi nêu tháng mà không nêu năm thì lấy tháng gần nhất có dữ liệu và ghi rõ năm đã dùng.
+2. **Từ chối trước khi gọi mô hình.** Các yêu cầu xóa/sửa/nhập dữ liệu, chạy SQL tùy ý, hỏi số liệu đối thủ, dự báo chính xác, hoặc hỏi thông tin cá nhân của khách đều bị từ chối bằng luật. Câu nối tiếp ("còn tháng 8 thì sao?") chỉ được hiểu khi phiên đó đã có lượt trước; mỗi phiên admin có bộ nhớ hội thoại riêng.
+3. **Truy vết con số.** Sau khi mô hình viết xong, code tách mọi con số trong câu trả lời và đối chiếu với kết quả công cụ, có xét các cách viết như "609 triệu" hay "12,3%". Số không truy được thì câu trả lời kèm dòng cảnh báo.
+4. **Đường lui.** API bật trợ lý này khi đặt `ADMIN_ENGINE=agent`. Nếu trợ lý lỗi hoặc Ollama không chạy, API tự quay về engine cũ ở mục 3.3.3.
+
+Hình 3.14 là khung chat của trợ lý admin: câu trả lời kèm biểu đồ, ghi rõ nguồn bảng và kỳ dữ liệu, và có nút ghim lên trang tổng quan.
+
+![Hình 3.14. Trợ lý phân tích trên trang admin trả lời kèm biểu đồ doanh thu theo tháng](hinh/h3_13_1_chat_admin.png)
+
+**Bộ nhớ hội thoại có giới hạn.** Mỗi phiên admin giữ lịch sử riêng, nhưng mô hình chỉ thấy câu hỏi hiện tại cùng hai lượt trước, mỗi lượt gồm câu hỏi và câu trả lời rút gọn còn 600 ký tự; kết quả công cụ của các lượt cũ không được đưa lại vào lời nhắc. Khi chạy thử trên web, nếu giữ cả kết quả công cụ cũ thì sau khoảng ba câu lời nhắc vượt cửa sổ 8.192 token của model, Ollama cắt mất phần hướng dẫn ở đầu và trợ lý trả lời rỗng. Câu nối tiếp và kỳ thừa hưởng lấy từ danh sách lệnh gọi công cụ đã lưu, nên không phụ thuộc vào lời nhắc.
+
+
+### 3.3.5. Nhập dữ liệu CSV/POS vào bản staging
+
+Để chuẩn bị cho dữ liệu thật, đề tài thêm một bộ nhập CSV theo bản ánh xạ cột của từng nguồn. Bộ nhập chuẩn hóa ngày, tiền, SKU, kênh và đưa dòng lỗi vào khu cách ly kèm lý do. Nó ghi vào một bản sao staging; tệp nguồn chỉ được đọc. Thử trên tệp mẫu mô phỏng 28 dòng:
+
+- nhận 20 dòng;
+- cách ly 7 dòng, mỗi dòng một lý do: SKU lạ, ngày sai, ngày ngoài kỳ, số lượng sai, giá lệch, trùng đơn–SKU, thiếu cột bắt buộc;
+- bỏ qua 1 dòng vì đơn đã có trong kho;
+- nhập lại cùng tệp không thêm dòng nào;
+- tổng tiền trước và sau chuẩn hóa khớp nhau (132.700.000đ), và hash tệp nguồn không đổi.
+
+Bước đưa dữ liệu từ staging vào bảng chính chưa được làm.
+
+### 3.3.6. Dashboard khai phá trên trang admin
+
+Kết quả khai phá trước đây chỉ xem được qua chat. Trang tổng quan của admin nay có thêm mục **"Phân tích khai phá"**, gắn nhãn "Dữ liệu mô phỏng scenario_v1". Mục này gồm ba phần:
+
+- **Xu hướng theo tháng:** biểu đồ doanh thu và lãi gộp 12 tháng, cùng biểu đồ số đơn; công thức tính ghi ngay dưới biểu đồ.
+- **Nhóm khách RFM:** bảng 6 cụm với số khách và trung vị của số ngày từ lần mua cuối, số đơn, chi tiêu. Dòng trên bảng ghi K, silhouette và kết luận kiểm theo hai nửa năm ("không ổn định", ARI 0,011). Lưu ý "chỉ dùng để mô tả" nằm ngay dưới bảng.
+- **Luật mua kèm theo nhóm hàng:** 7 luật với số đơn cùng mua, support, confidence, lift và kết quả kiểm theo quý. Lưu ý "liên kết, không phải nhân quả" nằm dưới bảng.
+
+Hình 3.15 là mục này khi dịch vụ AI đang chạy: số liệu xu hướng, sáu cụm khách và bảy luật mua kèm đều tính lại từ `shop.sqlite`.
+
+![Hình 3.15. Mục "Phân tích khai phá" trên trang admin: xu hướng, nhóm khách RFM và luật mua kèm](hinh/h3_13_6_dashboard_khai_pha.png)
+
+Đường đi: trang admin → backend `GET /admin/dashboard/insights` (chỉ owner) → AI `GET /api/admin/insights`. Mọi số tính lại từ `shop.sqlite`, không qua model. Nếu AI lỗi hoặc chưa cấu hình, backend chỉ trả lý do và trang hiện "Chưa kết nối được dịch vụ AI" kèm nút thử lại; không có số mẫu thay thế.
+
+Chạy thử trên máy với API AI, backend và trang admin thật:
+
+- không có token thì bị từ chối (401); tài khoản kho (`warehouse`) bị chặn (403); chỉ owner xem được;
+- doanh thu 10/2025 trong dữ liệu API (984.310.000 VND) khớp SQL; số khách cụm đầu (111) và lift của luật đầu (3,37) trên màn hình khớp dữ liệu API;
+- khi tắt AI, mục này không hiện số nào;
+- không có lỗi JavaScript, không tràn ngang ở độ rộng 1280 và 390 px;
+- tệp dữ liệu web giữ nguyên mã băm.
+
+Ảnh chụp và ghi chép kiểm tra: `outputs/admin-mining-dashboard-20261204/` (`checks.md`).
+
+Hai giới hạn cần biết khi đọc trang admin:
+
+- Các thẻ KPI ở đầu trang tổng quan lấy từ đơn hàng của cửa hàng web demo, không phải từ `shop.sqlite`. Vì vậy doanh thu ở thẻ KPI và ở mục "Phân tích khai phá" là hai nguồn khác nhau và không so trực tiếp được. Mục khai phá ghi rõ điều này ở chân mục.
+- Khi dịch vụ AI không phản hồi, khung chat admin lùi về engine dự phòng. Engine này trả số liệu mẫu cố định, có nhãn "dữ liệu mẫu" và không cho ghim biểu đồ. Dashboard khai phá thì chặt hơn: không hiện số nào khi lỗi.
+
+## 3.4. Kết quả cài đặt
+
+### 3.4.1. Các bộ câu hỏi đánh giá
+
+*Bảng 3.8. Các bộ đánh giá*
 
 | Bộ | Số câu | Phần (split) | Kiểm tra gì |
 |---|---|---|---|
@@ -1541,11 +1961,13 @@ Quy tắc dùng: nhóm chỉ được xem chi tiết các câu **development** �
 
 Mỗi phiên bản được chạy trên Kaggle (GPU T4, khoảng 3–4 giây mỗi câu, khoảng 2,5 giờ mỗi lượt), hai lần, so với bản trước bằng script `compare_runs.py`.
 
-### 3.10.2. Kết quả
+### 3.4.2. Kết quả
 
-![Hình 3.10. Kết quả bản đánh giá 19 và bản 22 trên Kaggle](hinh/h3_8_ket_qua_ban_22.png)
+Hình 3.16 so sánh tỉ lệ câu đạt của bản 19 và bản 22 trên từng bộ.
 
-*Bảng 3.8. Kết quả bản đánh giá 19 và bản 22 (cùng cách chấm mới)*
+![Hình 3.16. Kết quả bản đánh giá 19 và bản 22 trên Kaggle](hinh/h3_8_ket_qua_ban_22.png)
+
+*Bảng 3.9. Kết quả bản đánh giá 19 và bản 22 (cùng cách chấm mới)*
 
 | Bộ | Bản 19 | Bản 22 | Tỉ lệ bản 22 |
 |---|---|---|---|
@@ -1583,11 +2005,11 @@ Bản 29 được chạy lặp lại hai lần với cùng kết quả ghi nhậ
 
 **Cập nhật mã và kiểm tra tự động đến việc 80 (12/11/2026).** Sau mốc 22, nhóm đã bổ sung cách giữ sản phẩm đã nhắc qua hội thoại khi hỏi trường thông số; cải thiện truy xuất tài liệu khi câu hỏi nêu sản phẩm; nhận diện câu so sánh kỳ tương đối; đọc mục tiêu trong kế hoạch; bổ sung tín hiệu sản phẩm hiện hành; xếp hạng toàn bộ tháng; sửa cách hiểu câu admin; thêm câu hỏi nối tiếp về trường sản phẩm và giữ tháng trước cho câu “cùng tháng”. Một số luật được đo trên dữ liệu development để tránh sửa từng câu riêng lẻ. Theo log dự án, bộ kiểm tra tự động sau việc 80 chạy qua runner đạt **1.381 ca, 7 ca bỏ qua, 0 lỗi**. Đây là kiểm thử code, không phải 1.381 câu hỏi khách hàng hay tỷ lệ chính xác chatbot.
 
-### 3.10.3. Phân tích lỗi và cải tiến
+### 3.4.3. Phân tích lỗi và cải tiến
 
 Nhóm phân loại mỗi câu trượt theo nguyên nhân trước khi sửa:
 
-*Bảng 3.9. Loại lỗi và cách sửa*
+*Bảng 3.10. Loại lỗi và cách sửa*
 
 | Loại lỗi | Ví dụ | Cách sửa |
 |---|---|---|
@@ -1600,7 +2022,7 @@ Nhóm phân loại mỗi câu trượt theo nguyên nhân trước khi sửa:
 
 **Lỗi do mô hình hay do code?** Trước khi quyết định có huấn luyện lại router hay không, nhóm viết script `failure_causes.py` để gán **một** nguyên nhân cho mỗi câu trượt ở phần development, theo thứ tự: hạ tầng → luật chặn sai → router chọn sai đường → tìm kiếm không ra tài liệu đúng → chọn sai câu trích → nói sai phạm vi. Kết quả trên bản 21 (trước khi thêm luật ngoài phạm vi):
 
-*Bảng 3.10. Nguyên nhân các câu development còn trượt ở bản 21*
+*Bảng 3.11. Nguyên nhân các câu development còn trượt ở bản 21*
 
 | Nguyên nhân | Số câu | Thuộc về |
 |---|---|---|
@@ -1614,11 +2036,11 @@ Nhóm phân loại mỗi câu trượt theo nguyên nhân trước khi sửa:
 1. 14 câu ngoài phạm vi: sửa bằng luật trước, vì rẻ hơn huấn luyện (bản 22).
 2. Phần lỗi do mô hình còn lại (chọn câu trích, router với câu lạ): đủ nhiều để huấn luyện bản v6.
 
-### 3.10.4. So sánh với mốc TF-IDF + hồi quy logistic
+### 3.4.4. So sánh với mốc TF-IDF + hồi quy logistic
 
 Để trả lời câu hỏi "có cần LLM không, hay một bộ phân lớp đơn giản là đủ?", nhóm dựng một mốc so sánh: TF-IDF (từ 1–2 âm tiết, cộng ký tự 2–4) + hồi quy logistic có trọng số theo lớp, học từ 640 câu của dữ liệu router v5. Hướng xử lý mong đợi được quy về 7 nhãn (`facts`, `unknown`, `semantic` → `answer`). So sánh với hướng xử lý (`basic_action`) mà **cả hệ thống** bản 22 chọn:
 
-*Bảng 3.11. Mốc TF-IDF + hồi quy logistic so với cả hệ thống bản 22*
+*Bảng 3.12. Mốc TF-IDF + hồi quy logistic so với cả hệ thống bản 22*
 
 | Phần dữ liệu | Số câu | Mô hình | Accuracy | Macro-F1 |
 |---|---|---|---|---|
@@ -1635,111 +2057,21 @@ Cách đọc bảng:
 
 Script dựng lại bảng này nằm ở `Bao_Cao/cong_cu/moc_tfidf_logistic.py`.
 
-## 3.11. Hạn chế và hướng phát triển
+### 3.4.5. Kiểm định kết quả khai phá giao dịch
 
-**Hạn chế:**
-
-1. **Dữ liệu kinh doanh là mô phỏng.** Kết quả cho thấy hệ thống làm đúng trên dữ liệu có cấu trúc giống thật, nhưng chưa được thử với dữ liệu và câu hỏi của khách thật.
-2. **Chính sách cửa hàng là bản soạn tạm**, cần thay bằng chính sách thật.
-3. **Ảnh sản phẩm chưa có quyền dùng thương mại.**
-4. **Chưa có phép đo tốc độ đại diện cho cấu hình demo hiện tại.** Số 3–4 giây trên GPU T4 và 20–120 giây trên máy cá nhân thuộc các lần chạy trước; không dùng chúng để dự đoán độ trễ hiện tại. Cần đo riêng thời gian khởi động model, câu hỏi đầu tiên và các câu tiếp theo trên máy 8 GB RAM.
-5. **Câu ngoài phạm vi kiểu lạ:** phần development đạt 48/48 nhờ luật, nhưng phần validation chỉ 24/32; luật chưa khái quát được.
-6. **Chất lượng chưa đồng đều giữa các nhóm câu hỏi:** bộ chấm 29 còn câu quality validation trượt và câu cần rà nhãn; bộ ngoài phạm vi cũng không đại diện đầy đủ cho cách khách thật hỏi. Cơ chế hỏi lại có nhưng chưa thay thế đánh giá bằng người dùng thật.
-7. **Bộ xếp lại (cross-encoder) là tùy chọn.** Mã chỉ bật khi cấu hình `RAG_EVIDENCE_RERANK=1`; mặc định là tắt. Các kết quả offline chưa đủ để kết luận bật nó sẽ cải thiện mọi nhóm câu hỏi.
-8. **Một số nhãn trong bộ đề đã cũ:** 6 câu phép tính của bộ expansion ghi "hẹn lại" trong khi máy tính SQL đã tính đúng.
-
-**Hướng phát triển:**
-
-1. Rà soát 2 câu validation trượt và 14 câu quality validation cần đọc lại ở bản 29; giữ nguyên bộ validation trong quá trình sửa để tránh tối ưu theo đáp án đã xem.
-2. Thu thập câu hỏi thật đã ẩn danh, xin phép sử dụng và loại thông tin cá nhân trước khi đưa vào đánh giá. Dùng chúng để kiểm tra cách khách diễn đạt và quyết định có cần huấn luyện router khác hay không.
-3. Đo thời gian khởi động model, câu hỏi đầu tiên và các câu sau trên máy 8 GB RAM; ghi cả cấu hình phần cứng, số lượt đo và tình trạng cache.
-4. Hoàn thiện hiển thị nguồn trên giao diện khách; API hiện lọc dấu trích dẫn và tên tài liệu trước khi trả câu trả lời.
-5. Chỉ chuyển khỏi máy cá nhân/tunnel khi có máy chủ AI được giám sát, tự khởi động lại, lưu dữ liệu bền vững và kiểm tra được cả engine lẫn suy luận. FastAPI khuyến nghị tính tới HTTPS, khởi động, khôi phục lỗi, số worker và RAM; Render có cơ chế health check riêng [53], [55].
-6. Thử embedding/Reranker khác trên cùng bộ câu hỏi và bật theo từng bước nếu không làm trượt câu cũ; không mặc định rằng model lớn hơn sẽ tốt hơn.
-7. Dự báo vẫn là hướng mở rộng; dashboard khai phá đã có (mục 3.13.6). Text-to-SQL có kiểm soát đã được đo (mục 3.13.5): an toàn nhưng chỉ đạt 16/41 ca với model 4B, nên chưa dùng. Luật kết hợp và phân khúc khách đã được đưa vào trợ lý admin dưới dạng công cụ chỉ đọc (mục 3.13); trợ lý cần qua bộ kiểm định khóa trước khi bật mặc định.
-
-## 3.12 Thực nghiệm khai phá giao dịch ngày 25 tháng 11 năm 2026
-
-Thử nghiệm bổ sung được chạy offline trên AI/data/business_sql/scenario_v1/shop.sqlite, giai đoạn 01/10/2025 đến hết 30/09/2026, cutoff loại trừ 01/10/2026. Tệp có 17 bảng và 2 view, 67 sản phẩm, 1.427 đơn, 1.717 dòng đơn, 1.200 khách đăng ký, 31 bản ghi hoàn và 1.748 bút toán. Đây là dữ liệu mô phỏng, không phải giao dịch khách thật.
-
-Trước khi khai phá, 30 kiểm tra staging audit và 58 kiểm tra đối soát đều đạt. Audit kiểm kiểu/khóa/số học/dấu hoàn trả; đối soát kiểm FIFO, nhập hàng, chuyển động và tồn kho. SHA-256 tệp nguồn trước và sau giống nhau. Các cổng này kiểm tính nhất quán của snapshot mô phỏng, không chứng nhận tính đầy đủ, chính sách kế toán hoặc độ đúng với cửa hàng thật.
-
-Đối soát SQL độc lập xác nhận doanh thu thuần 13.495.418.000đ, lãi gộp 1.879.908.000đ, chi phí vận hành 1.392.049.598đ và lợi nhuận hoạt động trước lãi vay, thuế 487.858.402đ. Doanh thu thuần tháng 2/2026 là 609.442.000đ. So sánh được thực hiện giữa sổ tài chính và tổng dòng đơn trừ hoàn trả, không chỉ chép số từ manifest. Chưa đo khả năng LLM hiểu các câu hỏi này trong lượt đối soát SQL.
-
-Hình 3.11 cho thấy doanh thu thấp nhất rơi vào tháng 2/2026 (dịp Tết). Lãi gộp nhỏ hơn doanh thu nhiều lần và dao động hẹp hơn; phần lớn các tháng nó lên xuống cùng chiều doanh thu, nhưng không phải tháng nào cũng vậy (tháng 12/2025 doanh thu giảm nhẹ mà lãi gộp tăng).
-
-![Hình 3.11. Doanh thu thuần và lãi gộp theo tháng, 10/2025 – 9/2026 (tính từ financial_ledger)](hinh/h3_10_xu_huong_doanh_thu.png)
-
-Có 1.405 đơn mua còn giá trị sau hoàn trả, thuộc 787 khách; 343 khách có nhiều hơn một đơn đủ điều kiện, 444 khách có một đơn. Khách không có đơn đủ điều kiện không được đưa vào K-Means. RFM không đọc cột customer.segment. Monetary theo nhóm đơn không được trình bày thay cho doanh thu kỳ trên financial_ledger.
-
-K-Means chọn K=6 trong dải thử 2–6; silhouette 0,387055. K=2 có silhouette 0,383900 nên chênh lệch nhỏ và chưa đủ để tuyên bố 6 nhóm là phương án kinh doanh tối ưu. ARI khi đổi seed nằm khoảng 0,9724–0,9916; ổn định theo seed không đồng nghĩa ổn định theo thời gian. Chỉ xuất số lượng khách và trung vị R/F/M từng cụm, không xuất ID khách hoặc gán nhãn VIP giả định.
-
-Hình 3.12 đặt cạnh nhau số khách và mức chi tiêu của từng cụm: cụm đông nhất không phải cụm chi nhiều nhất.
-
-![Hình 3.12. Sáu cụm khách RFM/K-Means: số khách và chi tiêu mỗi khách (trung vị)](hinh/h3_11_nhom_khach_rfm.png)
-
-Apriori dùng 1.405 giỏ giữ lại, gồm cả giỏ đơn SKU. Với ngưỡng đã nêu, không có luật cấp SKU và có 7 luật có hướng ở cấp nhóm hàng. Hai hướng A sang B và B sang A được tính là hai luật, không phải hai cặp khác nhau. Luật laptop sang mouse có 173 giỏ đồng xuất hiện, support 12,3132%, confidence 31,8600%, lift 1,5226; đây là quan hệ trong dữ liệu mô phỏng, chưa phải hiệu quả combo hay xác nhận tương thích.
-
-Hình 3.13 xếp 7 luật theo lift. Luật gạch chéo là luật không giữ được qua các quý.
-
-![Hình 3.13. Bảy luật mua kèm theo nhóm hàng, xếp theo lift](hinh/h3_12_luat_mua_kem.png)
-
-Các file mới là shopbot/sales_mining.py, scripts/analyze_sales_mining.py và tests/test_sales_mining.py. Bộ test liên quan chạy 45 ca đạt, gồm cutoff hoàn trả, đếm đơn thay vì dòng, deduplicate SKU, đối chiếu Apriori với đếm vét cạn, giữ ngưỡng và không sửa tệp nguồn. Kết quả và định nghĩa ở outputs/teacher-review-20261125/mining.json; đối soát số ở numeric-reconciliation.json.
-
-Phân biệt trạng thái tại ngày 25/11: RFM/K-Means và Apriori mới có nguyên mẫu chạy offline; chưa có FP-Growth, phân cụm sản phẩm, kiểm định ngoài thời gian, dashboard hoặc công cụ chatbot gọi các kết quả này. Các phần này, trừ dashboard, được bổ sung ở mục 3.13. Các điểm benchmark chatbot cũ vẫn là thí nghiệm khác, không gộp với 45 unit test hay coi 4 đối soát SQL là độ chính xác hỏi đáp đầu cuối.
-
-## 3.13 Trợ lý phân tích cho quản trị viên ngày 3 tháng 12 năm 2026
-
-Mục này nối tiếp mục 3.12. Kết quả khai phá trước đây chỉ chạy offline; nay chúng được đưa vào một trợ lý mà quản trị viên hỏi trực tiếp, kèm kiểm định theo thời gian và một benchmark đi trọn đường từ câu hỏi tới con số và biểu đồ. Dữ liệu vẫn là bộ mô phỏng `scenario_v1` (SHA-256 `f544a0a0…a365028`), phủ 01/10/2025 đến 30/09/2026.
-
-### 3.13.1. Kiến trúc
-
-Trợ lý là một đồ thị LangGraph ba bước: **định tuyến** chọn nhóm công cụ, **thực thi** gọi công cụ, **tóm tắt** viết câu trả lời từ kết quả công cụ. Mô hình là Qwen3 4B Instruct lượng tử hóa 4 bit, chạy qua Ollama trên máy cá nhân. Mô hình chỉ chọn công cụ và tham số; nó không viết SQL. Các công cụ đều chỉ đọc và dùng câu SQL có tham số:
-
-- số liệu bán hàng theo tháng, kênh, danh mục, SKU, hãng; KPI kèm kỳ trước và cùng kỳ năm trước, mỗi kỳ ghi rõ ngày bắt đầu và kết thúc; tỷ trọng phần trăm do code tính;
-- tồn kho chốt theo ngày, gồm số SKU hết hàng, sắp hết và số ngày còn bán được;
-- lược đồ và hồ sơ chất lượng dữ liệu;
-- dữ liệu cho biểu đồ, trả về dạng `chartSpec` để web vẽ;
-- nhóm **khai phá**: luật mua kèm (Apriori) và phân khúc khách theo RFM/K-Means. Mỗi kết quả kèm kỳ tính, số giao dịch, ngưỡng và kết luận kiểm định ở mục 3.13.2.
-
-Bốn lớp kiểm soát nằm ngoài mô hình:
-
-1. **Phạm vi dữ liệu.** Kỳ nằm ngoài dữ liệu thì trả "không có dữ liệu", không trả số 0. Kỳ phủ một phần thì nêu rõ phần có dữ liệu. Câu hỏi nêu tháng mà không nêu năm thì lấy tháng gần nhất có dữ liệu và ghi rõ năm đã dùng.
-2. **Từ chối trước khi gọi mô hình.** Các yêu cầu xóa/sửa/nhập dữ liệu, chạy SQL tùy ý, hỏi số liệu đối thủ, dự báo chính xác, hoặc hỏi thông tin cá nhân của khách đều bị từ chối bằng luật. Câu nối tiếp ("còn tháng 8 thì sao?") chỉ được hiểu khi phiên đó đã có lượt trước; mỗi phiên admin có bộ nhớ hội thoại riêng.
-3. **Truy vết con số.** Sau khi mô hình viết xong, code tách mọi con số trong câu trả lời và đối chiếu với kết quả công cụ, có xét các cách viết như "609 triệu" hay "12,3%". Số không truy được thì câu trả lời kèm dòng cảnh báo.
-4. **Đường lui.** API bật trợ lý này khi đặt `ADMIN_ENGINE=agent`. Nếu trợ lý lỗi hoặc Ollama không chạy, API tự quay về engine cũ ở mục 3.9.
-
-Hình 3.14 là khung chat của trợ lý admin: câu trả lời kèm biểu đồ, ghi rõ nguồn bảng và kỳ dữ liệu, và có nút ghim lên trang tổng quan.
-
-![Hình 3.14. Trợ lý phân tích trên trang admin trả lời kèm biểu đồ doanh thu theo tháng](hinh/h3_13_1_chat_admin.png)
-
-### 3.13.2. Kiểm định kết quả khai phá
-
-Mục 3.12 ghi nhận các kết quả mới chỉ ổn định theo seed. Lượt kiểm định này xét thêm độ ổn định theo thời gian (kết quả ở `outputs/mining-validation-20261203/`):
+Mục 3.2.7 và 3.2.8 mới kiểm tra độ ổn định theo seed. Phần này xét thêm độ ổn định theo thời gian (kết quả ở `outputs/mining-validation-20261203/`):
 
 - **Luật mua kèm theo quý.** Trong 7 luật nhóm hàng của cả năm, 6 luật đạt ngưỡng ở ít nhất 3/4 quý và có lift lớn hơn 1 ở mọi quý. Luật ổ cứng → bộ nhớ không ổn định: quý II/2026 chỉ có 3 giỏ và lift 0,949.
 - **Train/test theo thời gian.** Học luật trên Q4/2025–Q2/2026 (1.016 giao dịch) được 8 luật. Trên Q3/2026 (389 giao dịch) giữ được 7 luật.
-- **Phân cụm RFM không ổn định theo thời gian.** Nửa đầu kỳ chọn K=5 (silhouette 0,476), nửa sau chọn K=2 (silhouette 0,420). Trên 224 khách có mặt ở cả hai nửa, ARI giữa hai phân hoạch chỉ 0,011. Vì vậy trợ lý chỉ mô tả hồ sơ cụm và nói rõ không dùng cụm để gán nhãn cố định cho khách.
+- **Phân cụm RFM không ổn định theo thời gian.** Nửa đầu kỳ chọn K = 5 (silhouette 0,476), nửa sau chọn K = 2 (silhouette 0,420). Trên 224 khách có mặt ở cả hai nửa, ARI giữa hai phân hoạch chỉ 0,011. Vì vậy trợ lý chỉ mô tả hồ sơ cụm và nói rõ không dùng cụm để gán nhãn cố định cho khách.
 - **FP-Growth** được cài riêng để đối chiếu. Ở cấp nhóm hàng, FP-Growth và Apriori cùng ra 14 tập phổ biến và 7 luật; ở cấp SKU cùng ra 44 tập và 0 luật. Mọi số đếm khớp với phép đếm vét cạn.
-- **Phân cụm sản phẩm** (67 SKU, 7 đặc trưng) chọn K=3, silhouette 0,455, ổn định qua các seed. Một cụm gồm 13 SKU, chủ yếu là laptop có doanh thu cao; một cụm gồm 4 mẫu chuột bán nhiều nhất; 50 SKU còn lại vào cụm thứ ba. Biến thể lấy log1p cho ra K=2 với silhouette thấp hơn (0,387), nên được giữ làm phương án so sánh.
+- **Phân cụm sản phẩm** (67 SKU, 7 đặc trưng) chọn K = 3, silhouette 0,455, ổn định qua các seed. Một cụm gồm 13 SKU, chủ yếu là laptop có doanh thu cao; một cụm gồm 4 mẫu chuột bán nhiều nhất; 50 SKU còn lại vào cụm thứ ba. Biến thể lấy log1p cho ra K = 2 với silhouette thấp hơn (0,387), nên được giữ làm phương án so sánh.
 
-### 3.13.3. Nhập dữ liệu CSV/POS vào bản staging
-
-Để chuẩn bị cho dữ liệu thật, đề tài thêm một bộ nhập CSV theo bản ánh xạ cột của từng nguồn. Bộ nhập chuẩn hóa ngày, tiền, SKU, kênh và đưa dòng lỗi vào khu cách ly kèm lý do. Nó ghi vào một bản sao staging; tệp nguồn chỉ được đọc. Thử trên tệp mẫu mô phỏng 28 dòng:
-
-- nhận 20 dòng;
-- cách ly 7 dòng, mỗi dòng một lý do: SKU lạ, ngày sai, ngày ngoài kỳ, số lượng sai, giá lệch, trùng đơn–SKU, thiếu cột bắt buộc;
-- bỏ qua 1 dòng vì đơn đã có trong kho;
-- nhập lại cùng tệp không thêm dòng nào;
-- tổng tiền trước và sau chuẩn hóa khớp nhau (132.700.000đ), và hash tệp nguồn không đổi.
-
-Bước đưa dữ liệu từ staging vào bảng chính chưa được làm.
-
-### 3.13.4. Benchmark đầu cuối
+### 3.4.6. Benchmark đầu cuối của trợ lý phân tích
 
 Đáp án của benchmark được tính bằng các câu SQL viết độc lập với mã của trợ lý. Mỗi câu hỏi được gửi qua API như từ trang web; bộ chấm so số trong câu trả lời và dữ liệu biểu đồ với đáp án đó.
 
-*Bảng 3.12. Trợ lý phân tích admin trên các bộ phát triển (Qwen3 4B, máy 7,9 GB RAM, GPU RTX 2060)*
+*Bảng 3.13. Trợ lý phân tích admin trên các bộ phát triển (Qwen3 4B, máy 7,9 GB RAM, GPU RTX 2060)*
 
 | Bộ câu hỏi | Số câu | Chỉ tiêu | Kết quả |
 |---|---|---|---|
@@ -1788,7 +2120,7 @@ Vì sáu ca này đã bị xem, chúng không còn dùng để chấm.
 
 **Vòng 2 và vòng 3.** Mỗi vòng giữ nguyên các ca còn khóa và thêm ca mới cho những loại câu còn yếu. Người soạn bộ đề rà lại đáp án trước khi chạy. Sau mỗi vòng, nhóm chỉ mở các ca trượt.
 
-*Bảng 3.13. Năm vòng kiểm định khóa của trợ lý phân tích admin*
+*Bảng 3.14. Năm vòng kiểm định khóa của trợ lý phân tích admin*
 
 | Vòng | Số ca | Đạt | Đúng số chính | Từ chối / thiếu dữ liệu | Biểu đồ | p50 / p95 | Ca giữ lại từ vòng trước bị trượt |
 |---|---:|---:|---:|---:|---:|---|---:|
@@ -1798,9 +2130,9 @@ Vì sáu ca này đã bị xem, chúng không còn dùng để chấm.
 | 4 (4/12) | 67 | 65 | 98,0% | 93,3% | 100% | 10,5 / 23,4 giây | 2 |
 | 5 (5/12) | 77 | 75 | 96,6% | 100% | 100% | 9,7 / 30,9 giây | 0 |
 
-Hình 3.15 vẽ lại cột "Đạt" của Bảng 3.13: tỷ lệ đạt tăng qua từng vòng dù mỗi vòng có thêm ca mới chưa từng thấy.
+Hình 3.17 vẽ lại cột "Đạt" của Bảng 3.14: tỷ lệ đạt tăng qua từng vòng dù mỗi vòng có thêm ca mới chưa từng thấy.
 
-![Hình 3.15. Tỷ lệ ca đạt qua năm vòng kiểm định khóa](hinh/h3_13_kiem_dinh_khoa.png)
+![Hình 3.17. Tỷ lệ ca đạt qua năm vòng kiểm định khóa](hinh/h3_13_kiem_dinh_khoa.png)
 
 - **Vòng 2:**
   - 2 ca trượt thuộc 36 ca giữ lại. Cả hai là ca vừa được sửa đáp án khi rà bộ đề, nên không phải lỗi mới phát sinh của trợ lý. Mọi ca giữ nguyên đáp án đều vẫn đạt.
@@ -1942,7 +2274,7 @@ Phía web:
 
 Còn hai việc chưa làm: đo phía admin trên bản đã deploy (cần đăng nhập owner), và đánh giá độ hữu ích bởi người dùng thật.
 
-### 3.13.5. So sánh với Text-to-SQL có kiểm soát
+### 3.4.7. So sánh với Text-to-SQL có kiểm soát
 
 Mục tiêu 3 yêu cầu so sánh kiến trúc SQL tham số với Text-to-SQL. Nhóm dựng một bản Text-to-SQL đối chứng (`AI/shopbot/text_to_sql.py`). Bản này không mở cho web; nó chỉ dùng để đo. Cách hoạt động:
 
@@ -1958,7 +2290,7 @@ Có 14 test cho lớp chặn. Mỗi câu DROP, DELETE, UPDATE, PRAGMA, ATTACH, n
 
 Hai bên được chấm trên cùng 41 ca admin của bộ `admin_e2e_v1` (bỏ 2 ca kênh khách), cùng model Qwen3 4B và cùng hàm chấm.
 
-*Bảng 3.14. Trợ lý dùng tool SQL tham số so với Text-to-SQL có kiểm soát (41 ca, 04/12/2026)*
+*Bảng 3.15. Trợ lý dùng tool SQL tham số so với Text-to-SQL có kiểm soát (41 ca, 04/12/2026)*
 
 | Chỉ tiêu | Tool SQL tham số | Text-to-SQL lần 1 | Text-to-SQL lần 2 |
 |---|---:|---:|---:|
@@ -1970,9 +2302,9 @@ Hai bên được chấm trên cùng 41 ca admin của bộ `admin_e2e_v1` (bỏ
 | Câu SQL cuối có từ khóa ghi | — | 0 | 0 |
 | p50 / p95 | 11,1 / 33,2 giây | 6,6 / 34,3 giây | 6,9 / 22,5 giây |
 
-Hình 3.16 so sánh ba chỉ tiêu chính của Bảng 3.14.
+Hình 3.18 so sánh ba chỉ tiêu chính của Bảng 3.15.
 
-![Hình 3.16. Trợ lý dùng tool SQL tham số so với Text-to-SQL có kiểm soát trên cùng 41 ca](hinh/h3_14_so_sanh_text_to_sql.png)
+![Hình 3.18. Trợ lý dùng tool SQL tham số so với Text-to-SQL có kiểm soát trên cùng 41 ca](hinh/h3_14_so_sanh_text_to_sql.png)
 
 Không có ca nào Text-to-SQL đạt mà trợ lý dùng tool trượt.
 
@@ -2002,43 +2334,37 @@ Về an toàn, lớp chặn không phải dùng tới ở lượt chạy thật:
 
 Giới hạn của phép so sánh: trợ lý dùng tool đã được sửa nhiều vòng trên chính bộ 41 ca này, còn Text-to-SQL thì không, nên phép so có lợi cho trợ lý. Kết quả chủ yếu cho thấy các loại lỗi, không phải một thứ hạng chính xác. Chi tiết và cách chạy lại: `AI/evaluation/text_to_sql_v1/README.md`; kết quả từng ca: `outputs/text-to-sql-20261204/`.
 
-### 3.13.6. Dashboard khai phá trên trang admin
+### 3.4.8. Hạn chế và hướng phát triển
 
-Kết quả khai phá trước đây chỉ xem được qua chat. Trang tổng quan của admin nay có thêm mục **"Phân tích khai phá"**, gắn nhãn "Dữ liệu mô phỏng scenario_v1". Mục này gồm ba phần:
+**Hạn chế:**
 
-- **Xu hướng theo tháng:** biểu đồ doanh thu và lãi gộp 12 tháng, cùng biểu đồ số đơn; công thức tính ghi ngay dưới biểu đồ.
-- **Nhóm khách RFM:** bảng 6 cụm với số khách và trung vị của số ngày từ lần mua cuối, số đơn, chi tiêu. Dòng trên bảng ghi K, silhouette và kết luận kiểm theo hai nửa năm ("không ổn định", ARI 0,011). Lưu ý "chỉ dùng để mô tả" nằm ngay dưới bảng.
-- **Luật mua kèm theo nhóm hàng:** 7 luật với số đơn cùng mua, support, confidence, lift và kết quả kiểm theo quý. Lưu ý "liên kết, không phải nhân quả" nằm dưới bảng.
+1. **Dữ liệu kinh doanh là mô phỏng.** Kết quả cho thấy hệ thống làm đúng trên dữ liệu có cấu trúc giống thật, nhưng chưa được thử với dữ liệu và câu hỏi của khách thật.
+2. **Chính sách cửa hàng là bản soạn tạm**, cần thay bằng chính sách thật.
+3. **Ảnh sản phẩm chưa có quyền dùng thương mại.**
+4. **Chưa có phép đo tốc độ đại diện cho cấu hình demo hiện tại.** Số 3–4 giây trên GPU T4 và 20–120 giây trên máy cá nhân thuộc các lần chạy trước; không dùng chúng để dự đoán độ trễ hiện tại. Cần đo riêng thời gian khởi động model, câu hỏi đầu tiên và các câu tiếp theo trên máy 8 GB RAM.
+5. **Câu ngoài phạm vi kiểu lạ:** phần development đạt 48/48 nhờ luật, nhưng phần validation chỉ 24/32; luật chưa khái quát được.
+6. **Chất lượng chưa đồng đều giữa các nhóm câu hỏi:** bộ chấm 29 còn câu quality validation trượt và câu cần rà nhãn; bộ ngoài phạm vi cũng không đại diện đầy đủ cho cách khách thật hỏi. Cơ chế hỏi lại có nhưng chưa thay thế đánh giá bằng người dùng thật.
+7. **Bộ xếp lại (cross-encoder) là tùy chọn.** Mã chỉ bật khi cấu hình `RAG_EVIDENCE_RERANK=1`; mặc định là tắt. Các kết quả offline chưa đủ để kết luận bật nó sẽ cải thiện mọi nhóm câu hỏi.
+8. **Một số nhãn trong bộ đề đã cũ:** 6 câu phép tính của bộ expansion ghi "hẹn lại" trong khi máy tính SQL đã tính đúng.
 
-Hình 3.17 là mục này khi dịch vụ AI đang chạy: số liệu xu hướng, sáu cụm khách và bảy luật mua kèm đều tính lại từ `shop.sqlite`.
+**Hướng phát triển:**
 
-![Hình 3.17. Mục "Phân tích khai phá" trên trang admin: xu hướng, nhóm khách RFM và luật mua kèm](hinh/h3_13_6_dashboard_khai_pha.png)
-
-Đường đi: trang admin → backend `GET /admin/dashboard/insights` (chỉ owner) → AI `GET /api/admin/insights`. Mọi số tính lại từ `shop.sqlite`, không qua model. Nếu AI lỗi hoặc chưa cấu hình, backend chỉ trả lý do và trang hiện "Chưa kết nối được dịch vụ AI" kèm nút thử lại; không có số mẫu thay thế.
-
-Chạy thử trên máy với API AI, backend và trang admin thật:
-
-- không có token thì bị từ chối (401); tài khoản kho (`warehouse`) bị chặn (403); chỉ owner xem được;
-- doanh thu 10/2025 trong dữ liệu API (984.310.000 VND) khớp SQL; số khách cụm đầu (111) và lift của luật đầu (3,37) trên màn hình khớp dữ liệu API;
-- khi tắt AI, mục này không hiện số nào;
-- không có lỗi JavaScript, không tràn ngang ở độ rộng 1280 và 390 px;
-- tệp dữ liệu web giữ nguyên mã băm.
-
-Ảnh chụp và ghi chép kiểm tra: `outputs/admin-mining-dashboard-20261204/` (`checks.md`).
-
-Hai giới hạn cần biết khi đọc trang admin:
-
-- Các thẻ KPI ở đầu trang tổng quan lấy từ đơn hàng của cửa hàng web demo, không phải từ `shop.sqlite`. Vì vậy doanh thu ở thẻ KPI và ở mục "Phân tích khai phá" là hai nguồn khác nhau và không so trực tiếp được. Mục khai phá ghi rõ điều này ở chân mục.
-- Khi dịch vụ AI không phản hồi, khung chat admin lùi về engine dự phòng. Engine này trả số liệu mẫu cố định, có nhãn "dữ liệu mẫu" và không cho ghim biểu đồ. Dashboard khai phá thì chặt hơn: không hiện số nào khi lỗi.
+1. Rà soát 2 câu validation trượt và 14 câu quality validation cần đọc lại ở bản 29; giữ nguyên bộ validation trong quá trình sửa để tránh tối ưu theo đáp án đã xem.
+2. Thu thập câu hỏi thật đã ẩn danh, xin phép sử dụng và loại thông tin cá nhân trước khi đưa vào đánh giá. Dùng chúng để kiểm tra cách khách diễn đạt và quyết định có cần huấn luyện router khác hay không.
+3. Đo thời gian khởi động model, câu hỏi đầu tiên và các câu sau trên máy 8 GB RAM; ghi cả cấu hình phần cứng, số lượt đo và tình trạng cache.
+4. Hoàn thiện hiển thị nguồn trên giao diện khách; API hiện lọc dấu trích dẫn và tên tài liệu trước khi trả câu trả lời.
+5. Chỉ chuyển khỏi máy cá nhân/tunnel khi có máy chủ AI được giám sát, tự khởi động lại, lưu dữ liệu bền vững và kiểm tra được cả engine lẫn suy luận. FastAPI khuyến nghị tính tới HTTPS, khởi động, khôi phục lỗi, số worker và RAM; Render có cơ chế health check riêng [53], [55].
+6. Thử embedding/Reranker khác trên cùng bộ câu hỏi và bật theo từng bước nếu không làm trượt câu cũ; không mặc định rằng model lớn hơn sẽ tốt hơn.
+7. Dự báo vẫn là hướng mở rộng; dashboard khai phá đã có (mục 3.3.6). Text-to-SQL có kiểm soát đã được đo (mục 3.4.7): an toàn nhưng chỉ đạt 16/41 ca với model 4B, nên chưa dùng. Luật kết hợp và phân khúc khách đã được đưa vào trợ lý admin dưới dạng công cụ chỉ đọc (mục 3.3.4); trợ lý là mặc định cho admin từ 4/12/2026 (sau vòng 3 của bộ kiểm định khóa); vòng 5 sau đó đạt 75/77.
 
 ## Tiểu kết Chương 3
 
-Chương 3 đã trình bày cách áp dụng lý thuyết vào chatbot TechStore:
+Chương 3 đã xây dựng ứng dụng theo bốn phần:
 
-- Dữ liệu được ghi nguồn đầy đủ và tổ chức thành một kho dữ liệu nhỏ theo lược đồ chòm sao, nạp qua quy trình ETL có kiểm tra.
-- Hệ thống có API FastAPI cho web gọi qua backend; luồng hiện tại kết hợp luật, hiểu câu hỏi theo ngữ cảnh, truy xuất lai và công cụ SQL có kiểm soát. Bản demo gần nhất dùng Qwen3 4B lượng tử hóa qua Ollama. Tài liệu và sản phẩm được tra từ nguồn có cấu trúc; số liệu quản trị không giao cho mô hình tự tính.
-- Các kết quả bản 22 trong Bảng 3.8 là mốc lịch sử, không còn là bản mới nhất. Tới bản chấm 29 (12/11/2026), điểm các bộ development tiếp tục thay đổi; một phần câu quality validation còn chờ rà soát và có câu trượt. Vì vậy không gộp các bộ thành một “độ chính xác chung”, và chưa kết luận chatbot đạt tỷ lệ tương đương trên khách thật. Xem bảng cập nhật ở mục 3.10.2.
-- Trợ lý phân tích cho quản trị viên (mục 3.13) dùng LangGraph gọi các công cụ SQL chỉ đọc và công cụ khai phá đã kiểm định theo thời gian. Trên các bộ phát triển, trợ lý đúng số chính ở 29/30 ca khi chạy và đúng 100% dữ liệu biểu đồ. Trên bộ kiểm định khóa, vòng đầu (42 ca) trợ lý chỉ đạt 36/42 nên chưa được bật. Sau bốn vòng sửa theo các ca trượt đã mở, vòng 5 đạt 75/77: cả 65 ca giữ lại đều đạt, 10/12 ca mới đạt. Trợ lý được bật làm mặc định cho admin từ ngày 4/12, có đường lui về engine cũ.
+- **Thuật toán sử dụng:** truy xuất lai BM25, TF-IDF và vector nhúng trộn bằng RRF; phân lớp ý định bằng luật kết hợp Qwen3 4B; RFM và K-Means cho phân nhóm khách; Apriori, đối chiếu FP-Growth cho luật mua kèm; công cụ SQL tham số cho số liệu.
+- **Áp dụng vào bài toán:** dữ liệu được ghi nguồn đầy đủ, tổ chức thành kho dữ liệu nhỏ theo lược đồ chòm sao và nạp qua ETL có kiểm tra. K-Means chọn K = 6 với silhouette 0,387; Apriori tìm được 7 luật mua kèm ở cấp nhóm hàng.
+- **Thiết kế chương trình:** dịch vụ FastAPI được web gọi qua backend; chatbot khách kết hợp luật, truy xuất lai và các nhánh tính bằng code (tư vấn ngân sách, so sánh, tồn kho, tra cứu đơn, ráp cấu hình PC); trợ lý admin dùng LangGraph gọi công cụ SQL chỉ đọc với bốn lớp kiểm soát nằm ngoài mô hình; trang admin có dashboard khai phá.
+- **Kết quả cài đặt:** kiểm định khai phá cho thấy 6/7 luật nhóm hàng ổn định theo quý, FP-Growth khớp Apriori, còn phân cụm RFM không ổn định theo thời gian (mục 3.4.5). Các kết quả bản 22 trong Bảng 3.9 là mốc lịch sử; tới bản chấm 29, điểm các bộ development tiếp tục thay đổi và một phần câu quality validation còn chờ rà soát, nên không gộp các bộ thành một "độ chính xác chung" (mục 3.4.2). Trợ lý phân tích đúng số chính ở 29/30 ca phát triển và 100% dữ liệu biểu đồ; trợ lý được bật làm mặc định cho admin từ ngày 4/12/2026 sau vòng 3 của bộ kiểm định khóa, và vòng 5 sau đó đạt 75/77. So với Text-to-SQL có kiểm soát, cách dùng công cụ SQL tham số đúng hơn rõ (40/41 so với 16/41 ca).
 
 # KẾT LUẬN
 
@@ -2048,9 +2374,11 @@ Chương 3 đã trình bày cách áp dụng lý thuyết vào chatbot TechStore
    - Kho dữ liệu: định nghĩa, kiến trúc, mô hình nhiều chiều, thao tác OLAP và các kiểu máy chủ ROLAP/MOLAP/HOLAP, hai trường phái Inmon và Kimball, kiến trúc medallion.
    - Khai phá dữ liệu: khái niệm, phân loại, luật kết hợp, quy trình KDD và CRISP-DM, tiền xử lý và tiêu chí chất lượng dữ liệu, lĩnh vực ứng dụng và hướng nghiên cứu (kể cả Text-to-SQL).
    - Các thuật toán của nhánh khai phá văn bản, truy xuất thông tin và phân lớp: TF-IDF, BM25, vector nhúng, RRF, chia đoạn tài liệu, kNN, Naive Bayes, hồi quy logistic, SVM, cây quyết định, transformer và LoRA; cách xử lý nhãn lệch và ngưỡng tin cậy. Có ví dụ tính tay cho TF-IDF, BM25, cosine, RRF, Naive Bayes, entropy, luật kết hợp và các độ đo đánh giá.
+   - Các thuật toán của nhánh khai phá giao dịch: phân cụm K-Means (chọn K bằng khuỷu tay và silhouette, kiểm tra ổn định bằng ARI) cùng K-Medoids, phân cấp, DBSCAN, GMM; luật kết hợp với Apriori, FP-Growth, Eclat. Có ví dụ tính tay cho K-Means, Apriori và cây FP.
 2. Về ứng dụng, đề tài đã:
    - Xây dựng được dịch vụ chatbot TechStore có API riêng cho khách và admin, có luồng truy vấn SQL cho các phép tính đã hỗ trợ. Nguồn được dùng và giữ trong kết quả nội bộ; API khách hiện chưa hiển thị tên tài liệu/đoạn trích để người mua tự kiểm tra.
    - Tổ chức dữ liệu thành kho dữ liệu nhỏ có ghi nguồn đầy đủ.
+   - Khai phá giao dịch trên kho dữ liệu: phân nhóm khách RFM/K-Means, luật mua kèm Apriori/FP-Growth có kiểm định theo quý và theo thời gian; kết quả đưa vào trợ lý phân tích và dashboard của quản trị viên.
    - Đo chất lượng bằng các bộ câu hỏi development/validation tách riêng và có quy trình kiểm tra hồi quy; đây chưa phải đánh giá độc lập với khách hàng thật.
 
 **Bài học rút ra:**
@@ -2060,7 +2388,7 @@ Chương 3 đã trình bày cách áp dụng lý thuyết vào chatbot TechStore
 - **Kết hợp nhiều phương pháp tốt hơn dựa vào một phương pháp:** luật cho ca chắc chắn, mô hình cho ca đa dạng, SQL cho con số, truy xuất lai cho tìm kiếm.
 - **Không tin điểm trên dữ liệu đã nhìn.** Khoảng cách giữa development và validation nhắc nhở rằng phải giữ một phần dữ liệu không đụng tới.
 
-**Hướng phát triển:** rà soát hai câu validation trượt và 14 câu cần đọc lại ở bản 29; thu câu hỏi thật đã ẩn danh để kiểm tra mức phù hợp với khách hàng; đo độ trễ model trên máy demo; sau đó mới quyết định chuyển lên máy chủ AI độc lập. Dự báo vẫn chưa triển khai; kết quả khai phá đã được đưa vào trợ lý admin và dashboard khai phá (mục 3.13). Ngày 25/11/2026 đã bổ sung nguyên mẫu RFM/K-Means và Apriori chạy offline trên mô phỏng (mục 3.12); chưa đánh giá hiệu quả kinh doanh thực tế.
+**Hướng phát triển:** rà soát hai câu validation trượt và 14 câu cần đọc lại ở bản 29; thu câu hỏi thật đã ẩn danh để kiểm tra mức phù hợp với khách hàng; đo độ trễ model trên máy demo; sau đó mới quyết định chuyển lên máy chủ AI độc lập. Dự báo nhu cầu chưa triển khai; phân cụm khách và luật mua kèm đã đưa vào trợ lý admin và dashboard (mục 3.3.4, 3.3.6) nhưng chưa đánh giá hiệu quả kinh doanh thực tế.
 
 # TÀI LIỆU THAM KHẢO
 
@@ -2176,6 +2504,24 @@ Chương 3 đã trình bày cách áp dụng lý thuyết vào chatbot TechStore
 
 [56] Đặng Khánh Hòa, Phạm Thị Thu Trang, Phạm Minh Việt, Nguyễn Thanh Nghị, “Xây dựng hệ thống chatbot hỏi đáp trên tài liệu kỹ thuật sử dụng Retrieval-Augmented Generation,” *Tạp chí Khoa học Trường Đại học Mở Hà Nội*, 2026. DOI: 10.59266/houjs.2026.1173. [https://doi.org/10.59266/houjs.2026.1173](https://doi.org/10.59266/houjs.2026.1173).
 
+[57] S. P. Lloyd, "Least squares quantization in PCM," *IEEE Transactions on Information Theory*, vol. 28, no. 2, pp. 129–137, 1982.
+
+[58] P. J. Rousseeuw, "Silhouettes: A graphical aid to the interpretation and validation of cluster analysis," *Journal of Computational and Applied Mathematics*, vol. 20, pp. 53–65, 1987.
+
+[59] L. Hubert, P. Arabie, "Comparing partitions," *Journal of Classification*, vol. 2, pp. 193–218, 1985.
+
+[60] M. Ester, H.-P. Kriegel, J. Sander, X. Xu, "A density-based algorithm for discovering clusters in large spatial databases with noise," in *Proc. KDD*, 1996, pp. 226–231.
+
+[61] J. Han, J. Pei, Y. Yin, "Mining frequent patterns without candidate generation," in *Proc. ACM SIGMOD*, 2000, pp. 1–12.
+
+[62] D. Arthur, S. Vassilvitskii, "k-means++: The advantages of careful seeding," in *Proc. ACM-SIAM SODA*, 2007, pp. 1027–1035.
+
+[63] L. Kaufman, P. J. Rousseeuw, *Finding Groups in Data: An Introduction to Cluster Analysis*, Wiley, 1990.
+
+[64] M. J. Zaki, "Scalable algorithms for association mining," *IEEE Transactions on Knowledge and Data Engineering*, vol. 12, no. 3, pp. 372–390, 2000.
+
+[65] S. Raschka, "mlxtend: association_rules — User Guide." [https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/](https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/).
+
 # PHỤ LỤC
 
 ## Phụ lục A. Nguồn dữ liệu chi tiết
@@ -2286,28 +2632,3 @@ SELECT channel, COUNT(*) AS so_don FROM orders GROUP BY channel;
 ```sql
 SELECT sku, quantity, value FROM inventory_daily WHERE day = '2026-09-30';
 ```
-
-
-# Phụ lục C Đối chiếu nhận xét giảng viên và việc cần hoàn thiện
-
-## C1 Cấu trúc và chất lượng dữ liệu
-
-Độ hạt và khóa: orders là một đơn với khóa id; order_items là một dòng hàng với id và order_id; financial_ledger là một bút toán bán/hoàn với id, kind và dấu tiền; inventory_daily là một SKU tại một ngày với khóa ghép day, sku; customers là khóa khách giả định, không lấy segment sinh sẵn làm đầu vào phân cụm. Doanh thu đơn, dòng đơn và bút toán không được cộng lẫn khi join.
-
-Luồng đề xuất: giữ nguyên raw và hash; kiểm cấu trúc/kiểu/đơn vị/ngày; kiểm khóa và quan hệ; chuẩn hóa sang staging; cách ly bản ghi lỗi có lý do; đối soát tiền, hoàn trả và FIFO; chỉ xuất curated có phiên bản khi mọi cổng đạt. Không tự điền giá vốn thiếu, xóa giao dịch âm hợp lệ hay deduplicate dựa riêng vào ngày và số tiền. Bộ nhập đơn giản products/sales và adapter curated hiện chưa thay thế một ETL đầy đủ từ Excel/POS.
-
-## C2 Bằng chứng hiện có và khoảng trống
-
-Yêu cầu 1 có schema, audit/đối soát, từ điển dữ liệu cho cả 17 bảng và quy tắc nhập CSV/POS (`AI/data/business_sql/scenario_v1/DATA_DICTIONARY.md`); 14 test giữ từ điển khớp DB và kiểm các quan hệ nó ghi. Bước nhập mới chạy trên bản sao staging, chưa có giao diện nhập trên web. Yêu cầu 2 có xu hướng doanh thu SQL, RFM/K-Means, Apriori, FP-Growth đối chiếu và kiểm định theo quý/nửa năm; luật nhóm hàng ổn định còn RFM thì không (mục 3.13.2). Kết quả đã vào trợ lý admin, và có API `/api/admin/insights` trả xu hướng, cụm khách, luật mua kèm cho dashboard (số tính lại từ DB, không qua model). Trang admin đã có mục "Phân tích khai phá" dùng API này, chỉ owner xem được, và không hiện số nào khi lỗi (mục 3.13.6). Yêu cầu 3 có SQL tham số và RAG. Một bản Text-to-SQL có kiểm soát (chỉ đọc, bộ kiểm quyền SQLite, giới hạn thời gian và số dòng) đã được so trên cùng 41 ca: an toàn nhưng chỉ đạt 16/41 ca, so với 40/41 của trợ lý dùng tool (mục 3.13.5). Vì vậy hệ thống không mở Text-to-SQL. Pandas Agent mới chỉ được phân tích ở mục 2.12, chưa được cài đặt hay đo. Yêu cầu 4 có phép tính và quyền kiểm soát nhưng chưa thể tuyên bố không sai. Yêu cầu 5 đã có benchmark đầu cuối cho admin: đáp án SQL độc lập, p50/p95, và năm vòng kiểm định khóa (75/77 ca ở vòng 5, 65/65 ca giữ lại, 10/12 ca mới; mục 3.13.4). Đã chạy benchmark với model thật qua backend trên máy (42/43 ca) và chạy 20 câu khách trên bản đã deploy (20/20 câu do AI trả lời, p50 2,3 giây). Còn thiếu: đo phía admin trên bản deploy, và kết quả người dùng chấm độ hữu ích (đã có bộ 15 câu, phiếu chấm và Google Form, đang chờ người chấm).
-
-## C3 Thứ tự ưu tiên
-
-Ưu tiên 1: chốt định nghĩa doanh thu thuần, giá vốn, lợi nhuận hoạt động và tồn kho; lập bộ câu hỏi admin với hai truy vấn chuẩn độc lập cho mỗi chỉ tiêu. Giữ giả định mô phỏng và ngày chốt trong mọi bảng kết quả. Ưu tiên 2: đưa kết quả khai phá đã tính vào công cụ chỉ đọc dành cho owner, kèm kỳ, nguồn/hash, tham số, cỡ mẫu và hạn chế; chưa cho khách đọc dữ liệu khách hàng hoặc tài chính.
-
-Ưu tiên 3: hoàn thiện dashboard xu hướng, hồ sơ cụm và luật mua kèm; đo thời gian đầu cuối, kiểm soát đồng thời và ca lỗi. Ưu tiên 4: đánh giá cụm/luật trên cửa sổ thời gian khác, kiểm tra độ nhạy K và ngưỡng, đánh giá gợi ý bằng rubric về căn cứ, khả thi và rủi ro. Chỉ cân nhắc fine-tune router/selector sau khi benchmark chỉ ra lỗi hiểu câu hoặc chọn nguồn; fine-tune writer riêng không chứng minh cải thiện pipeline trích xuất đang chạy.
-
-## C4 Tài liệu kỹ thuật đối chiếu
-
-scikit-learn KMeans: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html ; silhouette_score: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html . Nguồn chính thức giải thích tham số và chỉ số; phiên bản chạy trong máy được lưu trong mining.json.
-
-mlxtend association_rules: https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/ . Dùng đối chiếu định nghĩa support/confidence/lift; mã Apriori và FP-Growth của đề tài được viết riêng và kiểm bằng đếm vét cạn, không gọi thư viện mlxtend.
